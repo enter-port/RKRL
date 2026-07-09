@@ -248,6 +248,35 @@ class Battle:
             return None
         return self.skills.get(skill_ids[skill_index])
 
+    def action_mask(self, side_idx: int):
+        """返回该 side 的合法动作 mask（list[bool]，长度=ACTION_SPACE_SIZE）。"""
+        mask = [False] * (config.MAX_SKILLS_PER_SPRITE + config.BAG_SIZE)
+        side = self.state.sides[side_idx]
+        active = side.active
+        if active.fainted:
+            return mask
+
+        # 技能槽（含聚能）
+        skill_ids = list(active.sprite.learnable_skills) + [self.gather_skill_id]
+        for i, skill_id in enumerate(skill_ids):
+            if i >= config.MAX_SKILLS_PER_SPRITE:
+                break
+            skill = self.skills.get(skill_id)
+            if skill is None:
+                continue
+            # 能量够 或 用 hp_cost 替代
+            if active.energy >= skill.energy_cost or skill.hp_cost > 0:
+                mask[i] = True
+
+        # 切换槽
+        for i, sprite in enumerate(side.bag):
+            if i == side.active_index:
+                continue
+            if not sprite.fainted:
+                mask[config.MAX_SKILLS_PER_SPRITE + i] = True
+
+        return mask
+
     # ===== 切换与力竭补位 =====
 
     def execute_switch(self, side_idx: int, target_index: int) -> None:
