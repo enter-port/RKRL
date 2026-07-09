@@ -1,5 +1,5 @@
 import pytest
-from rkrl.core.formula import compute_stat, compute_stat_stage_buff
+from rkrl.core.formula import compute_stat, compute_stat_stage_buff, compute_damage, DamageInputs
 from rkrl.core.models import BaseStats, Nature
 
 
@@ -63,3 +63,53 @@ def test_stat_stage_buff_max():
     # ±99 上限
     result = compute_stat_stage_buff(atk_stage=99, df_stage=-99)
     assert result == (1 + 99 * 0.1 + 99 * 0.1) / 1.0
+
+
+def test_compute_damage_basic():
+    """无 buff、无克制：dmg = atk/df*0.9*power"""
+    inputs = DamageInputs(
+        atk=100, df=50, displayed_power=80,
+        stat_stage_buff=1.0, stab=1.0, type_mult=1.0,
+        weather_mod=1.0, damage_reduction=0.0, combo_count=1,
+    )
+    # 100/50 * 0.9 * 80 = 2 * 0.9 * 80 = 144
+    assert compute_damage(inputs) == 144
+
+
+def test_compute_damage_with_stab():
+    inputs = DamageInputs(
+        atk=100, df=50, displayed_power=80,
+        stat_stage_buff=1.0, stab=1.5, type_mult=1.0,
+        weather_mod=1.0, damage_reduction=0.0, combo_count=1,
+    )
+    # 100/50 * 0.9 * 80 * 1.5 = 216
+    assert compute_damage(inputs) == 216
+
+
+def test_compute_damage_with_reduction():
+    inputs = DamageInputs(
+        atk=100, df=50, displayed_power=80,
+        stat_stage_buff=1.0, stab=1.0, type_mult=1.0,
+        weather_mod=1.0, damage_reduction=0.3, combo_count=1,
+    )
+    # 144 * (1 - 0.3) = 100.8 → 100
+    assert compute_damage(inputs) == 100
+
+
+def test_compute_damage_cap():
+    inputs = DamageInputs(
+        atk=99999, df=1, displayed_power=9999,
+        stat_stage_buff=10.0, stab=1.5, type_mult=3.0,
+        weather_mod=1.5, damage_reduction=0.0, combo_count=5,
+    )
+    assert compute_damage(inputs) == 99999
+
+
+def test_compute_damage_floor():
+    """至少 0 伤害。"""
+    inputs = DamageInputs(
+        atk=1, df=99999, displayed_power=1,
+        stat_stage_buff=0.01, stab=1.0, type_mult=0.25,
+        weather_mod=1.0, damage_reduction=0.9, combo_count=1,
+    )
+    assert compute_damage(inputs) == 0

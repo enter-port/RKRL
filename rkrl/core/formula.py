@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import math
+from dataclasses import dataclass
 from typing import Literal
 
 from rkrl import config
@@ -42,3 +43,37 @@ def compute_stat_stage_buff(atk_stage: int, df_stage: int) -> float:
     numerator = 1.0 + config.STAT_STAGE_PER_LAYER * atk_up + config.STAT_STAGE_PER_LAYER * df_down
     denominator = 1.0 + config.STAT_STAGE_PER_LAYER * atk_down + config.STAT_STAGE_PER_LAYER * df_up
     return numerator / denominator
+
+
+@dataclass(frozen=True)
+class DamageInputs:
+    atk: float
+    df: float
+    displayed_power: float
+    stat_stage_buff: float
+    stab: float
+    type_mult: float
+    weather_mod: float
+    damage_reduction: float  # 0~1
+    combo_count: int
+
+
+def compute_damage(inputs: DamageInputs) -> int:
+    """完整伤害公式：见 spec §2.4。"""
+    raw = (
+        inputs.atk / inputs.df
+        * config.DAMAGE_BASE_COEF
+        * inputs.displayed_power
+        * inputs.stat_stage_buff
+        * inputs.stab
+        * inputs.type_mult
+        * inputs.weather_mod
+        * (1.0 - inputs.damage_reduction)
+        * inputs.combo_count
+    )
+    dmg = int(math.floor(raw))
+    if dmg < 0:
+        return 0
+    if dmg > config.DAMAGE_CAP:
+        return config.DAMAGE_CAP
+    return dmg
