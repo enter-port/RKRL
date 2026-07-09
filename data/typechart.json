@@ -1,0 +1,45 @@
+{
+  "_meta": {
+    "version": 1,
+    "source": "用户提供属性克制表图片 (D:\\博士\\RKRL\\属性克制表.jpg)",
+    "note": "单属性查表；双属性合成规则见 multi_type_rules"
+  },
+  "types": [
+    "normal", "grass", "fire", "water", "light", "ground",
+    "ice", "dragon", "electric", "poison", "bug", "martial",
+    "wing", "cute", "ghost", "dark", "machine", "illusion"
+  ],
+  "types_zh": {
+    "normal": "普通", "grass": "草", "fire": "火", "water": "水",
+    "light": "光", "ground": "地", "ice": "冰", "dragon": "龙",
+    "electric": "电", "poison": "毒", "bug": "虫", "martial": "武",
+    "wing": "翼", "cute": "萌", "ghost": "幽", "dark": "恶",
+    "machine": "机械", "illusion": "幻"
+  },
+  "matrix": {
+    "normal":      {"normal": 1.0, "grass": 1.0, "fire": 1.0, "water": 1.0, "light": 0.5, "ground": 1.0, "ice": 1.0, "dragon": 1.0, "electric": 1.0, "poison": 1.0, "bug": 1.0, "martial": 1.0, "wing": 0.5, "cute": 1.0, "ghost": 1.0, "dark": 0.5, "machine": 0.5, "illusion": 1.0},
+    "grass":       {"normal": 1.0, "grass": 1.0, "fire": 0.5, "water": 2.0, "light": 2.0, "ground": 2.0, "ice": 1.0, "dragon": 0.5, "electric": 1.0, "poison": 0.5, "bug": 0.5, "martial": 1.0, "wing": 1.0, "cute": 1.0, "ghost": 1.0, "dark": 1.0, "machine": 1.0, "illusion": 1.0},
+    "fire":        {"normal": 1.0, "grass": 2.0, "fire": 1.0, "water": 0.5, "light": 1.0, "ground": 0.5, "ice": 2.0, "dragon": 2.0, "electric": 1.0, "poison": 1.0, "bug": 2.0, "martial": 1.0, "wing": 1.0, "cute": 1.0, "ghost": 1.0, "dark": 2.0, "machine": 1.0, "illusion": 1.0},
+    "water":       {"normal": 1.0, "grass": 0.5, "fire": 2.0, "water": 1.0, "light": 1.0, "ground": 2.0, "ice": 0.5, "dragon": 0.5, "electric": 1.0, "poison": 1.0, "bug": 1.0, "martial": 1.0, "wing": 1.0, "cute": 1.0, "ghost": 1.0, "dark": 1.0, "machine": 2.0, "illusion": 1.0},
+    "light":       {"normal": 0.5, "grass": 1.0, "fire": 1.0, "water": 1.0, "light": 1.0, "ground": 1.0, "ice": 0.5, "dragon": 1.0, "electric": 1.0, "poison": 1.0, "bug": 1.0, "martial": 1.0, "wing": 2.0, "cute": 2.0, "ghost": 1.0, "dark": 1.0, "machine": 1.0, "illusion": 1.0},
+    "ground":      {"normal": 0.5, "grass": 2.0, "fire": 1.0, "water": 1.0, "light": 1.0, "ground": 1.0, "ice": 2.0, "dragon": 2.0, "electric": 1.0, "poison": 1.0, "bug": 1.0, "martial": 0.5, "wing": 1.0, "cute": 1.0, "ghost": 1.0, "dark": 1.0, "machine": 1.0, "illusion": 1.0},
+    "ice":         {"normal": 2.0, "grass": 0.5, "fire": 1.0, "water": 1.0, "light": 2.0, "ground": 0.5, "ice": 1.0, "dragon": 2.0, "electric": 1.0, "poison": 1.0, "bug": 1.0, "martial": 2.0, "wing": 1.0, "cute": 1.0, "ghost": 1.0, "dark": 1.0, "machine": 0.5, "illusion": 0.5},
+    "dragon":      {"normal": 1.0, "grass": 1.0, "fire": 1.0, "water": 1.0, "light": 1.0, "ground": 1.0, "ice": 2.0, "dragon": 1.0, "electric": 1.0, "poison": 1.0, "bug": 1.0, "martial": 1.0, "wing": 1.0, "cute": 1.0, "ghost": 1.0, "dark": 0.5, "machine": 1.0, "illusion": 0.5},
+    "electric":    {"normal": 0.5, "grass": 1.0, "fire": 2.0, "water": 1.0, "light": 1.0, "ground": 0.5, "ice": 1.0, "dragon": 0.5, "electric": 1.0, "poison": 1.0, "bug": 1.0, "martial": 1.0, "wing": 1.0, "cute": 2.0, "ghost": 1.0, "dark": 1.0, "machine": 1.0, "illusion": 1.0},
+    "poison":      {"normal": 1.0, "grass": 2.0, "fire": 1.0, "water": 1.0, "light": 0.5, "ground": 1.0, "ice": 1.0, "dragon": 1.0, "electric": 1.0, "poison": 1.0, "bug": 0.5, "martial": 1.0, "wing": 2.0, "cute": 2.0, "ghost": 0.5, "dark": 0.5, "machine": 1.0, "illusion": 0.5},
+    "bug":         {"normal": 1.0, "grass": 2.0, "fire": 0.5, "water": 1.0, "light": 1.0, "ground": 1.0, "ice": 1.0, "dragon": 1.0, "electric": 1.0, "poison": 2.0, "bug": 1.0, "martial": 0.5, "wing": 0.5, "cute": 0.5, "ghost": 0.5, "dark": 2.0, "machine": 2.0, "illusion": 2.0},
+    "martial":     {"normal": 2.0, "grass": 1.0, "fire": 1.0, "water": 1.0, "light": 2.0, "ground": 0.5, "ice": 1.0, "dragon": 1.0, "electric": 0.5, "poison": 0.5, "bug": 0.5, "martial": 1.0, "wing": 0.5, "cute": 0.5, "ghost": 0.5, "dark": 0.5, "machine": 2.0, "illusion": 0.5},
+    "wing":        {"normal": 1.0, "grass": 2.0, "fire": 1.0, "water": 1.0, "light": 0.5, "ground": 1.0, "ice": 2.0, "dragon": 0.5, "electric": 1.0, "poison": 1.0, "bug": 2.0, "martial": 2.0, "wing": 1.0, "cute": 2.0, "ghost": 1.0, "dark": 1.0, "machine": 1.0, "illusion": 0.5},
+    "cute":        {"normal": 1.0, "grass": 1.0, "fire": 0.5, "water": 1.0, "light": 1.0, "ground": 1.0, "ice": 2.0, "dragon": 1.0, "electric": 1.0, "poison": 1.0, "bug": 2.0, "martial": 2.0, "wing": 0.5, "cute": 1.0, "ghost": 1.0, "dark": 2.0, "machine": 2.0, "illusion": 1.0},
+    "ghost":       {"normal": 0.5, "grass": 1.0, "fire": 1.0, "water": 1.0, "light": 1.0, "ground": 1.0, "ice": 1.0, "dragon": 1.0, "electric": 1.0, "poison": 1.0, "bug": 1.0, "martial": 1.0, "wing": 1.0, "cute": 1.0, "ghost": 1.0, "dark": 2.0, "machine": 2.0, "illusion": 2.0},
+    "dark":        {"normal": 1.0, "grass": 1.0, "fire": 1.0, "water": 1.0, "light": 1.0, "ground": 1.0, "ice": 2.0, "dragon": 2.0, "electric": 1.0, "poison": 1.0, "bug": 0.5, "martial": 1.0, "wing": 1.0, "cute": 0.5, "ghost": 0.5, "dark": 1.0, "machine": 2.0, "illusion": 1.0},
+    "machine":     {"normal": 1.0, "grass": 1.0, "fire": 0.5, "water": 0.5, "light": 1.0, "ground": 2.0, "ice": 2.0, "dragon": 1.0, "electric": 1.0, "poison": 1.0, "bug": 1.0, "martial": 0.5, "wing": 1.0, "cute": 1.0, "ghost": 0.5, "dark": 1.0, "machine": 1.0, "illusion": 0.5},
+    "illusion":    {"normal": 1.0, "grass": 1.0, "fire": 1.0, "water": 1.0, "light": 1.0, "ground": 1.0, "ice": 2.0, "dragon": 2.0, "electric": 1.0, "poison": 1.0, "bug": 2.0, "martial": 2.0, "wing": 2.0, "cute": 1.0, "ghost": 0.5, "dark": 1.0, "machine": 2.0, "illusion": 1.0}
+  },
+  "multi_type_rules": {
+    "double_weak":     3.0,
+    "double_resist":   0.25,
+    "weak_and_resist": 1.0,
+    "_note": "当攻击方技能属性 vs 双属性防御方的两个属性都为 2.0 时取 3.0；都为 0.5 时取 0.25；一个 2.0 一个 0.5 时取 1.0；其余情况（含 1.0）按各倍率相乘"
+  }
+}
