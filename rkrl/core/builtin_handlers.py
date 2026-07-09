@@ -1,4 +1,4 @@
-"""内置通用 handlers。所有具体效果（燃烧扣血、能力升降、印记施加等）都通过这些 handler 实现。
+"""内置通用 handlers。所有具体效果（扣血、能力升降、印记施加等）都通过这些 handler 实现。
 handler 是通用"动词"，参数（buff_id/mark_id/layers/mul 等）由数据 JSON 提供。
 """
 from __future__ import annotations
