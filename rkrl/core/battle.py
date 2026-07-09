@@ -12,6 +12,41 @@ from rkrl.core.runtime import BattleState, SideState, SpriteRuntime
 from rkrl.core.typechart import TypeChart
 
 
+# 应对映射：(应对方 tactic, 被应对方 tactic) → 是否应对
+COUNTER_MAP = {
+    ("attack",  "state"):   True,   # 攻 应对 状
+    ("state",   "defense"): True,   # 状 应对 防
+    ("defense", "attack"):  True,   # 防 应对 攻
+}
+
+
+def detect_counter(attacker_skill, defender_skill):
+    """检测双方是否触发应对。
+
+    Args:
+        attacker_skill: P0 (side 0) 用的技能
+        defender_skill: P1 (side 1) 用的技能
+
+    Returns:
+        0 / 1 / None：
+        - 0: P0 应对 P1（P0 必先手 + 触发 on_counter）
+        - 1: P1 应对 P0
+        - None: 无应对
+    """
+    for (def_tactic, atk_tactic), _ in COUNTER_MAP.items():
+        # P0 应对 P1：P0.tactic = def_tactic, P1.tactic = atk_tactic, P0.can_counter
+        if (attacker_skill.tactic_class == def_tactic
+                and defender_skill.tactic_class == atk_tactic
+                and attacker_skill.can_counter):
+            return 0
+        # P1 应对 P0：P1.tactic = def_tactic, P0.tactic = atk_tactic, P1.can_counter
+        if (defender_skill.tactic_class == def_tactic
+                and attacker_skill.tactic_class == atk_tactic
+                and defender_skill.can_counter):
+            return 1
+    return None
+
+
 class Battle:
     """一场战斗的引擎。无 IO，纯内存状态。"""
 
@@ -206,3 +241,308 @@ class Battle:
         if skill_index >= len(skill_ids):
             return None
         return self.skills.get(skill_ids[skill_index])
+
+    # ===== 切换与力竭补位 =====
+
+    def execute_switch(self, side_idx: int, target_index: int) -> None:
+        """主动切换：触发 switch_out / switch_in 事件；清非 persistent buff。"""
+        side = self.state.sides[side_idx]
+        if target_index == side.active_index:
+            raise ValueError(f"切换目标 {target_index} 是当前场上精灵")
+        target_sprite = side.bag[target_index]
+        if target_sprite.fainted:
+            raise ValueError(f"切换目标 {target_index} 已力竭")
+
+        # switch_out
+        ctx = EventContext(event=Event.ON_SWITCH_OUT, engine=self,
+                          subject=side.active, side_index=side_idx)
+        self.bus.fire(Event.ON_SWITCH_OUT, ctx)
+
+        # 清非 persistent buff
+        self._clear_buffs_on_switch(side.active)
+
+        # 能力等级归零
+        for k in side.active.stat_stages:
+            side.active.stat_stages[k] = 0
+
+        side.active_index = target_index
+
+        # switch_in
+        ctx_in = EventContext(event=Event.ON_SWITCH_IN, engine=self,
+                             subject=side.active, side_index=side_idx)
+        self.bus.fire(Event.ON_SWITCH_IN, ctx_in)
+
+        self.state.log({"type": "switch", "side": side_idx, "to": target_index})
+
+    def forced_replace(self, side_idx: int, target_index: int) -> None:
+        """力竭补位：扣魔力值 + 切换。不触发主动切换的事件序列，
+        但触发 on_faint + on_switch_in。"""
+        side = self.state.sides[side_idx]
+        target_sprite = side.bag[target_index]
+        if target_sprite.fainted:
+            raise ValueError(f"补位目标 {target_index} 已力竭")
+
+        # 触发 on_faint（特性可改魔力值扣除量）
+        ctx_faint = EventContext(
+            event=Event.ON_FAINT, engine=self,
+            subject=side.active, side_index=side_idx,
+            payload={"magic_cost": 1},
+        )
+        self.bus.fire(Event.ON_FAINT, ctx_faint)
+        cost = ctx_faint.payload.get("magic_cost", 1)
+        side.magic_points = max(0, side.magic_points - cost)
+
+        # 清非 persistent buff（力竭的精灵）
+        self._clear_buffs_on_switch(side.active)
+
+        # 上场
+        side.active_index = target_index
+        ctx_in = EventContext(event=Event.ON_SWITCH_IN, engine=self,
+                             subject=side.active, side_index=side_idx)
+        self.bus.fire(Event.ON_SWITCH_IN, ctx_in)
+
+        self.state.log({"type": "faint_replace", "side": side_idx,
+                       "to": target_index, "magic_cost": cost})
+
+    def _clear_buffs_on_switch(self, sprite_rt) -> None:
+        """切换时清掉 non-persistent buff。"""
+        from rkrl.core.effects.buffs import clear_non_persistent
+        clear_non_persistent(sprite_rt, self)
+
+    # ===== 技能执行 =====
+
+    def execute_skill(self, user_side: int, skill) -> bool:
+        """执行一个技能。返回是否成功执行（False=能量不足或被打断）。
+
+        流程：
+        1. 检查能量
+        2. 扣能量
+        3. seen_skills 记录
+        4. on_before_action
+        5. 计算 displayed_power（on_display_power）
+        6. 计算 stat_stage_buff
+        7. 计算 stab、type_mult
+        8. 计算 damage（on_damage_calc，可改 combo_count）
+        9. 造成伤害
+        10. on_after_damage（技能 effects 触发）
+        11. on_after_hit（对手特性）
+        """
+        user = self.state.sides[user_side].active
+        foe_side = 1 - user_side
+        foe = self.state.sides[foe_side].active
+
+        # 1. 能量检查
+        if skill.energy_cost > 0 and user.energy < skill.energy_cost:
+            # hp_cost 替代
+            if skill.hp_cost > 0 and user.hp > skill.hp_cost:
+                user.take_damage(skill.hp_cost)
+            else:
+                return False
+        # 2. 扣能量
+        if skill.energy_cost > 0:
+            user.spend_energy(skill.energy_cost)
+
+        # 3. seen_skills
+        user.seen_skills.add(skill.id)
+
+        # 4. on_before_action
+        ctx = EventContext(
+            event=Event.ON_BEFORE_ACTION, engine=self,
+            subject=user, target=foe, skill=skill, side_index=user_side,
+        )
+        self.bus.fire(Event.ON_BEFORE_ACTION, ctx)
+
+        # 5. displayed_power（on_display_power）
+        ctx.event = Event.ON_DISPLAY_POWER
+        ctx.displayed_power = float(skill.power)
+        self.bus.fire(Event.ON_DISPLAY_POWER, ctx)
+
+        # 6-8. 伤害计算（仅 attack 类才造伤；defense/state 不一定）
+        if skill.power > 0 and skill.damage_class != "status":
+            atk, df = self._select_atk_df(user, foe, skill)
+            atk_stage = user.stat_stages.get(self._stage_key_for(skill), 0)
+            df_stage = foe.stat_stages.get(self._stage_key_for_def(skill), 0)
+            from rkrl.core.formula import compute_stat_stage_buff, compute_damage, DamageInputs
+            stage_buff = compute_stat_stage_buff(atk_stage, df_stage)
+            stab = config.STAB_MULTIPLIER if skill.skill_type in user.sprite.types else 1.0
+            type_mult = self.typechart.multi_multiplier(skill.skill_type, foe.sprite.types)
+            # combo_count
+            ctx.event = Event.ON_DAMAGE_CALC
+            ctx.combo_count = 1
+            self.bus.fire(Event.ON_DAMAGE_CALC, ctx)
+            combo_count = ctx.combo_count if skill.combo_tag else 1
+
+            inputs = DamageInputs(
+                atk=atk, df=df, displayed_power=ctx.displayed_power,
+                stat_stage_buff=stage_buff, stab=stab, type_mult=type_mult,
+                weather_mod=self._weather_mod(skill),
+                damage_reduction=ctx.damage_reduction,
+                combo_count=int(combo_count),
+            )
+            damage = compute_damage(inputs)
+            ctx.damage = damage
+            # 9. 造成伤害
+            foe.take_damage(damage)
+            self.state.log({"type": "damage", "from": user_side, "to": foe_side,
+                           "amount": damage, "skill": skill.id})
+
+        # 10. on_after_damage（技能的 effects 触发）
+        ctx.event = Event.ON_AFTER_DAMAGE
+        self._fire_skill_effects(skill, ctx, only_hook="on_after_damage")
+        self.bus.fire(Event.ON_AFTER_DAMAGE, ctx)
+
+        # 11. on_after_hit（对手特性）
+        ctx_hit = EventContext(
+            event=Event.ON_AFTER_HIT, engine=self,
+            subject=foe, target=user, skill=skill, side_index=foe_side,
+        )
+        self.bus.fire(Event.ON_AFTER_HIT, ctx_hit)
+
+        return True
+
+    def _select_atk_df(self, user, foe, skill):
+        """物理用 atk vs df；魔法用 matk vs mdf。"""
+        if skill.damage_class == "physical":
+            return user.stats.atk, foe.stats.df
+        elif skill.damage_class == "magical":
+            return user.stats.matk, foe.stats.mdf
+        return 0, 1
+
+    def _stage_key_for(self, skill):
+        if skill.damage_class == "physical":
+            return "atk"
+        return "matk"
+
+    def _stage_key_for_def(self, skill):
+        if skill.damage_class == "physical":
+            return "df"
+        return "mdf"
+
+    def _weather_mod(self, skill):
+        """天气影响（默认 1.0；具体天气由 hook 改 ctx，目前简化）"""
+        return 1.0
+
+    def _fire_skill_effects(self, skill, ctx, only_hook: str) -> None:
+        """触发技能的 EffectSpec 里 hook == only_hook 的效果。"""
+        from rkrl.core.handlers import get_handler
+        for eff in skill.effects:
+            if eff.hook != only_hook:
+                continue
+            actual = get_handler(eff.handler_ref)
+            # 注入参数
+            inner = EventContext(
+                event=ctx.event, engine=self,
+                subject=ctx.subject, target=ctx.target, skill=ctx.skill,
+                side_index=ctx.side_index,
+                handler_params=eff.params or {},
+                handler_condition=eff.condition,
+                displayed_power=ctx.displayed_power,
+                damage=ctx.damage,
+            )
+            actual(inner)
+
+    # ===== 回合循环 =====
+
+    def resolve_turn(self, actions: list) -> None:
+        """推进一回合。actions 是双方的动作列表（长度 2）。"""
+        if self.state.ended:
+            raise RuntimeError("battle already ended")
+
+        # === TURN_START ===
+        ctx_ts = EventContext(event=Event.ON_TURN_START, engine=self,
+                             payload={"turn": self.state.turn})
+        self.bus.fire(Event.ON_TURN_START, ctx_ts)
+        # buff/mark tick
+        self._tick_all_buffs()
+        self._tick_all_marks()
+
+        # === ACTION_RESOLVE ===
+        # 应对检测（仅当双方都技能时）
+        skill_actions = [a for a in actions if a.kind == "skill"]
+        counter_side = None
+        if len(skill_actions) == 2:
+            sk0 = self._get_active_skill(0, skill_actions[0].skill_index)
+            sk1 = self._get_active_skill(1, skill_actions[1].skill_index)
+            if sk0 is not None and sk1 is not None:
+                counter_side = detect_counter(sk0, sk1)
+
+        if counter_side is not None:
+            # 应对方先手 + 触发 on_counter
+            counter_action = skill_actions[counter_side]
+            counter_skill = self._get_active_skill(counter_side, counter_action.skill_index)
+            if counter_skill is not None:
+                self._fire_counter_effects(counter_skill, counter_side)
+            # 应对方先执行
+            self._execute_action(counter_action)
+            # 对方后执行（可能被 interrupt_target 中断）
+            other_action = actions[1 - counter_side]
+            if not self._was_interrupted(counter_skill):
+                self._execute_action(other_action)
+        else:
+            order = self.compute_action_order(actions)
+            for action in order:
+                self._execute_action(action)
+
+        # === 力竭检查 + 终止判定 ===
+        self._check_termination()
+
+        # === TURN_END ===
+        if not self.state.ended:
+            ctx_te = EventContext(event=Event.ON_TURN_END, engine=self,
+                                 payload={"turn": self.state.turn})
+            self.bus.fire(Event.ON_TURN_END, ctx_te)
+            self.state.turn += 1
+            # 回合上限
+            if self.state.turn >= config.TURN_LIMIT and not self.state.ended:
+                self._terminate_by_turn_limit()
+
+    def _execute_action(self, action) -> None:
+        """执行单个动作（切换或技能）。"""
+        if action.kind == "switch":
+            self.execute_switch(side_idx=action.side, target_index=action.target_index)
+        elif action.kind == "skill":
+            skill = self._get_active_skill(action.side, action.skill_index)
+            if skill is not None:
+                self.execute_skill(user_side=action.side, skill=skill)
+
+    def _fire_counter_effects(self, skill, counter_side: int) -> None:
+        """触发技能的 on_counter effects。"""
+        from rkrl.core.handlers import get_handler
+        user = self.state.sides[counter_side].active
+        foe = self.state.sides[1 - counter_side].active
+        for eff in skill.effects:
+            if eff.hook != "on_counter":
+                continue
+            actual = get_handler(eff.handler_ref)
+            ctx = EventContext(
+                event=Event.ON_AFTER_DAMAGE, engine=self,
+                subject=user, target=foe, skill=skill, side_index=counter_side,
+                handler_params=eff.params or {},
+                handler_condition=eff.condition,
+            )
+            actual(ctx)
+
+    def _was_interrupted(self, counter_skill) -> bool:
+        """检查 counter_skill 的 on_counter effects 是否含 interrupt_target。"""
+        if counter_skill is None:
+            return False
+        for eff in counter_skill.effects:
+            if eff.hook == "on_counter" and eff.params and eff.params.get("interrupt_target"):
+                return True
+        return False
+
+    def _tick_all_buffs(self) -> None:
+        from rkrl.core.effects.buffs import tick_all
+        tick_all(self)
+
+    def _tick_all_marks(self) -> None:
+        from rkrl.core.effects.marks import tick_all
+        tick_all(self)
+
+    def _check_termination(self) -> None:
+        from rkrl.core.termination import check_termination
+        check_termination(self)
+
+    def _terminate_by_turn_limit(self) -> None:
+        from rkrl.core.termination import terminate_by_turn_limit
+        terminate_by_turn_limit(self)
