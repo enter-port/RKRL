@@ -146,6 +146,26 @@ def ef_set_weather(ctx: EventContext) -> None:
     ctx.engine.state.weather_turns = p.get("turns", 5)
 
 
+@register("ef_heal_pct_max_hp")
+def ef_heal_pct_max_hp(ctx: EventContext) -> None:
+    """按 max_hp 百分比回血。"""
+    pct = ctx.handler_params.get("pct", 0.0)
+    kind, sprite, _ = _resolve_target(ctx)
+    if kind != "sprite" or sprite is None or sprite.stats is None:
+        # mark tick 时 subject 可能是 None；尝试用 subject
+        sprite = ctx.subject
+    if sprite is None or sprite.stats is None:
+        return
+    sprite.heal(int(sprite.stats.hp * pct))
+
+
+@register("ef_set_damage_reduction")
+def ef_set_damage_reduction(ctx: EventContext) -> None:
+    """设置减伤（取最大值）。"""
+    reduction = ctx.handler_params.get("reduction", 0.0)
+    ctx.damage_reduction = max(ctx.damage_reduction, reduction)
+
+
 @register("ef_noop")
 def ef_noop(ctx: EventContext) -> None:
     """No-op handler，用于不需要副作用的占位。"""

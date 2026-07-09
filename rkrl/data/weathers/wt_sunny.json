@@ -1,0 +1,5 @@
+{
+  "id": "wt_sunny", "name": "晴天",
+  "power_bonus": {"fire": 1.5, "water": 0.5},
+  "duration": 5
+}

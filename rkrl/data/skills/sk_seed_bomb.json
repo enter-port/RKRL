@@ -1,0 +1,5 @@
+{
+  "id": "sk_seed_bomb", "name": "种子炸弹",
+  "skill_type": "grass", "damage_class": "physical", "tactic_class": "attack",
+  "power": 80, "energy_cost": 3
+}

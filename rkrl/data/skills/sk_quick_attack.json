@@ -1,0 +1,5 @@
+{
+  "id": "sk_quick_attack", "name": "电光石火",
+  "skill_type": "normal", "damage_class": "physical", "tactic_class": "attack",
+  "power": 40, "energy_cost": 1, "priority": 1
+}

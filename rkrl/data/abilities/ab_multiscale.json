@@ -1,0 +1,16 @@
+{
+  "id": "ab_multiscale", "name": "多重鳞片",
+  "description": "上场时获得 30% 减伤 buff，3 回合",
+  "hooks": [
+    {
+      "event": "on_switch_in",
+      "handler_ref": "ef_apply_buff",
+      "params": {
+        "buff_id": "buf_multiscale", "target": "self", "layers": 1,
+        "max_layers": 1, "polarity": "buff",
+        "persistent_on_switch": false, "expires_in": 3,
+        "hooks": [["on_damage_calc", "ef_set_damage_reduction", {"reduction": 0.3}]]
+      }
+    }
+  ]
+}

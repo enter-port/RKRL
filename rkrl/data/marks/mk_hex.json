@@ -1,0 +1,4 @@
+{
+  "id": "mk_hex", "name": "诅咒", "polarity": "negative",
+  "hooks": [["on_mark_tick", "ef_damage_pct", {"per_layer": 0.05, "of": "max_hp", "target": "self"}]]
+}

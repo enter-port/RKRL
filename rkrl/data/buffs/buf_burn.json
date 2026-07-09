@@ -1,0 +1,5 @@
+{
+  "id": "buf_burn", "name": "燃烧", "polarity": "debuff",
+  "max_layers": 9, "persistent_on_switch": false,
+  "hooks": [["on_buff_tick", "ef_damage_pct", {"per_layer": 0.04, "of": "max_hp", "target": "self"}]]
+}

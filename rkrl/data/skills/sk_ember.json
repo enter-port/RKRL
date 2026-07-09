@@ -1,0 +1,5 @@
+{
+  "id": "sk_ember", "name": "火星",
+  "skill_type": "fire", "damage_class": "magical", "tactic_class": "attack",
+  "power": 40, "energy_cost": 1
+}

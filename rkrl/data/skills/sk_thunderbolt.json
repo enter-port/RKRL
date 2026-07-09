@@ -1,0 +1,5 @@
+{
+  "id": "sk_thunderbolt", "name": "十万伏特",
+  "skill_type": "electric", "damage_class": "magical", "tactic_class": "attack",
+  "power": 90, "energy_cost": 3, "can_counter": true
+}

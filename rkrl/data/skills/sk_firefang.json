@@ -1,0 +1,5 @@
+{
+  "id": "sk_firefang", "name": "火焰牙",
+  "skill_type": "fire", "damage_class": "physical", "tactic_class": "attack",
+  "power": 65, "energy_cost": 2, "priority": 1, "can_counter": true
+}

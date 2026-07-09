@@ -1,0 +1,14 @@
+{
+  "id": "sk_leech_seed", "name": "寄生种子",
+  "skill_type": "grass", "damage_class": "status", "tactic_class": "state",
+  "power": 0, "energy_cost": 2,
+  "effects": [
+    {"hook": "on_after_damage", "handler_ref": "ef_apply_buff",
+     "params": {
+       "buff_id": "buf_leech", "target": "foe", "layers": 1,
+       "max_layers": 1, "polarity": "debuff",
+       "persistent_on_switch": false, "expires_in": null,
+       "hooks": [["on_buff_tick", "ef_damage_pct", {"per_layer": 0.06, "of": "max_hp", "target": "self"}]]
+     }}
+  ]
+}

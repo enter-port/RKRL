@@ -57,19 +57,22 @@ def test_tick_buff_fires_handlers():
 
     # 注册 ef_damage_pct handler
     from rkrl.core.handlers import register, HANDLERS
-    HANDLERS.clear()
-    @register("ef_damage_pct_for_test")
+    test_name = "ef_damage_pct_for_test_unique"
+    @register(test_name)
     def _damage(ctx):
         per_layer = ctx.handler_params.get("per_layer", 0.0)
         layers = ctx.subject.active_buffs["buf_burn"].layers
         max_hp = ctx.subject.stats.hp
         ctx.subject.take_damage(int(max_hp * per_layer * layers))
 
-    apply_buff(battle=b, sprite=sprite, buff_id="buf_burn", layers=3,
-               max_layers=9, polarity="debuff",
-               persistent_on_switch=False, expires_in=None,
-               hooks=(("on_buff_tick", "ef_damage_pct_for_test", {"per_layer": 0.04}),))
-    initial_hp = sprite.hp
-    tick_buff(battle=b, sprite=sprite)
-    # 3 层 × 0.04 × 1000 = 120
-    assert sprite.hp == initial_hp - 120
+    try:
+        apply_buff(battle=b, sprite=sprite, buff_id="buf_burn", layers=3,
+                   max_layers=9, polarity="debuff",
+                   persistent_on_switch=False, expires_in=None,
+                   hooks=(("on_buff_tick", test_name, {"per_layer": 0.04}),))
+        initial_hp = sprite.hp
+        tick_buff(battle=b, sprite=sprite)
+        # 3 层 × 0.04 × 1000 = 120
+        assert sprite.hp == initial_hp - 120
+    finally:
+        HANDLERS.pop(test_name, None)

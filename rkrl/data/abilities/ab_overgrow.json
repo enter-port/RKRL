@@ -1,0 +1,12 @@
+{
+  "id": "ab_overgrow", "name": "茂盛",
+  "description": "HP < 1/3 时草系技能显示威力 ×1.5",
+  "hooks": [
+    {
+      "event": "on_display_power",
+      "handler_ref": "ef_power_mul",
+      "condition": {"self_hp_below": 0.33, "skill_type": "grass"},
+      "params": {"mul": 1.5}
+    }
+  ]
+}

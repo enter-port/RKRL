@@ -43,10 +43,5 @@ def test_tick_all_marks():
     apply_mark(battle=b, side_idx=0, mark_id="mk_x", polarity="positive",
                applied_turn=0, expires_in=None,
                hooks=(("on_mark_tick", "ef_noop", {}),))
-    # 注册 ef_noop
-    from rkrl.core.handlers import register, HANDLERS
-    HANDLERS.clear()
-    @register("ef_noop")
-    def _noop(ctx): ctx.payload["called"] = True
-    # 不会报错即可
+    # ef_noop 已在 builtin_handlers 注册；不会报错即可
     tick_all(b)

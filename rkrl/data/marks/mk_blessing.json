@@ -1,0 +1,4 @@
+{
+  "id": "mk_blessing", "name": "祝福", "polarity": "positive",
+  "hooks": [["on_mark_tick", "ef_heal_pct_max_hp", {"pct": 0.05, "target": "self"}]]
+}

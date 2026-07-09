@@ -1,0 +1,9 @@
+{
+  "id": "spr_draco", "name": "苍穹龙", "types": ["dragon", "fire"],
+  "base": {"hp": 105, "atk": 100, "matk": 100, "df": 85, "mdf": 85, "spd": 95},
+  "learnable_skills": ["sk_dragon_claw", "sk_flamethrower", "sk_dragon_dance", "sk_dragon_breath"],
+  "selectable_abilities": ["ab_intimidate", "ab_multiscale"],
+  "default_ability": "ab_intimidate",
+  "nature": {"name": "坦率", "up": null, "down": null},
+  "iv_focus": ["atk", "matk", "spd"]
+}

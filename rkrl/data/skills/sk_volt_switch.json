@@ -1,0 +1,5 @@
+{
+  "id": "sk_volt_switch", "name": "伏特替换",
+  "skill_type": "electric", "damage_class": "magical", "tactic_class": "state",
+  "power": 70, "energy_cost": 3
+}

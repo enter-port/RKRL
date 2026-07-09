@@ -1,0 +1,5 @@
+{
+  "id": "buf_leech", "name": "寄生", "polarity": "debuff",
+  "max_layers": 1, "persistent_on_switch": false,
+  "hooks": [["on_buff_tick", "ef_damage_pct", {"per_layer": 0.06, "of": "max_hp", "target": "self"}]]
+}

@@ -1,0 +1,9 @@
+{
+  "id": "sk_splash", "name": "水花",
+  "skill_type": "water", "damage_class": "status", "tactic_class": "state",
+  "power": 0, "energy_cost": 1,
+  "effects": [
+    {"hook": "on_after_damage", "handler_ref": "ef_stat_stage_up",
+     "params": {"stat": "spd", "stages": 1, "target": "self"}}
+  ]
+}

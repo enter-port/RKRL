@@ -1,0 +1,11 @@
+{
+  "id": "ab_intimidate", "name": "威吓",
+  "description": "上场时对手攻击 -1",
+  "hooks": [
+    {
+      "event": "on_switch_in",
+      "handler_ref": "ef_stat_stage_up",
+      "params": {"stat": "atk", "stages": -1, "target": "foe"}
+    }
+  ]
+}

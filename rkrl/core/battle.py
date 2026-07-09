@@ -10,6 +10,8 @@ from rkrl.core.formula import compute_stat
 from rkrl.core.models import Ability, Sprite, Skill, BaseStats
 from rkrl.core.runtime import BattleState, SideState, SpriteRuntime
 from rkrl.core.typechart import TypeChart
+# 触发 builtin_handlers 的 @register
+from rkrl.core import builtin_handlers  # noqa: F401
 
 
 # 应对映射：(应对方 tactic, 被应对方 tactic) → 是否应对

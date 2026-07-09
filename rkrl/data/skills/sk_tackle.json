@@ -1,0 +1,5 @@
+{
+  "id": "sk_tackle", "name": "撞击",
+  "skill_type": "normal", "damage_class": "physical", "tactic_class": "attack",
+  "power": 40, "energy_cost": 1
+}

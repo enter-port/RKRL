@@ -1,0 +1,16 @@
+{
+  "id": "ab_volt_absorb", "name": "蓄电",
+  "description": "受到电系技能时回复 25% 最大 HP",
+  "passive_modifiers": [
+    {"target": "type_immunity", "op": "immune", "value": 0,
+     "condition": {"type": "electric"}}
+  ],
+  "hooks": [
+    {
+      "event": "on_after_hit",
+      "handler_ref": "ef_heal_pct_max_hp",
+      "condition": {"skill_type": "electric"},
+      "params": {"pct": 0.25, "target": "self"}
+    }
+  ]
+}

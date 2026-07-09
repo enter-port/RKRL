@@ -1,0 +1,5 @@
+{
+  "id": "buf_multiscale", "name": "多重鳞片", "polarity": "buff",
+  "max_layers": 1, "persistent_on_switch": false,
+  "hooks": [["on_damage_calc", "ef_set_damage_reduction", {"reduction": 0.3}]]
+}

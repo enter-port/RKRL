@@ -1,0 +1,5 @@
+{
+  "id": "sk_dragon_breath", "name": "龙之吐息",
+  "skill_type": "dragon", "damage_class": "magical", "tactic_class": "attack",
+  "power": 70, "energy_cost": 2
+}

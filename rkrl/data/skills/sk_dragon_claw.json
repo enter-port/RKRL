@@ -1,0 +1,5 @@
+{
+  "id": "sk_dragon_claw", "name": "龙爪",
+  "skill_type": "dragon", "damage_class": "physical", "tactic_class": "attack",
+  "power": 80, "energy_cost": 2, "can_counter": true
+}

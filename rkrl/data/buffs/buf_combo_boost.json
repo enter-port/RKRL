@@ -1,0 +1,5 @@
+{
+  "id": "buf_combo_boost", "name": "连击增益", "polarity": "buff",
+  "max_layers": 5, "persistent_on_switch": false,
+  "hooks": [["on_damage_calc", "ef_noop", {"combo_add": 1}]]
+}
