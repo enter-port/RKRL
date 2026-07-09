@@ -83,3 +83,30 @@ obs, info = env.reset(seed=42)
 三层架构 — 数据层(JSON) / 注册表层(handler registry) / 引擎层(event bus + state machine)。
 引擎核心零具体效果硬编码，所有"扣血/能力升降/印记"等由 JSON + 通用 handler 驱动。
 `tests/static_check/` 自动扫描 `core/` 防止具体效果名污染。
+
+## Web UI（Plan 2）
+
+### 启动后端
+
+```bash
+.venv/Scripts/python.exe -m pip install -e ".[api]"
+.venv/Scripts/python.exe -m uvicorn api.server:app --reload --port 8000
+```
+
+### 启动前端
+
+```bash
+cd web
+npm install
+npm run dev
+# 浏览器打开 http://localhost:5173
+```
+
+### 玩法
+
+1. 在表单里填队伍（默认 6 只精灵 id）
+2. 选择对手：随机 AI 或人类
+3. 点"创建并加入"
+4. 用技能按钮 / 切换按钮 / 聚能按钮 操作
+5. 灰色按钮 = 当前不可用（能量不足、力竭等）
+6. 战斗日志显示事件流；调试面板可看完整 state JSON
