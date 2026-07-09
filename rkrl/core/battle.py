@@ -84,6 +84,10 @@ class Battle:
         # 注册所有特性/buff/mark 的 hooks（暂时只特性）
         self._register_ability_hooks()
 
+        # 注入聚能技能（确保每只精灵都可用）
+        from rkrl.core.effects.energy import inject_gather_skill
+        inject_gather_skill(self)
+
     def _build_side(
         self,
         sprites: list[Sprite],
