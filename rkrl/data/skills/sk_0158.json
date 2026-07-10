@@ -1,0 +1,16 @@
+{
+  "id": "sk_0158",
+  "name": "聒噪",
+  "skill_type": "normal",
+  "damage_class": "status",
+  "tactic_class": "state",
+  "power": 0,
+  "energy_cost": 3,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "敌方获得全攻击技能能耗+3，持续3回合。",
+  "_source_spirit": ""
+}

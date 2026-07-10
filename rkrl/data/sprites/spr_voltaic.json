@@ -1,9 +1,36 @@
 {
-  "id": "spr_voltaic", "name": "雷霆豹", "types": ["electric"],
-  "base": {"hp": 90, "atk": 100, "matk": 80, "df": 65, "mdf": 75, "spd": 120},
-  "learnable_skills": ["sk_thunderbolt", "sk_volt_switch", "sk_quick_attack", "sk_thunder_wave"],
-  "selectable_abilities": ["ab_volt_absorb"],
+  "id": "spr_voltaic",
+  "name": "雷霆豹",
+  "types": [
+    "electric"
+  ],
+  "base": {
+    "hp": 90,
+    "atk": 100,
+    "matk": 80,
+    "df": 65,
+    "mdf": 75,
+    "spd": 120
+  },
+  "learnable_skills": [
+    "sk_0343",
+    "sk_0344",
+    "sk_0345",
+    "sk_0346",
+    "sk_0347"
+  ],
+  "selectable_abilities": [
+    "ab_volt_absorb"
+  ],
   "default_ability": "ab_volt_absorb",
-  "nature": {"name": "急躁", "up": "spd", "down": "df"},
-  "iv_focus": ["atk", "spd", "hp"]
+  "nature": {
+    "name": "急躁",
+    "up": "spd",
+    "down": "df"
+  },
+  "iv_focus": [
+    "atk",
+    "spd",
+    "hp"
+  ]
 }

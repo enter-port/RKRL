@@ -1,0 +1,16 @@
+{
+  "id": "sk_0074",
+  "name": "心灵洞悉",
+  "skill_type": "illusion",
+  "damage_class": "status",
+  "tactic_class": "state",
+  "power": 0,
+  "energy_cost": 7,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "敌方获得星陨，获得层数等于敌方印记层数。",
+  "_source_spirit": ""
+}

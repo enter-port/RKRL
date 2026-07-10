@@ -1,0 +1,16 @@
+{
+  "id": "sk_0203",
+  "name": "星星撞击",
+  "skill_type": "normal",
+  "damage_class": "magical",
+  "tactic_class": "attack",
+  "power": 80,
+  "energy_cost": 2,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "对敌方精灵造成魔法伤害。",
+  "_source_spirit": ""
+}

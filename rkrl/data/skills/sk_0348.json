@@ -1,0 +1,16 @@
+{
+  "id": "sk_0348",
+  "name": "闪击折返",
+  "skill_type": "electric",
+  "damage_class": "physical",
+  "tactic_class": "attack",
+  "power": 45,
+  "energy_cost": 5,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "造成物伤，2连击，自己脱离。",
+  "_source_spirit": ""
+}

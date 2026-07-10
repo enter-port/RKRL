@@ -1,0 +1,16 @@
+{
+  "id": "sk_0416",
+  "name": "反弹",
+  "skill_type": "cute",
+  "damage_class": "status",
+  "tactic_class": "state",
+  "power": 0,
+  "energy_cost": 5,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "将自己的萌化转移给敌方。",
+  "_source_spirit": ""
+}

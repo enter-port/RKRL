@@ -1,0 +1,16 @@
+{
+  "id": "sk_0053",
+  "name": "岩土暴击",
+  "skill_type": "ground",
+  "damage_class": "physical",
+  "tactic_class": "attack",
+  "power": 140,
+  "energy_cost": 8,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "造成物伤，每被攻击1次。本技能能耗永久-1。",
+  "_source_spirit": ""
+}

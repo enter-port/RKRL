@@ -1,0 +1,16 @@
+{
+  "id": "sk_0181",
+  "name": "能量刃",
+  "skill_type": "normal",
+  "damage_class": "physical",
+  "tactic_class": "attack",
+  "power": 70,
+  "energy_cost": 3,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": true,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "造成物伤，每应对成功1次，本技能威力永久+90。",
+  "_source_spirit": ""
+}

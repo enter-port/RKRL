@@ -1,0 +1,16 @@
+{
+  "id": "sk_0308",
+  "name": "双响炮",
+  "skill_type": "fire",
+  "damage_class": "physical",
+  "tactic_class": "attack",
+  "power": 25,
+  "energy_cost": 1,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "造成物伤，2连击。",
+  "_source_spirit": ""
+}

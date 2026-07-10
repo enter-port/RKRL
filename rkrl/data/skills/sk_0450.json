@@ -1,0 +1,16 @@
+{
+  "id": "sk_0450",
+  "name": "虫刺",
+  "skill_type": "bug",
+  "damage_class": "magical",
+  "tactic_class": "attack",
+  "power": 15,
+  "energy_cost": 1,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "造成魔伤，3连击。",
+  "_source_spirit": ""
+}

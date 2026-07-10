@@ -1,0 +1,16 @@
+{
+  "id": "sk_0323",
+  "name": "易燃物质",
+  "skill_type": "fire",
+  "damage_class": "magical",
+  "tactic_class": "attack",
+  "power": 30,
+  "energy_cost": 3,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "造成魔伤，2连击，每次连击使敌方获得2层灼烧。",
+  "_source_spirit": ""
+}

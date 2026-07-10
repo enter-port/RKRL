@@ -1,0 +1,16 @@
+{
+  "id": "sk_0332",
+  "name": "燃尽",
+  "skill_type": "fire",
+  "damage_class": "magical",
+  "tactic_class": "attack",
+  "power": 155,
+  "energy_cost": 4,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "造成魔伤，敌方每失去5%生命，本次技能威力-5。",
+  "_source_spirit": ""
+}

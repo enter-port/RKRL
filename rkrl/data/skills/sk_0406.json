@@ -1,0 +1,16 @@
+{
+  "id": "sk_0406",
+  "name": "飞叶",
+  "skill_type": "grass",
+  "damage_class": "physical",
+  "tactic_class": "attack",
+  "power": 40,
+  "energy_cost": 0,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "对敌方精灵造成物理伤害。",
+  "_source_spirit": ""
+}

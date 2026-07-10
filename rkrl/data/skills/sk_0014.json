@@ -1,0 +1,16 @@
+{
+  "id": "sk_0014",
+  "name": "过曝",
+  "skill_type": "light",
+  "damage_class": "magical",
+  "tactic_class": "attack",
+  "power": 60,
+  "energy_cost": 3,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "造成魔伤，每使用过1个其他系别技能，本技能威力永久+30。",
+  "_source_spirit": ""
+}

@@ -1,9 +1,0 @@
-{
-  "id": "sk_leaf_storm", "name": "叶暴",
-  "skill_type": "grass", "damage_class": "magical", "tactic_class": "attack",
-  "power": 110, "energy_cost": 4, "can_counter": true,
-  "effects": [
-    {"hook": "on_after_damage", "handler_ref": "ef_stat_stage_up",
-     "params": {"stat": "matk", "stages": -1, "target": "self"}}
-  ]
-}

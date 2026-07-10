@@ -1,0 +1,16 @@
+{
+  "id": "sk_0242",
+  "name": "影袭",
+  "skill_type": "martial",
+  "damage_class": "physical",
+  "tactic_class": "attack",
+  "power": 100,
+  "energy_cost": 3,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "对敌方精灵造成物理伤害。",
+  "_source_spirit": ""
+}

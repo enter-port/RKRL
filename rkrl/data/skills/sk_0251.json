@@ -1,0 +1,16 @@
+{
+  "id": "sk_0251",
+  "name": "硬门",
+  "skill_type": "martial",
+  "damage_class": "status",
+  "tactic_class": "defense",
+  "power": 0,
+  "energy_cost": 2,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": true,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "应对攻击：打断被应对技能，并造成75威力物伤。",
+  "_source_spirit": ""
+}

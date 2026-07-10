@@ -1,0 +1,16 @@
+{
+  "id": "sk_0297",
+  "name": "水花四溅",
+  "skill_type": "water",
+  "damage_class": "magical",
+  "tactic_class": "attack",
+  "power": 20,
+  "energy_cost": 3,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "造成魔伤，4连击。",
+  "_source_spirit": ""
+}

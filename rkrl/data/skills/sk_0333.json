@@ -1,0 +1,16 @@
+{
+  "id": "sk_0333",
+  "name": "爆裂飞弹",
+  "skill_type": "fire",
+  "damage_class": "magical",
+  "tactic_class": "attack",
+  "power": 160,
+  "energy_cost": 7,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "对敌方精灵造成魔法伤害。",
+  "_source_spirit": ""
+}

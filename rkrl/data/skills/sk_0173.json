@@ -1,0 +1,16 @@
+{
+  "id": "sk_0173",
+  "name": "天旋地转",
+  "skill_type": "normal",
+  "damage_class": "physical",
+  "tactic_class": "attack",
+  "power": 60,
+  "energy_cost": 3,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "造成物理伤害，先手+1，迸发：本次技能威力+30。",
+  "_source_spirit": ""
+}

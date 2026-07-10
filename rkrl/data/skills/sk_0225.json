@@ -1,0 +1,16 @@
+{
+  "id": "sk_0225",
+  "name": "钢铁洪流",
+  "skill_type": "machine",
+  "damage_class": "physical",
+  "tactic_class": "attack",
+  "power": 80,
+  "energy_cost": 3,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "造成物伤，本技能位于4号位时威力+80，传动。",
+  "_source_spirit": ""
+}

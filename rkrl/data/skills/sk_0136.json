@@ -1,0 +1,16 @@
+{
+  "id": "sk_0136",
+  "name": "骗局",
+  "skill_type": "dark",
+  "damage_class": "magical",
+  "tactic_class": "attack",
+  "power": 110,
+  "energy_cost": 4,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "造成魔伤，能量不足时，消耗5%生命代替1能量。",
+  "_source_spirit": ""
+}

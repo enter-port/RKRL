@@ -1,0 +1,16 @@
+{
+  "id": "sk_0082",
+  "name": "星云漩涡",
+  "skill_type": "illusion",
+  "damage_class": "physical",
+  "tactic_class": "attack",
+  "power": 60,
+  "energy_cost": 1,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "对敌方精灵造成物理伤害。",
+  "_source_spirit": ""
+}

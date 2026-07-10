@@ -1,0 +1,16 @@
+{
+  "id": "sk_0139",
+  "name": "主场优势",
+  "skill_type": "normal",
+  "damage_class": "status",
+  "tactic_class": "state",
+  "power": 0,
+  "energy_cost": 3,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "自己获得1层攻击印记。",
+  "_source_spirit": ""
+}

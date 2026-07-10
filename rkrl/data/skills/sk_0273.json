@@ -1,0 +1,16 @@
+{
+  "id": "sk_0273",
+  "name": "腐蚀酸液",
+  "skill_type": "poison",
+  "damage_class": "magical",
+  "tactic_class": "attack",
+  "power": 35,
+  "energy_cost": 2,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "造成魔伤，敌方获得2层中毒。",
+  "_source_spirit": ""
+}

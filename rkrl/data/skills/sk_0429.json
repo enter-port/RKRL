@@ -1,0 +1,16 @@
+{
+  "id": "sk_0429",
+  "name": "破罐破摔",
+  "skill_type": "cute",
+  "damage_class": "magical",
+  "tactic_class": "attack",
+  "power": 80,
+  "energy_cost": 3,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "造成魔伤，自己有增益时，本次技能威力+60。",
+  "_source_spirit": ""
+}

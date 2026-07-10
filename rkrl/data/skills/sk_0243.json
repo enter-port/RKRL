@@ -1,0 +1,16 @@
+{
+  "id": "sk_0243",
+  "name": "截拳",
+  "skill_type": "martial",
+  "damage_class": "physical",
+  "tactic_class": "attack",
+  "power": 85,
+  "energy_cost": 3,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": true,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "造成物伤，应对状态：额外造成打断，回复该技能能耗的能量。",
+  "_source_spirit": ""
+}

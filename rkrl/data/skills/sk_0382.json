@@ -1,0 +1,16 @@
+{
+  "id": "sk_0382",
+  "name": "翼击",
+  "skill_type": "wing",
+  "damage_class": "magical",
+  "tactic_class": "attack",
+  "power": 50,
+  "energy_cost": 3,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "造成魔伤，迅捷。",
+  "_source_spirit": ""
+}

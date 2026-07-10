@@ -1,0 +1,16 @@
+{
+  "id": "sk_0334",
+  "name": "阳火增辉",
+  "skill_type": "fire",
+  "damage_class": "magical",
+  "tactic_class": "attack",
+  "power": 75,
+  "energy_cost": 3,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "造成魔伤，每次击败敌方，本技能威力永久翻倍。",
+  "_source_spirit": ""
+}

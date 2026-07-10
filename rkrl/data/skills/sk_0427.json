@@ -1,0 +1,16 @@
+{
+  "id": "sk_0427",
+  "name": "捧杀",
+  "skill_type": "cute",
+  "damage_class": "status",
+  "tactic_class": "defense",
+  "power": 0,
+  "energy_cost": 4,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": true,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "减伤70%，应对攻击：敌方获得1层萌化。",
+  "_source_spirit": ""
+}

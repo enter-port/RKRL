@@ -1,0 +1,16 @@
+{
+  "id": "sk_0192",
+  "name": "无畏之心",
+  "skill_type": "normal",
+  "damage_class": "status",
+  "tactic_class": "defense",
+  "power": 0,
+  "energy_cost": 5,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": true,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "减伤100%，应对攻击：减免的伤害变为回复自己生命，且本技能能耗永久+2。",
+  "_source_spirit": ""
+}

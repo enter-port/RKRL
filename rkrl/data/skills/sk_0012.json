@@ -1,0 +1,16 @@
+{
+  "id": "sk_0012",
+  "name": "脉冲光线",
+  "skill_type": "light",
+  "damage_class": "magical",
+  "tactic_class": "attack",
+  "power": 40,
+  "energy_cost": 0,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "对敌方精灵造成魔法伤害。",
+  "_source_spirit": ""
+}

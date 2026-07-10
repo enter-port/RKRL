@@ -1,0 +1,16 @@
+{
+  "id": "sk_0079",
+  "name": "偷师",
+  "skill_type": "illusion",
+  "damage_class": "physical",
+  "tactic_class": "attack",
+  "power": 30,
+  "energy_cost": 0,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "造成物伤，自己回复1能量。",
+  "_source_spirit": ""
+}

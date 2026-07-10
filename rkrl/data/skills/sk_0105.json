@@ -1,0 +1,16 @@
+{
+  "id": "sk_0105",
+  "name": "灵光",
+  "skill_type": "ghost",
+  "damage_class": "magical",
+  "tactic_class": "attack",
+  "power": 25,
+  "energy_cost": 3,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "造成魔伤，3连击，若敌方本回合替换精灵，本次技能连击数翻倍。",
+  "_source_spirit": ""
+}

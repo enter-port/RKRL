@@ -1,0 +1,16 @@
+{
+  "id": "sk_0027",
+  "name": "冰晶坠",
+  "skill_type": "ice",
+  "damage_class": "physical",
+  "tactic_class": "attack",
+  "power": 90,
+  "energy_cost": 4,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "造成物伤，敌方获得全技能能耗+1。",
+  "_source_spirit": ""
+}

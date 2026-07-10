@@ -1,0 +1,16 @@
+{
+  "id": "sk_0038",
+  "name": "冰锋横扫",
+  "skill_type": "ice",
+  "damage_class": "magical",
+  "tactic_class": "attack",
+  "power": 0,
+  "energy_cost": 4,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "造成魔伤，本技能威力等于敌方精灵技能总能耗的10倍。",
+  "_source_spirit": ""
+}

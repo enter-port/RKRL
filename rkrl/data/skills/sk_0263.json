@@ -1,0 +1,16 @@
+{
+  "id": "sk_0263",
+  "name": "毒囊",
+  "skill_type": "poison",
+  "damage_class": "physical",
+  "tactic_class": "attack",
+  "power": 20,
+  "energy_cost": 2,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": true,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "造成物伤，敌方获得2层中毒，应对状态：改为获得6层。",
+  "_source_spirit": ""
+}

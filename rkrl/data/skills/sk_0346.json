@@ -1,0 +1,16 @@
+{
+  "id": "sk_0346",
+  "name": "电弧",
+  "skill_type": "electric",
+  "damage_class": "physical",
+  "tactic_class": "attack",
+  "power": 80,
+  "energy_cost": 3,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "造成物伤，迸发：本次技能威力+40。",
+  "_source_spirit": ""
+}

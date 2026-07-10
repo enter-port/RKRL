@@ -1,0 +1,16 @@
+{
+  "id": "sk_0354",
+  "name": "感电",
+  "skill_type": "electric",
+  "damage_class": "magical",
+  "tactic_class": "attack",
+  "power": 60,
+  "energy_cost": 2,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "造成魔伤，每离场1次，本技能使用次数永久+1。",
+  "_source_spirit": ""
+}

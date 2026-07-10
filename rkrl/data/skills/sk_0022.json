@@ -1,0 +1,16 @@
+{
+  "id": "sk_0022",
+  "name": "雾气环绕",
+  "skill_type": "ice",
+  "damage_class": "status",
+  "tactic_class": "state",
+  "power": 0,
+  "energy_cost": 1,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "回复能量，回复值等于敌方技能总能耗的一半。",
+  "_source_spirit": ""
+}

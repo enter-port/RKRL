@@ -1,0 +1,16 @@
+{
+  "id": "sk_0096",
+  "name": "坟场搏击",
+  "skill_type": "ghost",
+  "damage_class": "physical",
+  "tactic_class": "attack",
+  "power": 180,
+  "energy_cost": 4,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "造成物伤，敌方每有1能量，本次技能威力-10%。",
+  "_source_spirit": ""
+}

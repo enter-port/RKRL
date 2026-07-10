@@ -1,0 +1,16 @@
+{
+  "id": "sk_0035",
+  "name": "冰蛋壳",
+  "skill_type": "ice",
+  "damage_class": "status",
+  "tactic_class": "defense",
+  "power": 0,
+  "energy_cost": 3,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": true,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "减伤60%，应对攻击：敌方获得2层减速印记。",
+  "_source_spirit": ""
+}

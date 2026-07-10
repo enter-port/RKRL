@@ -1,0 +1,16 @@
+{
+  "id": "sk_0215",
+  "name": "魔能爆",
+  "skill_type": "normal",
+  "damage_class": "magical",
+  "tactic_class": "attack",
+  "power": 1,
+  "energy_cost": 0,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "造成魔伤，使用时消耗所有能量，消耗越高，伤害越高。",
+  "_source_spirit": ""
+}

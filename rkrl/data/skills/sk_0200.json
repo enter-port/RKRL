@@ -1,0 +1,16 @@
+{
+  "id": "sk_0200",
+  "name": "彗星",
+  "skill_type": "normal",
+  "damage_class": "magical",
+  "tactic_class": "attack",
+  "power": 240,
+  "energy_cost": 0,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "造成魔伤，每失去5%生命，本次技能威力-10，使用后消耗全部生命。",
+  "_source_spirit": ""
+}

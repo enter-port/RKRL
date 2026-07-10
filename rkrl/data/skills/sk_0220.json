@@ -1,0 +1,16 @@
+{
+  "id": "sk_0220",
+  "name": "主轴",
+  "skill_type": "machine",
+  "damage_class": "physical",
+  "tactic_class": "attack",
+  "power": 75,
+  "energy_cost": 2,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "造成物伤，此技能位置不会改变。",
+  "_source_spirit": ""
+}

@@ -1,0 +1,16 @@
+{
+  "id": "sk_0375",
+  "name": "闪击",
+  "skill_type": "wing",
+  "damage_class": "physical",
+  "tactic_class": "attack",
+  "power": 60,
+  "energy_cost": 4,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "造成物伤，速度比敌方越高，本次技能威力越高。",
+  "_source_spirit": ""
+}

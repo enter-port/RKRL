@@ -1,0 +1,16 @@
+{
+  "id": "sk_0135",
+  "name": "牵连",
+  "skill_type": "dark",
+  "damage_class": "magical",
+  "tactic_class": "attack",
+  "power": 85,
+  "energy_cost": 4,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "造成魔伤，敌方每有1只力竭精灵，本次技能威力+30。",
+  "_source_spirit": ""
+}

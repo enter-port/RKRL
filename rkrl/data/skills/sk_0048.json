@@ -1,0 +1,16 @@
+{
+  "id": "sk_0048",
+  "name": "蓄势待发",
+  "skill_type": "ground",
+  "damage_class": "status",
+  "tactic_class": "state",
+  "power": 0,
+  "energy_cost": 4,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "自己获得1层蓄势印记。",
+  "_source_spirit": ""
+}

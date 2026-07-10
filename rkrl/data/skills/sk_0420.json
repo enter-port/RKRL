@@ -1,0 +1,16 @@
+{
+  "id": "sk_0420",
+  "name": "赤子之心",
+  "skill_type": "cute",
+  "damage_class": "status",
+  "tactic_class": "state",
+  "power": 0,
+  "energy_cost": 6,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "场下每个精灵获得萌化，之后回复40%生命和4能量。",
+  "_source_spirit": ""
+}

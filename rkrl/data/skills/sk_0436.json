@@ -1,0 +1,16 @@
+{
+  "id": "sk_0436",
+  "name": "贮藏",
+  "skill_type": "bug",
+  "damage_class": "status",
+  "tactic_class": "state",
+  "power": 0,
+  "energy_cost": 2,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "自己获得双攻+50%，每携带1个0能耗技能，额外+50%。",
+  "_source_spirit": ""
+}

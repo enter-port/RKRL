@@ -1,0 +1,16 @@
+{
+  "id": "sk_0037",
+  "name": "冰冻光线",
+  "skill_type": "ice",
+  "damage_class": "magical",
+  "tactic_class": "attack",
+  "power": 100,
+  "energy_cost": 7,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "造成魔伤，敌方获得全技能能耗+2。",
+  "_source_spirit": ""
+}

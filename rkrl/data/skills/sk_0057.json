@@ -1,0 +1,16 @@
+{
+  "id": "sk_0057",
+  "name": "石锁",
+  "skill_type": "ground",
+  "damage_class": "physical",
+  "tactic_class": "attack",
+  "power": 50,
+  "energy_cost": 3,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "造成物伤，敌方2回合无法更换精灵。",
+  "_source_spirit": ""
+}

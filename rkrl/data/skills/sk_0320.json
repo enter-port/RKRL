@@ -1,0 +1,16 @@
+{
+  "id": "sk_0320",
+  "name": "淬火",
+  "skill_type": "fire",
+  "damage_class": "status",
+  "tactic_class": "defense",
+  "power": 0,
+  "energy_cost": 4,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": true,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "减伤70%，应对攻击：下次攻击技能威力翻倍。",
+  "_source_spirit": ""
+}

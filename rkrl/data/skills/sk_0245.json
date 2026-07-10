@@ -1,0 +1,16 @@
+{
+  "id": "sk_0245",
+  "name": "散手",
+  "skill_type": "martial",
+  "damage_class": "physical",
+  "tactic_class": "attack",
+  "power": 30,
+  "energy_cost": 3,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": true,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "造成物伤，2连击，应对状态：本技能改为6连击。",
+  "_source_spirit": ""
+}

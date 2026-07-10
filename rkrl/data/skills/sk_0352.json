@@ -1,0 +1,16 @@
+{
+  "id": "sk_0352",
+  "name": "引雷",
+  "skill_type": "electric",
+  "damage_class": "magical",
+  "tactic_class": "attack",
+  "power": 35,
+  "energy_cost": 3,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "造成魔伤，2连击，迸发：本次技能威力+15。",
+  "_source_spirit": ""
+}

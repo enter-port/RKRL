@@ -1,0 +1,16 @@
+{
+  "id": "sk_0180",
+  "name": "穿膛",
+  "skill_type": "normal",
+  "damage_class": "physical",
+  "tactic_class": "attack",
+  "power": 65,
+  "energy_cost": 2,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "造成物伤，若敌方能量小于等于2，造成5倍伤害。",
+  "_source_spirit": ""
+}

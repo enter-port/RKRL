@@ -1,0 +1,16 @@
+{
+  "id": "sk_0118",
+  "name": "彼岸之手",
+  "skill_type": "dark",
+  "damage_class": "physical",
+  "tactic_class": "attack",
+  "power": 150,
+  "energy_cost": 10,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "造成物伤，自己每失去10%生命，本技能能耗-1。",
+  "_source_spirit": ""
+}

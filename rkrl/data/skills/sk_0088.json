@@ -1,0 +1,16 @@
+{
+  "id": "sk_0088",
+  "name": "多维击打",
+  "skill_type": "illusion",
+  "damage_class": "magical",
+  "tactic_class": "attack",
+  "power": 20,
+  "energy_cost": 3,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "造成魔伤，1连击，敌方每有1层星陨，本次技能连击数+1。",
+  "_source_spirit": ""
+}

@@ -1,0 +1,16 @@
+{
+  "id": "sk_0077",
+  "name": "超新星馈赠",
+  "skill_type": "illusion",
+  "damage_class": "status",
+  "tactic_class": "state",
+  "power": 0,
+  "energy_cost": 2,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "敌方获得2层星陨，每使用1次，赋予的星陨层数+1。",
+  "_source_spirit": ""
+}

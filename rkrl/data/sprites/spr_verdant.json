@@ -1,9 +1,36 @@
 {
-  "id": "spr_verdant", "name": "翠羽雀", "types": ["grass"],
-  "base": {"hp": 100, "atk": 70, "matk": 90, "df": 80, "mdf": 80, "spd": 90},
-  "learnable_skills": ["sk_leaf_storm", "sk_synthesis", "sk_seed_bomb", "sk_leech_seed"],
-  "selectable_abilities": ["ab_overgrow"],
+  "id": "spr_verdant",
+  "name": "翠羽雀",
+  "types": [
+    "grass"
+  ],
+  "base": {
+    "hp": 100,
+    "atk": 70,
+    "matk": 90,
+    "df": 80,
+    "mdf": 80,
+    "spd": 90
+  },
+  "learnable_skills": [
+    "sk_0396",
+    "sk_0397",
+    "sk_0398",
+    "sk_0399",
+    "sk_0400"
+  ],
+  "selectable_abilities": [
+    "ab_overgrow"
+  ],
   "default_ability": "ab_overgrow",
-  "nature": {"name": "胆小", "up": "spd", "down": "atk"},
-  "iv_focus": ["matk", "spd", "hp"]
+  "nature": {
+    "name": "胆小",
+    "up": "spd",
+    "down": "atk"
+  },
+  "iv_focus": [
+    "matk",
+    "spd",
+    "hp"
+  ]
 }

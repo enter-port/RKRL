@@ -1,0 +1,16 @@
+{
+  "id": "sk_0303",
+  "name": "天火",
+  "skill_type": "fire",
+  "damage_class": "status",
+  "tactic_class": "state",
+  "power": 0,
+  "energy_cost": 3,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": true,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "敌方获得10层灼烧，应对防御：改为获得30层。",
+  "_source_spirit": ""
+}

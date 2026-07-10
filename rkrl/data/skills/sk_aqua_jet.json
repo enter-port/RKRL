@@ -1,5 +1,0 @@
-{
-  "id": "sk_aqua_jet", "name": "水流喷射",
-  "skill_type": "water", "damage_class": "physical", "tactic_class": "attack",
-  "power": 40, "energy_cost": 2, "priority": 1
-}

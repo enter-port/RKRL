@@ -1,0 +1,16 @@
+{
+  "id": "sk_0360",
+  "name": "超导加速",
+  "skill_type": "electric",
+  "damage_class": "magical",
+  "tactic_class": "attack",
+  "power": 60,
+  "energy_cost": 2,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "造成魔伤，自己获得速度+30。",
+  "_source_spirit": ""
+}

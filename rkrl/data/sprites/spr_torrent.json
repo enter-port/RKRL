@@ -1,9 +1,36 @@
 {
-  "id": "spr_torrent", "name": "沧澜龟", "types": ["water"],
-  "base": {"hp": 110, "atk": 60, "matk": 110, "df": 90, "mdf": 90, "spd": 60},
-  "learnable_skills": ["sk_water_pulse", "sk_aqua_jet", "sk_splash", "sk_leech_seed", "sk_tail_whip"],
-  "selectable_abilities": ["ab_torrent"],
+  "id": "spr_torrent",
+  "name": "沧澜龟",
+  "types": [
+    "water"
+  ],
+  "base": {
+    "hp": 110,
+    "atk": 60,
+    "matk": 110,
+    "df": 90,
+    "mdf": 90,
+    "spd": 60
+  },
+  "learnable_skills": [
+    "sk_0281",
+    "sk_0282",
+    "sk_0283",
+    "sk_0284",
+    "sk_0289"
+  ],
+  "selectable_abilities": [
+    "ab_torrent"
+  ],
   "default_ability": "ab_torrent",
-  "nature": {"name": "保守", "up": "matk", "down": "atk"},
-  "iv_focus": ["hp", "matk", "mdf"]
+  "nature": {
+    "name": "保守",
+    "up": "matk",
+    "down": "atk"
+  },
+  "iv_focus": [
+    "hp",
+    "matk",
+    "mdf"
+  ]
 }

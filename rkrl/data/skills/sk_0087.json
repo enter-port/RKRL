@@ -1,0 +1,16 @@
+{
+  "id": "sk_0087",
+  "name": "坍缩",
+  "skill_type": "illusion",
+  "damage_class": "magical",
+  "tactic_class": "attack",
+  "power": 85,
+  "energy_cost": 3,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "造成魔伤，若击败敌方，自己获得魔攻+50%。",
+  "_source_spirit": ""
+}

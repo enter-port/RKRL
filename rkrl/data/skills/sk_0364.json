@@ -1,0 +1,16 @@
+{
+  "id": "sk_0364",
+  "name": "疾风连袭",
+  "skill_type": "wing",
+  "damage_class": "status",
+  "tactic_class": "state",
+  "power": 0,
+  "energy_cost": 0,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "释放自己释放过的迅捷技能，其能耗之和的二分之一加至本技能能耗，每次使用后能耗+1",
+  "_source_spirit": ""
+}

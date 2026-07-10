@@ -1,0 +1,16 @@
+{
+  "id": "sk_0265",
+  "name": "毒针",
+  "skill_type": "poison",
+  "damage_class": "physical",
+  "tactic_class": "attack",
+  "power": 20,
+  "energy_cost": 0,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "造成物伤，敌方获得1层中毒。",
+  "_source_spirit": ""
+}

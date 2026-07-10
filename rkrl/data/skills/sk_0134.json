@@ -1,0 +1,16 @@
+{
+  "id": "sk_0134",
+  "name": "栽赃",
+  "skill_type": "dark",
+  "damage_class": "magical",
+  "tactic_class": "attack",
+  "power": 150,
+  "energy_cost": 6,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "对敌方精灵造成魔法伤害。",
+  "_source_spirit": ""
+}

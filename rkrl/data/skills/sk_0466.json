@@ -1,0 +1,16 @@
+{
+  "id": "sk_0466",
+  "name": "绵里藏针",
+  "skill_type": "dragon",
+  "damage_class": "magical",
+  "tactic_class": "attack",
+  "power": 50,
+  "energy_cost": 2,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "造成魔伤，若敌方上回合没受到技能伤害，本技能威力永久+30。",
+  "_source_spirit": ""
+}

@@ -1,0 +1,16 @@
+{
+  "id": "sk_0361",
+  "name": "雷暴",
+  "skill_type": "electric",
+  "damage_class": "magical",
+  "tactic_class": "attack",
+  "power": 80,
+  "energy_cost": 5,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "造成魔伤，迸发：本技能获得所有生效过的迸发效果。",
+  "_source_spirit": ""
+}

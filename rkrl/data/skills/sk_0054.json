@@ -1,0 +1,16 @@
+{
+  "id": "sk_0054",
+  "name": "岩脉崩毁",
+  "skill_type": "ground",
+  "damage_class": "physical",
+  "tactic_class": "attack",
+  "power": 120,
+  "energy_cost": 4,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "造成物伤，本技能能耗固定为4。",
+  "_source_spirit": ""
+}

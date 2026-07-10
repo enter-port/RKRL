@@ -1,0 +1,16 @@
+{
+  "id": "sk_0410",
+  "name": "光能聚集",
+  "skill_type": "grass",
+  "damage_class": "magical",
+  "tactic_class": "attack",
+  "power": 100,
+  "energy_cost": 7,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "造成魔伤，每次使用其他草系技能后，本技能威力永久+60。",
+  "_source_spirit": ""
+}

@@ -1,0 +1,16 @@
+{
+  "id": "sk_0146",
+  "name": "咆哮",
+  "skill_type": "normal",
+  "damage_class": "status",
+  "tactic_class": "state",
+  "power": 0,
+  "energy_cost": 1,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "敌方获得物攻-130%。",
+  "_source_spirit": ""
+}

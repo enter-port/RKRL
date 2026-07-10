@@ -1,0 +1,16 @@
+{
+  "id": "sk_0459",
+  "name": "龙之利爪",
+  "skill_type": "dragon",
+  "damage_class": "physical",
+  "tactic_class": "attack",
+  "power": 130,
+  "energy_cost": 3,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "蓄力，造成物伤并吸血50%。",
+  "_source_spirit": ""
+}

@@ -1,0 +1,16 @@
+{
+  "id": "sk_0394",
+  "name": "花炮",
+  "skill_type": "grass",
+  "damage_class": "status",
+  "tactic_class": "state",
+  "power": 0,
+  "energy_cost": 2,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "2连击，每次连击自己获得魔攻+50%。",
+  "_source_spirit": ""
+}

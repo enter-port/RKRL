@@ -1,0 +1,16 @@
+{
+  "id": "sk_0167",
+  "name": "冲撞",
+  "skill_type": "normal",
+  "damage_class": "physical",
+  "tactic_class": "attack",
+  "power": 135,
+  "energy_cost": 7,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "造成物伤，回合结束时，本技能能耗永久-1。",
+  "_source_spirit": ""
+}

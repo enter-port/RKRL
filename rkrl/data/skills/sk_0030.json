@@ -1,0 +1,16 @@
+{
+  "id": "sk_0030",
+  "name": "冰雹",
+  "skill_type": "ice",
+  "damage_class": "physical",
+  "tactic_class": "attack",
+  "power": 100,
+  "energy_cost": 4,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": true,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "造成物伤，应对状态：额外使敌方获得全技能能耗+3。",
+  "_source_spirit": ""
+}

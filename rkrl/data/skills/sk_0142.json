@@ -1,0 +1,16 @@
+{
+  "id": "sk_0142",
+  "name": "借用",
+  "skill_type": "normal",
+  "damage_class": "status",
+  "tactic_class": "state",
+  "power": 0,
+  "energy_cost": 0,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "每回合随机变成己方队伍中其他精灵的技能。",
+  "_source_spirit": ""
+}

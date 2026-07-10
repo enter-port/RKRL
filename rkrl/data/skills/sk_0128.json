@@ -1,0 +1,16 @@
+{
+  "id": "sk_0128",
+  "name": "跌落",
+  "skill_type": "dark",
+  "damage_class": "physical",
+  "tactic_class": "attack",
+  "power": 120,
+  "energy_cost": 3,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": true,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "造成大量物伤，自己获得物攻-50%，应对状态：改为获得物攻+50%。",
+  "_source_spirit": ""
+}

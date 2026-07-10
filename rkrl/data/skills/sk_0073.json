@@ -1,0 +1,16 @@
+{
+  "id": "sk_0073",
+  "name": "二律背反",
+  "skill_type": "illusion",
+  "damage_class": "status",
+  "tactic_class": "state",
+  "power": 0,
+  "energy_cost": 3,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": true,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "敌方获得3层星陨，应对防御：额外使敌方星陨层数翻倍。",
+  "_source_spirit": ""
+}

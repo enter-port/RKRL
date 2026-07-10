@@ -1,0 +1,16 @@
+{
+  "id": "sk_0123",
+  "name": "极限撕裂",
+  "skill_type": "dark",
+  "damage_class": "physical",
+  "tactic_class": "attack",
+  "power": 140,
+  "energy_cost": 4,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "造成物伤，若生命高于50%，使用后自己获得双攻-50%。",
+  "_source_spirit": ""
+}

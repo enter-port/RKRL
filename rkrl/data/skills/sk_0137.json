@@ -1,0 +1,16 @@
+{
+  "id": "sk_0137",
+  "name": "黑手",
+  "skill_type": "dark",
+  "damage_class": "magical",
+  "tactic_class": "attack",
+  "power": 45,
+  "energy_cost": 3,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "造成魔伤，2连击。",
+  "_source_spirit": ""
+}

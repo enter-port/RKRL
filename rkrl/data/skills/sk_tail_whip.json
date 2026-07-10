@@ -1,9 +1,0 @@
-{
-  "id": "sk_tail_whip", "name": "摇尾巴",
-  "skill_type": "normal", "damage_class": "status", "tactic_class": "state",
-  "power": 0, "energy_cost": 1,
-  "effects": [
-    {"hook": "on_after_damage", "handler_ref": "ef_stat_stage_up",
-     "params": {"stat": "df", "stages": -1, "target": "foe"}}
-  ]
-}

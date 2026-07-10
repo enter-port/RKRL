@@ -1,0 +1,16 @@
+{
+  "id": "sk_0008",
+  "name": "镜像反射",
+  "skill_type": "light",
+  "damage_class": "status",
+  "tactic_class": "defense",
+  "power": 0,
+  "energy_cost": 2,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": true,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "减伤80%，应对攻击：本技能变为被应对的技能。",
+  "_source_spirit": ""
+}

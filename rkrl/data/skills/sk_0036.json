@@ -1,0 +1,16 @@
+{
+  "id": "sk_0036",
+  "name": "雪替身",
+  "skill_type": "ice",
+  "damage_class": "status",
+  "tactic_class": "defense",
+  "power": 0,
+  "energy_cost": 2,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": true,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "减伤70%，应对攻击：回复能量，回复值等于被应对技能能耗的2倍。",
+  "_source_spirit": ""
+}

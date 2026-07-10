@@ -1,0 +1,16 @@
+{
+  "id": "sk_0311",
+  "name": "流星火雨",
+  "skill_type": "fire",
+  "damage_class": "physical",
+  "tactic_class": "attack",
+  "power": 75,
+  "energy_cost": 3,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "造成物伤，每次击败敌方，本技能威力永久+75。",
+  "_source_spirit": ""
+}

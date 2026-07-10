@@ -1,0 +1,16 @@
+{
+  "id": "sk_0028",
+  "name": "冰爪",
+  "skill_type": "ice",
+  "damage_class": "physical",
+  "tactic_class": "attack",
+  "power": 80,
+  "energy_cost": 2,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "对敌方精灵造成物理伤害。",
+  "_source_spirit": ""
+}

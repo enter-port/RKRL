@@ -1,0 +1,16 @@
+{
+  "id": "sk_0268",
+  "name": "不可接触",
+  "skill_type": "poison",
+  "damage_class": "status",
+  "tactic_class": "defense",
+  "power": 0,
+  "energy_cost": 1,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": true,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "减伤50%，敌方每有1层中毒效果，本技能减伤+10%，应对攻击。",
+  "_source_spirit": ""
+}

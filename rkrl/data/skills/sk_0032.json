@@ -1,0 +1,16 @@
+{
+  "id": "sk_0032",
+  "name": "滚雪球",
+  "skill_type": "ice",
+  "damage_class": "physical",
+  "tactic_class": "attack",
+  "power": 55,
+  "energy_cost": 3,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": true,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "造成物伤，敌方获得2层冻结，应对状态：额外获得2层，本次技能威力翻倍。",
+  "_source_spirit": ""
+}

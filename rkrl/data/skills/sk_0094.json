@@ -1,0 +1,16 @@
+{
+  "id": "sk_0094",
+  "name": "恶作剧",
+  "skill_type": "ghost",
+  "damage_class": "status",
+  "tactic_class": "state",
+  "power": 0,
+  "energy_cost": 0,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": true,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "敌方失去3能量，应对防御：改为敌方失去6能量。",
+  "_source_spirit": ""
+}

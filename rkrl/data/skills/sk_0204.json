@@ -1,0 +1,16 @@
+{
+  "id": "sk_0204",
+  "name": "消毒法",
+  "skill_type": "normal",
+  "damage_class": "magical",
+  "tactic_class": "attack",
+  "power": 115,
+  "energy_cost": 4,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "造成魔伤，驱散敌方5层增益。",
+  "_source_spirit": ""
+}

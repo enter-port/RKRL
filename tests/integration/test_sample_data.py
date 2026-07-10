@@ -12,9 +12,10 @@ def test_load_all_sample_data():
     tc, sprites, abilities, skills = load_all(DATA_DIR)
     assert len(sprites) >= 5
     assert len(abilities) >= 6
-    assert len(skills) >= 15
+    assert len(skills) >= 100  # 现在有 468 个技能
     assert "spr_ignis" in sprites
-    assert "sk_flamethrower" in skills
+    # 技能 ID 是 sk_NNNN 格式
+    assert any(sid.startswith("sk_") for sid in skills)
 
 
 def test_run_battle_with_sample_data():

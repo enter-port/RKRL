@@ -1,0 +1,16 @@
+{
+  "id": "sk_0337",
+  "name": "加大功率",
+  "skill_type": "electric",
+  "damage_class": "status",
+  "tactic_class": "state",
+  "power": 0,
+  "energy_cost": 4,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "自己脱离，被替换入场的精灵回复8能量。",
+  "_source_spirit": ""
+}

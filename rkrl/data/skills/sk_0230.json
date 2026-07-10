@@ -1,0 +1,16 @@
+{
+  "id": "sk_0230",
+  "name": "离子震荡",
+  "skill_type": "machine",
+  "damage_class": "magical",
+  "tactic_class": "attack",
+  "power": 55,
+  "energy_cost": 1,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "造成魔伤，传动。",
+  "_source_spirit": ""
+}

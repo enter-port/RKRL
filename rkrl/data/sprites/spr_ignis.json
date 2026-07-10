@@ -1,9 +1,37 @@
 {
-  "id": "spr_ignis", "name": "炽焰虎", "types": ["fire"],
-  "base": {"hp": 95, "atk": 115, "matk": 65, "df": 70, "mdf": 70, "spd": 100},
-  "learnable_skills": ["sk_flamethrower", "sk_firefang", "sk_tackle", "sk_bite", "sk_smokescreen"],
-  "selectable_abilities": ["ab_blaze", "ab_intimidate"],
+  "id": "spr_ignis",
+  "name": "炽焰虎",
+  "types": [
+    "fire"
+  ],
+  "base": {
+    "hp": 95,
+    "atk": 115,
+    "matk": 65,
+    "df": 70,
+    "mdf": 70,
+    "spd": 100
+  },
+  "learnable_skills": [
+    "sk_0308",
+    "sk_0309",
+    "sk_0310",
+    "sk_0311",
+    "sk_0312"
+  ],
+  "selectable_abilities": [
+    "ab_blaze",
+    "ab_intimidate"
+  ],
   "default_ability": "ab_blaze",
-  "nature": {"name": "固执", "up": "atk", "down": "matk"},
-  "iv_focus": ["hp", "atk", "spd"]
+  "nature": {
+    "name": "固执",
+    "up": "atk",
+    "down": "matk"
+  },
+  "iv_focus": [
+    "hp",
+    "atk",
+    "spd"
+  ]
 }

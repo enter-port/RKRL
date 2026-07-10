@@ -1,0 +1,16 @@
+{
+  "id": "sk_0113",
+  "name": "暗箱操作",
+  "skill_type": "dark",
+  "damage_class": "status",
+  "tactic_class": "state",
+  "power": 0,
+  "energy_cost": 1,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": true,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "自己获得双攻和双防-100%，应对防御：改为敌方-100%。",
+  "_source_spirit": ""
+}

@@ -1,0 +1,16 @@
+{
+  "id": "sk_0209",
+  "name": "触底强击",
+  "skill_type": "normal",
+  "damage_class": "magical",
+  "tactic_class": "attack",
+  "power": 65,
+  "energy_cost": 3,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "造成魔伤，使用后若能量耗尽，本次技能威力+110。",
+  "_source_spirit": ""
+}

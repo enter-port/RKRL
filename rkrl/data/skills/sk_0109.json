@@ -1,0 +1,16 @@
+{
+  "id": "sk_0109",
+  "name": "伪造账单",
+  "skill_type": "dark",
+  "damage_class": "status",
+  "tactic_class": "state",
+  "power": 0,
+  "energy_cost": 1,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "若敌方本回合回复生命，改为失去2倍。先手+1。",
+  "_source_spirit": ""
+}

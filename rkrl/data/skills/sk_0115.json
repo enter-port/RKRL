@@ -1,0 +1,16 @@
+{
+  "id": "sk_0115",
+  "name": "贪婪",
+  "skill_type": "dark",
+  "damage_class": "status",
+  "tactic_class": "state",
+  "power": 0,
+  "energy_cost": 2,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "获得100%吸血。",
+  "_source_spirit": ""
+}

@@ -1,0 +1,16 @@
+{
+  "id": "sk_0208",
+  "name": "蓄能轰击",
+  "skill_type": "normal",
+  "damage_class": "magical",
+  "tactic_class": "attack",
+  "power": 130,
+  "energy_cost": 6,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "造成魔伤，每使用1次普通系技能，本技能能耗永久-2。",
+  "_source_spirit": ""
+}

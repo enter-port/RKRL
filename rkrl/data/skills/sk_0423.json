@@ -1,0 +1,16 @@
+{
+  "id": "sk_0423",
+  "name": "砂糖弹球",
+  "skill_type": "cute",
+  "damage_class": "physical",
+  "tactic_class": "attack",
+  "power": 0,
+  "energy_cost": 2,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "造成物伤，双方体重差越大，本次技能威力越高。",
+  "_source_spirit": ""
+}

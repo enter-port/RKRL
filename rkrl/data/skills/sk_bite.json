@@ -1,5 +1,0 @@
-{
-  "id": "sk_bite", "name": "咬碎",
-  "skill_type": "normal", "damage_class": "physical", "tactic_class": "attack",
-  "power": 60, "energy_cost": 2
-}

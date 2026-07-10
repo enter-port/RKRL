@@ -1,0 +1,16 @@
+{
+  "id": "sk_0357",
+  "name": "落雷",
+  "skill_type": "electric",
+  "damage_class": "magical",
+  "tactic_class": "attack",
+  "power": 100,
+  "energy_cost": 4,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "造成魔伤，每次入场，本技能威力永久+20。",
+  "_source_spirit": ""
+}

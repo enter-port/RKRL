@@ -1,0 +1,16 @@
+{
+  "id": "sk_0455",
+  "name": "龙吟",
+  "skill_type": "dragon",
+  "damage_class": "status",
+  "tactic_class": "state",
+  "power": 0,
+  "energy_cost": 3,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "蓄力，自己获得双攻+100%和速度+60。",
+  "_source_spirit": ""
+}

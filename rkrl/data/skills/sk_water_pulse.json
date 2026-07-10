@@ -1,5 +1,0 @@
-{
-  "id": "sk_water_pulse", "name": "水之波动",
-  "skill_type": "water", "damage_class": "magical", "tactic_class": "attack",
-  "power": 80, "energy_cost": 3, "can_counter": true
-}

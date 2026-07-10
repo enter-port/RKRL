@@ -1,0 +1,16 @@
+{
+  "id": "sk_0271",
+  "name": "毒液渗透",
+  "skill_type": "poison",
+  "damage_class": "magical",
+  "tactic_class": "attack",
+  "power": 120,
+  "energy_cost": 5,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "造成魔伤，敌方每有1层中毒效果，本技能能耗-1，敌方获得1层中毒。",
+  "_source_spirit": ""
+}

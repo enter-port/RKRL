@@ -1,0 +1,16 @@
+{
+  "id": "sk_0310",
+  "name": "山火",
+  "skill_type": "fire",
+  "damage_class": "physical",
+  "tactic_class": "attack",
+  "power": 15,
+  "energy_cost": 3,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "造成物伤，每使用1次其他火系技能，本技能威力永久翻倍。",
+  "_source_spirit": ""
+}

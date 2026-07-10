@@ -1,0 +1,16 @@
+{
+  "id": "sk_0335",
+  "name": "除厄",
+  "skill_type": "fire",
+  "damage_class": "magical",
+  "tactic_class": "attack",
+  "power": 60,
+  "energy_cost": 2,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "造成魔伤，驱散自己的增益。",
+  "_source_spirit": ""
+}

@@ -1,0 +1,16 @@
+{
+  "id": "sk_0380",
+  "name": "风墙",
+  "skill_type": "wing",
+  "damage_class": "status",
+  "tactic_class": "defense",
+  "power": 0,
+  "energy_cost": 2,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": true,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "减伤50%，迅捷，应对攻击。",
+  "_source_spirit": ""
+}

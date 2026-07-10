@@ -1,0 +1,16 @@
+{
+  "id": "sk_0183",
+  "name": "见招拆招",
+  "skill_type": "normal",
+  "damage_class": "physical",
+  "tactic_class": "attack",
+  "power": 65,
+  "energy_cost": 2,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "造成物伤，若上回合使用状态技能，本次技能威力+55。",
+  "_source_spirit": ""
+}

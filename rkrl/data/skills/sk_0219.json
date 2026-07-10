@@ -1,0 +1,16 @@
+{
+  "id": "sk_0219",
+  "name": "轴承支撑",
+  "skill_type": "machine",
+  "damage_class": "status",
+  "tactic_class": "state",
+  "power": 0,
+  "energy_cost": 3,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "主动：本技能被动额外-1能耗，被动：两侧技能能耗-1，传动。",
+  "_source_spirit": ""
+}

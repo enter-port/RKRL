@@ -1,0 +1,16 @@
+{
+  "id": "sk_0351",
+  "name": "双联脉冲",
+  "skill_type": "electric",
+  "damage_class": "magical",
+  "tactic_class": "attack",
+  "power": 50,
+  "energy_cost": 4,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "造成魔伤，迸发：本技能使用次数+1。",
+  "_source_spirit": ""
+}

@@ -1,0 +1,16 @@
+{
+  "id": "sk_0188",
+  "name": "重击",
+  "skill_type": "normal",
+  "damage_class": "physical",
+  "tactic_class": "attack",
+  "power": 110,
+  "energy_cost": 2,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "造成物伤，每次使用后，本技能能耗永久+1。",
+  "_source_spirit": ""
+}

@@ -1,0 +1,16 @@
+{
+  "id": "sk_0326",
+  "name": "炎打",
+  "skill_type": "fire",
+  "damage_class": "magical",
+  "tactic_class": "attack",
+  "power": 100,
+  "energy_cost": 2,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "造成高额魔法伤害，自己获得物防-40%。",
+  "_source_spirit": ""
+}

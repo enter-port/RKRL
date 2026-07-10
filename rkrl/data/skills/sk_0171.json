@@ -1,0 +1,16 @@
+{
+  "id": "sk_0171",
+  "name": "吨位压制",
+  "skill_type": "normal",
+  "damage_class": "physical",
+  "tactic_class": "attack",
+  "power": 0,
+  "energy_cost": 3,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "造成物伤，敌方体重越低，威力越高。",
+  "_source_spirit": ""
+}

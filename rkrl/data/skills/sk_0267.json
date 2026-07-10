@@ -1,0 +1,16 @@
+{
+  "id": "sk_0267",
+  "name": "连续毒针",
+  "skill_type": "poison",
+  "damage_class": "physical",
+  "tactic_class": "attack",
+  "power": 15,
+  "energy_cost": 2,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "造成物伤，2连击，每次连击使敌方获得1层中毒。",
+  "_source_spirit": ""
+}

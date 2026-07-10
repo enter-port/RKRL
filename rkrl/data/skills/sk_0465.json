@@ -1,0 +1,16 @@
+{
+  "id": "sk_0465",
+  "name": "怨力打击",
+  "skill_type": "dragon",
+  "damage_class": "magical",
+  "tactic_class": "attack",
+  "power": 1,
+  "energy_cost": 3,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "蓄力，造成蓄力期间受到攻击伤害的3倍。",
+  "_source_spirit": ""
+}

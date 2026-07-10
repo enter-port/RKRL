@@ -1,0 +1,16 @@
+{
+  "id": "sk_0011",
+  "name": "折射",
+  "skill_type": "light",
+  "damage_class": "magical",
+  "tactic_class": "attack",
+  "power": 50,
+  "energy_cost": 4,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "造成魔伤，携带其他系别技能会给本技能带来不同效果。",
+  "_source_spirit": ""
+}

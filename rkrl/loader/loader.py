@@ -99,6 +99,8 @@ def load_all(data_dir: Path | str) -> tuple:
     sk_dir = d / "skills"
     if sk_dir.exists():
         for f in sk_dir.glob("*.json"):
+            if f.name.startswith("_"):
+                continue  # 跳过 _index.json 等元文件
             sk = load_skill(f)
             skills[sk.id] = sk
 

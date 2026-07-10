@@ -1,0 +1,16 @@
+{
+  "id": "sk_0464",
+  "name": "升龙咆哮",
+  "skill_type": "dragon",
+  "damage_class": "magical",
+  "tactic_class": "attack",
+  "power": 200,
+  "energy_cost": 3,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "蓄力，对敌方造成魔法伤害。",
+  "_source_spirit": ""
+}

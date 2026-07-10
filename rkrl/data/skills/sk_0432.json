@@ -1,0 +1,16 @@
+{
+  "id": "sk_0432",
+  "name": "假寐",
+  "skill_type": "bug",
+  "damage_class": "status",
+  "tactic_class": "state",
+  "power": 0,
+  "energy_cost": 2,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "自己回复2能量，获得1次奉献：能耗-2。",
+  "_source_spirit": ""
+}

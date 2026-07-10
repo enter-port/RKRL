@@ -1,0 +1,16 @@
+{
+  "id": "sk_0253",
+  "name": "叠势",
+  "skill_type": "martial",
+  "damage_class": "magical",
+  "tactic_class": "attack",
+  "power": 25,
+  "energy_cost": 3,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": true,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "造成魔伤，2连击，每成功应对1次，本技能连击数永久+2。",
+  "_source_spirit": ""
+}

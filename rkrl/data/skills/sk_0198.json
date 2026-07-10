@@ -1,0 +1,16 @@
+{
+  "id": "sk_0198",
+  "name": "倾泻",
+  "skill_type": "normal",
+  "damage_class": "magical",
+  "tactic_class": "attack",
+  "power": 60,
+  "energy_cost": 3,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": true,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "造成魔伤，若本次攻击未被防御或技能应对，则驱散双方所有印记。",
+  "_source_spirit": ""
+}

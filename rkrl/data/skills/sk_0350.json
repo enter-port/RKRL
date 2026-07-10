@@ -1,0 +1,16 @@
+{
+  "id": "sk_0350",
+  "name": "集中",
+  "skill_type": "electric",
+  "damage_class": "status",
+  "tactic_class": "defense",
+  "power": 0,
+  "energy_cost": 2,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": true,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "减伤70%，应对攻击：自己回合结束返场。",
+  "_source_spirit": ""
+}

@@ -1,0 +1,16 @@
+{
+  "id": "sk_0059",
+  "name": "裂石",
+  "skill_type": "ground",
+  "damage_class": "physical",
+  "tactic_class": "attack",
+  "power": 85,
+  "energy_cost": 3,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": true,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "造成物伤，应对状态：敌方获得物防-80%。",
+  "_source_spirit": ""
+}

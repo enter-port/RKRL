@@ -1,0 +1,16 @@
+{
+  "id": "sk_0437",
+  "name": "食腐",
+  "skill_type": "bug",
+  "damage_class": "status",
+  "tactic_class": "state",
+  "power": 0,
+  "energy_cost": 2,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "驱散敌方印记，每层印记回复自己10%生命。",
+  "_source_spirit": ""
+}

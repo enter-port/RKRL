@@ -1,0 +1,16 @@
+{
+  "id": "sk_0295",
+  "name": "水波术",
+  "skill_type": "water",
+  "damage_class": "magical",
+  "tactic_class": "attack",
+  "power": 90,
+  "energy_cost": 6,
+  "hp_cost": 0,
+  "priority": 0,
+  "can_counter": false,
+  "combo_tag": false,
+  "effects": [],
+  "_description": "造成魔伤，回合结束时，本技能威力永久+20。",
+  "_source_spirit": ""
+}
