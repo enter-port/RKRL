@@ -12,5 +12,9 @@
   "combo_tag": false,
   "effects": [],
   "_description": "回复能量，回复值等于敌方技能总能耗的一半。",
-  "_source_spirit": ""
+  "_source_spirit": "",
+  "_unparsed_clauses": [
+    "回复能量",
+    "回复值等于敌方技能总能耗的一半"
+  ]
 }

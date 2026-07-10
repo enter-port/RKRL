@@ -10,7 +10,25 @@
   "priority": 0,
   "can_counter": true,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_apply_buff",
+      "params": {
+        "buff_id": "buf_burn",
+        "target": "foe",
+        "layers": 10,
+        "max_layers": 99,
+        "polarity": "debuff",
+        "persistent_on_switch": false,
+        "expires_in": null,
+        "hooks": []
+      }
+    }
+  ],
   "_description": "敌方获得10层灼烧，应对防御：改为获得30层。",
-  "_source_spirit": ""
+  "_source_spirit": "",
+  "_unparsed_clauses": [
+    "应对防御：改为获得30层"
+  ]
 }

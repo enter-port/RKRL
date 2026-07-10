@@ -10,7 +10,17 @@
   "priority": 0,
   "can_counter": true,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_global_energy_cost_up",
+      "params": {
+        "amount": 2,
+        "target": "self",
+        "_original_sign": "down"
+      }
+    }
+  ],
   "_description": "自己获得全技能能耗-2，应对防御：改为技能能耗-3。",
   "_source_spirit": ""
 }

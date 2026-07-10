@@ -10,7 +10,26 @@
   "priority": 0,
   "can_counter": false,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_apply_buff",
+      "params": {
+        "buff_id": "buf_burn",
+        "target": "foe",
+        "layers": 5,
+        "max_layers": 99,
+        "polarity": "debuff",
+        "persistent_on_switch": false,
+        "expires_in": null,
+        "hooks": []
+      }
+    }
+  ],
   "_description": "驱散双方所有印记，每驱散1层，敌方获得5层灼烧。",
-  "_source_spirit": ""
+  "_source_spirit": "",
+  "_unparsed_clauses": [
+    "驱散双方所有印记",
+    "每驱散1层"
+  ]
 }

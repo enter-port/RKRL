@@ -12,5 +12,8 @@
   "combo_tag": false,
   "effects": [],
   "_description": "驱散敌方所有增益。",
-  "_source_spirit": ""
+  "_source_spirit": "",
+  "_unparsed_clauses": [
+    "驱散敌方所有增益"
+  ]
 }

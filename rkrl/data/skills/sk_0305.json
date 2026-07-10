@@ -10,7 +10,44 @@
   "priority": 0,
   "can_counter": false,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_stat_pct",
+      "params": {
+        "stat": "atk",
+        "pct": 130,
+        "target": "self"
+      }
+    },
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_stat_pct",
+      "params": {
+        "stat": "matk",
+        "pct": 130,
+        "target": "self"
+      }
+    },
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_stat_pct",
+      "params": {
+        "stat": "df",
+        "pct": -40,
+        "target": "self"
+      }
+    },
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_stat_pct",
+      "params": {
+        "stat": "mdf",
+        "pct": -40,
+        "target": "self"
+      }
+    }
+  ],
   "_description": "自己获得双攻+130%和双防-40%。",
   "_source_spirit": ""
 }

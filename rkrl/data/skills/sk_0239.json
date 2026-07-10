@@ -9,8 +9,26 @@
   "hp_cost": 0,
   "priority": 0,
   "can_counter": false,
-  "combo_tag": false,
-  "effects": [],
+  "combo_tag": true,
+  "effects": [
+    {
+      "hook": "on_damage_calc",
+      "handler_ref": "ef_combo_count_set",
+      "params": {
+        "count": 2
+      }
+    },
+    {
+      "hook": "on_damage_calc",
+      "handler_ref": "ef_combo_count_set",
+      "params": {
+        "count": 3
+      }
+    }
+  ],
   "_description": "造成物伤，2连击，若后手攻击，改为3连击。",
-  "_source_spirit": ""
+  "_source_spirit": "",
+  "_unparsed_clauses": [
+    "若后手攻击"
+  ]
 }

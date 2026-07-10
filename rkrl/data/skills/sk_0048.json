@@ -10,7 +10,20 @@
   "priority": 0,
   "can_counter": false,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_apply_mark",
+      "params": {
+        "mark_id": "mk_charging_posture",
+        "polarity": "positive",
+        "target": "self_side",
+        "expires_in": null,
+        "hooks": [],
+        "_layers": 1
+      }
+    }
+  ],
   "_description": "自己获得1层蓄势印记。",
   "_source_spirit": ""
 }

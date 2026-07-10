@@ -10,7 +10,17 @@
   "priority": 0,
   "can_counter": false,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_stat_pct",
+      "params": {
+        "stat": "mdf",
+        "pct": -40,
+        "target": "foe"
+      }
+    }
+  ],
   "_description": "造成魔伤，敌方获得魔防-40%。",
   "_source_spirit": ""
 }

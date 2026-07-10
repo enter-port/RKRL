@@ -12,5 +12,9 @@
   "combo_tag": false,
   "effects": [],
   "_description": "造成魔伤，能量不足时，消耗5%生命代替1能量。",
-  "_source_spirit": ""
+  "_source_spirit": "",
+  "_unparsed_clauses": [
+    "能量不足时",
+    "消耗5%生命代替1能量"
+  ]
 }

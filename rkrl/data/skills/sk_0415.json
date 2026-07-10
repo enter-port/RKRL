@@ -12,5 +12,9 @@
   "combo_tag": false,
   "effects": [],
   "_description": "自己脱离，下个入场精灵继承自己增益。",
-  "_source_spirit": ""
+  "_source_spirit": "",
+  "_unparsed_clauses": [
+    "自己脱离",
+    "下个入场精灵继承自己增益"
+  ]
 }

@@ -12,5 +12,9 @@
   "combo_tag": false,
   "effects": [],
   "_description": "将敌方所有增益，转化成中毒。",
-  "_source_spirit": ""
+  "_source_spirit": "",
+  "_unparsed_clauses": [
+    "将敌方所有增益",
+    "转化成中毒"
+  ]
 }

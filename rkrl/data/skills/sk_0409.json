@@ -10,7 +10,23 @@
   "priority": 0,
   "can_counter": true,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_damage_calc",
+      "handler_ref": "ef_set_damage_reduction",
+      "params": {
+        "reduction": 0.7
+      }
+    },
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_heal_pct_max_hp",
+      "params": {
+        "pct": 0.2,
+        "target": "self"
+      }
+    }
+  ],
   "_description": "减伤70%，应对攻击：自己回复20%生命。",
   "_source_spirit": ""
 }

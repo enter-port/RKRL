@@ -12,5 +12,8 @@
   "combo_tag": false,
   "effects": [],
   "_description": "造成魔伤，每次使用后，本技能能耗永久-1。",
-  "_source_spirit": ""
+  "_source_spirit": "",
+  "_unparsed_clauses": [
+    "每次使用后"
+  ]
 }

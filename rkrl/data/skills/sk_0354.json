@@ -12,5 +12,9 @@
   "combo_tag": false,
   "effects": [],
   "_description": "造成魔伤，每离场1次，本技能使用次数永久+1。",
-  "_source_spirit": ""
+  "_source_spirit": "",
+  "_unparsed_clauses": [
+    "每离场1次",
+    "本技能使用次数永久+1"
+  ]
 }

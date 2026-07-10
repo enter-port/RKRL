@@ -9,8 +9,25 @@
   "hp_cost": 0,
   "priority": 0,
   "can_counter": false,
-  "combo_tag": false,
-  "effects": [],
+  "combo_tag": true,
+  "effects": [
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_stat_pct",
+      "params": {
+        "stat": "atk",
+        "pct": 30,
+        "target": "self"
+      }
+    },
+    {
+      "hook": "on_damage_calc",
+      "handler_ref": "ef_combo_count_set",
+      "params": {
+        "count": 3
+      }
+    }
+  ],
   "_description": "自己获得物攻+30%，3连击。",
   "_source_spirit": ""
 }

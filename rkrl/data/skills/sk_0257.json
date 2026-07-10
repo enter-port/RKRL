@@ -10,7 +10,25 @@
   "priority": 0,
   "can_counter": true,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_apply_buff",
+      "params": {
+        "buff_id": "buf_poison",
+        "target": "foe",
+        "layers": 3,
+        "max_layers": 99,
+        "polarity": "debuff",
+        "persistent_on_switch": false,
+        "expires_in": null,
+        "hooks": []
+      }
+    }
+  ],
   "_description": "敌方获得3层中毒，应对防御：改为获得8层。",
-  "_source_spirit": ""
+  "_source_spirit": "",
+  "_unparsed_clauses": [
+    "应对防御：改为获得8层"
+  ]
 }

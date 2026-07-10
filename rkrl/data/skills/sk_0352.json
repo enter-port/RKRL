@@ -9,8 +9,30 @@
   "hp_cost": 0,
   "priority": 0,
   "can_counter": false,
-  "combo_tag": false,
-  "effects": [],
+  "combo_tag": true,
+  "effects": [
+    {
+      "hook": "on_damage_calc",
+      "handler_ref": "ef_combo_count_set",
+      "params": {
+        "count": 2
+      }
+    },
+    {
+      "hook": "on_display_power",
+      "handler_ref": "ef_power_add",
+      "params": {
+        "add": 15.0
+      }
+    },
+    {
+      "hook": "on_display_power",
+      "handler_ref": "ef_power_add",
+      "params": {
+        "add": 15.0
+      }
+    }
+  ],
   "_description": "造成魔伤，2连击，迸发：本次技能威力+15。",
   "_source_spirit": ""
 }

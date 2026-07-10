@@ -12,5 +12,8 @@
   "combo_tag": false,
   "effects": [],
   "_description": "蓄力，造成物伤并吸血50%。",
-  "_source_spirit": ""
+  "_source_spirit": "",
+  "_unparsed_clauses": [
+    "蓄力"
+  ]
 }

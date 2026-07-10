@@ -10,7 +10,16 @@
   "priority": 0,
   "can_counter": false,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_gain_energy",
+      "params": {
+        "gain": 1,
+        "target": "self"
+      }
+    }
+  ],
   "_description": "造成魔伤，自己回复1能量。",
   "_source_spirit": ""
 }

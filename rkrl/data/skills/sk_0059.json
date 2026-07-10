@@ -10,7 +10,17 @@
   "priority": 0,
   "can_counter": true,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_stat_pct",
+      "params": {
+        "stat": "df",
+        "pct": -80,
+        "target": "foe"
+      }
+    }
+  ],
   "_description": "造成物伤，应对状态：敌方获得物防-80%。",
   "_source_spirit": ""
 }

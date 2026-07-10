@@ -12,5 +12,8 @@
   "combo_tag": false,
   "effects": [],
   "_description": "造成魔伤，若击败敌方则将中毒转化为印记。",
-  "_source_spirit": ""
+  "_source_spirit": "",
+  "_unparsed_clauses": [
+    "若击败敌方则将中毒转化为印记"
+  ]
 }

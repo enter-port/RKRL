@@ -10,7 +10,29 @@
   "priority": 0,
   "can_counter": true,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_damage_calc",
+      "handler_ref": "ef_set_damage_reduction",
+      "params": {
+        "reduction": 0.7
+      }
+    },
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_apply_buff",
+      "params": {
+        "buff_id": "buf_freeze",
+        "target": "foe",
+        "layers": 2,
+        "max_layers": 99,
+        "polarity": "debuff",
+        "persistent_on_switch": false,
+        "expires_in": null,
+        "hooks": []
+      }
+    }
+  ],
   "_description": "减伤70%，应对攻击：敌方获得2层冻结。",
   "_source_spirit": ""
 }

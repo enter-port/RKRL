@@ -10,7 +10,15 @@
   "priority": 0,
   "can_counter": false,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_display_power",
+      "handler_ref": "ef_power_add",
+      "params": {
+        "add": 10.0
+      }
+    }
+  ],
   "_description": "造成魔伤，本技能能耗每-1，威力+10。",
   "_source_spirit": ""
 }

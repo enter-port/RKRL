@@ -10,7 +10,18 @@
   "priority": 0,
   "can_counter": true,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_damage_calc",
+      "handler_ref": "ef_set_damage_reduction",
+      "params": {
+        "reduction": 0.6
+      }
+    }
+  ],
   "_description": "减伤60%，应对攻击：敌方脱离。",
-  "_source_spirit": ""
+  "_source_spirit": "",
+  "_unparsed_clauses": [
+    "应对攻击：敌方脱离"
+  ]
 }

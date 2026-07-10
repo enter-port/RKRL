@@ -10,7 +10,17 @@
   "priority": 0,
   "can_counter": false,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_global_energy_cost_up",
+      "params": {
+        "amount": 1,
+        "target": "foe",
+        "_original_sign": "up"
+      }
+    }
+  ],
   "_description": "造成物伤，敌方获得全技能能耗+1。",
   "_source_spirit": ""
 }

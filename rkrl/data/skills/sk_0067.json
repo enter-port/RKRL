@@ -10,7 +10,15 @@
   "priority": 0,
   "can_counter": true,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_damage_calc",
+      "handler_ref": "ef_set_damage_reduction",
+      "params": {
+        "reduction": 0.8
+      }
+    }
+  ],
   "_description": "减伤80%，若上次使用攻击技则本技能能耗-2，应对攻击。",
   "_source_spirit": ""
 }

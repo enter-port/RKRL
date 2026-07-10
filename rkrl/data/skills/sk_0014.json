@@ -10,7 +10,18 @@
   "priority": 0,
   "can_counter": false,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_display_power",
+      "handler_ref": "ef_power_add",
+      "params": {
+        "add": 30.0
+      }
+    }
+  ],
   "_description": "造成魔伤，每使用过1个其他系别技能，本技能威力永久+30。",
-  "_source_spirit": ""
+  "_source_spirit": "",
+  "_unparsed_clauses": [
+    "每使用过1个其他系别技能"
+  ]
 }

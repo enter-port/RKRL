@@ -9,8 +9,27 @@
   "hp_cost": 0,
   "priority": 0,
   "can_counter": false,
-  "combo_tag": false,
-  "effects": [],
+  "combo_tag": true,
+  "effects": [
+    {
+      "hook": "on_damage_calc",
+      "handler_ref": "ef_combo_count_set",
+      "params": {
+        "count": 2
+      }
+    },
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_heal_pct_max_hp",
+      "params": {
+        "pct": 0.05,
+        "target": "self"
+      }
+    }
+  ],
   "_description": "2连击，每次连击自己回复5%生命和1能量，使用后本技能连击数永久+1。",
-  "_source_spirit": ""
+  "_source_spirit": "",
+  "_unparsed_clauses": [
+    "使用后本技能连击数永久+1"
+  ]
 }

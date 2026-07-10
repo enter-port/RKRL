@@ -10,7 +10,18 @@
   "priority": 0,
   "can_counter": false,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_display_power",
+      "handler_ref": "ef_power_add",
+      "params": {
+        "add": -1.0
+      }
+    }
+  ],
   "_description": "造成物伤，敌方每有1能量，本次技能威力-10%。",
-  "_source_spirit": ""
+  "_source_spirit": "",
+  "_unparsed_clauses": [
+    "敌方每有1能量"
+  ]
 }

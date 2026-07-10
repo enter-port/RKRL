@@ -10,7 +10,22 @@
   "priority": 0,
   "can_counter": true,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_damage_calc",
+      "handler_ref": "ef_set_damage_reduction",
+      "params": {
+        "reduction": 0.7
+      }
+    },
+    {
+      "hook": "on_display_power",
+      "handler_ref": "ef_power_add",
+      "params": {
+        "add": 20.0
+      }
+    }
+  ],
   "_description": "减伤70%，应对攻击：获得全技能威力+20。",
   "_source_spirit": ""
 }

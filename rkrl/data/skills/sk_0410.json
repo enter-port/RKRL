@@ -10,7 +10,18 @@
   "priority": 0,
   "can_counter": false,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_display_power",
+      "handler_ref": "ef_power_add",
+      "params": {
+        "add": 60.0
+      }
+    }
+  ],
   "_description": "造成魔伤，每次使用其他草系技能后，本技能威力永久+60。",
-  "_source_spirit": ""
+  "_source_spirit": "",
+  "_unparsed_clauses": [
+    "每次使用其他草系技能后"
+  ]
 }

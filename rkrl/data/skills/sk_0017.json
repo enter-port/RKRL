@@ -9,8 +9,25 @@
   "hp_cost": 0,
   "priority": 0,
   "can_counter": false,
-  "combo_tag": false,
-  "effects": [],
+  "combo_tag": true,
+  "effects": [
+    {
+      "hook": "on_damage_calc",
+      "handler_ref": "ef_combo_count_set",
+      "params": {
+        "count": 2
+      }
+    },
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_global_energy_cost_up",
+      "params": {
+        "amount": 1,
+        "target": "foe",
+        "_original_sign": "up"
+      }
+    }
+  ],
   "_description": "2连击，每次连击敌方获得全技能能耗+1。",
   "_source_spirit": ""
 }

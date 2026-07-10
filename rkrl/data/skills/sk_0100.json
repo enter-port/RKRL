@@ -10,7 +10,23 @@
   "priority": 0,
   "can_counter": true,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_damage_calc",
+      "handler_ref": "ef_set_damage_reduction",
+      "params": {
+        "reduction": 0.6
+      }
+    },
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_lose_energy",
+      "params": {
+        "lose": 3,
+        "target": "foe"
+      }
+    }
+  ],
   "_description": "减伤60%，应对攻击：敌方失去3能量。",
   "_source_spirit": ""
 }

@@ -12,5 +12,8 @@
   "combo_tag": false,
   "effects": [],
   "_description": "自己获得连击数+3。",
-  "_source_spirit": ""
+  "_source_spirit": "",
+  "_unparsed_clauses": [
+    "自己获得连击数+3"
+  ]
 }

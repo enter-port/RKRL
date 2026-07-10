@@ -12,5 +12,8 @@
   "combo_tag": false,
   "effects": [],
   "_description": "造成魔伤，迸发：本技能获得所有生效过的迸发效果。",
-  "_source_spirit": ""
+  "_source_spirit": "",
+  "_unparsed_clauses": [
+    "迸发：本技能获得所有生效过的迸发效果"
+  ]
 }

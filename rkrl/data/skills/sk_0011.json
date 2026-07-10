@@ -12,5 +12,8 @@
   "combo_tag": false,
   "effects": [],
   "_description": "造成魔伤，携带其他系别技能会给本技能带来不同效果。",
-  "_source_spirit": ""
+  "_source_spirit": "",
+  "_unparsed_clauses": [
+    "携带其他系别技能会给本技能带来不同效果"
+  ]
 }

@@ -10,7 +10,19 @@
   "priority": 0,
   "can_counter": false,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_heal_pct_max_hp",
+      "params": {
+        "pct": 0.2,
+        "target": "self"
+      }
+    }
+  ],
   "_description": "自己回复20%生命，获得1次奉献：获得10%吸血。",
-  "_source_spirit": ""
+  "_source_spirit": "",
+  "_unparsed_clauses": [
+    "获得1次奉献：获得10%吸血"
+  ]
 }

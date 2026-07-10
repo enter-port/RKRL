@@ -10,7 +10,18 @@
   "priority": 0,
   "can_counter": true,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_display_power",
+      "handler_ref": "ef_power_add",
+      "params": {
+        "add": 90.0
+      }
+    }
+  ],
   "_description": "造成物伤，每应对成功1次，本技能威力永久+90。",
-  "_source_spirit": ""
+  "_source_spirit": "",
+  "_unparsed_clauses": [
+    "每应对成功1次"
+  ]
 }

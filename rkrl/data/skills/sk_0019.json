@@ -10,7 +10,20 @@
   "priority": 0,
   "can_counter": true,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_global_energy_cost_up",
+      "params": {
+        "amount": 3,
+        "target": "foe",
+        "_original_sign": "up"
+      }
+    }
+  ],
   "_description": "本回合敌方使用的技能能耗+3，应对防御：改为全技能能耗+3。",
-  "_source_spirit": ""
+  "_source_spirit": "",
+  "_unparsed_clauses": [
+    "本回合敌方使用的技能能耗+3"
+  ]
 }

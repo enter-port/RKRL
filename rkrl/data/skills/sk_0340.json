@@ -12,5 +12,9 @@
   "combo_tag": false,
   "effects": [],
   "_description": "自己返场，下回合所选技能使用次数+1。",
-  "_source_spirit": ""
+  "_source_spirit": "",
+  "_unparsed_clauses": [
+    "自己返场",
+    "下回合所选技能使用次数+1"
+  ]
 }

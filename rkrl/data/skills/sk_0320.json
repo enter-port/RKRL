@@ -10,7 +10,25 @@
   "priority": 0,
   "can_counter": true,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_damage_calc",
+      "handler_ref": "ef_set_damage_reduction",
+      "params": {
+        "reduction": 0.7
+      }
+    },
+    {
+      "hook": "on_counter",
+      "handler_ref": "ef_counter_power_mul",
+      "params": {
+        "condition": {
+          "counter": "攻击"
+        },
+        "mul": 2.0
+      }
+    }
+  ],
   "_description": "减伤70%，应对攻击：下次攻击技能威力翻倍。",
   "_source_spirit": ""
 }

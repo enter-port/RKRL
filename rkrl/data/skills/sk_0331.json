@@ -10,7 +10,16 @@
   "priority": 0,
   "can_counter": false,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_dispel_marks",
+      "params": {
+        "which": "all",
+        "target": "foe_side"
+      }
+    }
+  ],
   "_description": "造成魔伤，驱散敌方所有印记。",
   "_source_spirit": ""
 }

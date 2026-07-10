@@ -10,7 +10,20 @@
   "priority": 0,
   "can_counter": false,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_apply_mark",
+      "params": {
+        "mark_id": "mk_slow_down",
+        "polarity": "negative",
+        "target": "foe_side",
+        "expires_in": null,
+        "hooks": [],
+        "_layers": 2
+      }
+    }
+  ],
   "_description": "敌方获得2层减速印记。",
   "_source_spirit": ""
 }

@@ -12,5 +12,8 @@
   "combo_tag": false,
   "effects": [],
   "_description": "每回合随机变成己方队伍中其他精灵的技能。",
-  "_source_spirit": ""
+  "_source_spirit": "",
+  "_unparsed_clauses": [
+    "每回合随机变成己方队伍中其他精灵的技能"
+  ]
 }

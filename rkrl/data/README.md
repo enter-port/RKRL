@@ -3,27 +3,98 @@
 ## 技能 (skills/)
 
 共 **468 个技能**，数据来源：[`ColinHong10/NRC_AI`](https://github.com/ColinHong10/NRC_AI) 的 `data/skills_all.csv`。
+效果分类参考 [TapTap 印记合辑](https://www.taptap.cn/moment/714503666702221607) 与 [rocomwiki](https://rocomwiki.app/)。
 
 每个技能一个 JSON 文件 `sk_NNNN.json`，格式：
 
 ```json
 {
-  "id": "sk_0001",
-  "name": "放晴",
-  "skill_type": "light",
+  "id": "sk_0018",
+  "name": "冰点",
+  "skill_type": "ice",
   "damage_class": "status",
   "tactic_class": "state",
   "power": 0,
-  "energy_cost": 0,
+  "energy_cost": 2,
   "hp_cost": 0,
   "priority": 0,
   "can_counter": true,
   "combo_tag": false,
-  "effects": [],
-  "_description": "光系技能威力永久+40%，应对防御：改为永久+80%。",
-  "_source_spirit": ""
+  "effects": [
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_apply_buff",
+      "params": {
+        "buff_id": "buf_freeze", "target": "foe", "layers": 5,
+        "max_layers": 99, "polarity": "debuff",
+        "persistent_on_switch": false, "expires_in": null, "hooks": []
+      }
+    }
+  ],
+  "_description": "敌方获得5层冻结，应对防御：额外获得5层。",
+  "_source_spirit": "",
+  "_unparsed_clauses": ["应对防御：额外获得5层"]
 }
 ```
+
+### Effects 覆盖率
+
+| 类别 | 数量 | 处理方式 |
+|---|---:|---|
+| 纯伤害（无 effects） | 204 | effects=[] |
+| 已解析 effects | 264 (56%) | 详见下表 |
+| 含未解析复杂 clause | 192 (41%) | `_unparsed_clauses` 字段保留原文 |
+
+### 已实现的 effect handler（rkrl/core/builtin_handlers.py）
+
+| Handler | 用途 | 触发 hook | 来源示例 |
+|---|---|---|---|
+| `ef_apply_buff` | 施加 buff/debuff | on_after_damage | "敌方获得5层冻结" |
+| `ef_apply_mark` | 施加印记（side-level） | on_after_damage | "敌方获得2层减速印记" |
+| `ef_heal_pct_max_hp` | 按最大 HP 百分比回血 | on_after_damage | "回复20%生命" |
+| `ef_gain_energy` | 回复能量 | on_after_damage | "自己回复2能量" |
+| `ef_lose_energy` | 扣除能量 | on_after_damage | "失去6能量" |
+| `ef_global_energy_cost_up` | 全技能能耗+N（v1 简化） | on_after_damage | "全技能能耗+1" |
+| `ef_set_damage_reduction` | 设置减伤 | on_damage_calc | "减伤80%" |
+| `ef_combo_count_set` | 设置连击次数 | on_damage_calc | "3连击" |
+| `ef_stat_pct` | 属性百分比（转 stat_stages） | on_after_damage | "速度-30" |
+| `ef_power_add` / `ef_power_mul` | 威力加/乘 | on_display_power | "威力+20" / "威力翻倍" |
+| `ef_set_weather` | 设置天气 | on_after_damage | "天气改为暴风雪" |
+| `ef_dispel_marks` | 驱散所有印记 | on_after_damage | "驱散敌方所有印记" |
+| `ef_counter_interrupt` | 应对时打断 | on_counter | "应对状态：额外打断" |
+| `ef_counter_power_mul` | 应对时威力乘 | on_counter | "应对状态：威力翻倍" |
+
+### Buff/Debuff 字典（精灵级，切换消失）
+
+```
+buf_burn (燃烧/灼烧)     buf_poison (中毒)       buf_freeze (冻结/冰冻)
+buf_paralysis (麻痹)     buf_sleep (睡眠)        buf_confuse (迷惑/混乱)
+buf_cute_status (萌化)   buf_curse (诅咒)        buf_bleed (流血)
+buf_fear (恐惧)          buf_amnesia (失忆)      buf_bind (束缚)
+buf_petrify (石化)
+```
+
+### Mark 字典（side-level，切换不消失；wiki 核实）
+
+来源：[TapTap 印记合辑](https://www.taptap.cn/moment/714503666702221607)。每方最多 1 正面 + 1 负面印记。
+
+| 中文 | mark_id | polarity | 系别 | wiki 效果 |
+|---|---|---|---|---|
+| 中毒印记 | `mk_poison` | 负面 | 毒 | 回合结束受到毒系伤害 |
+| 减速印记 | `mk_slow_down` | 负面 | 冰 | 速度-10 |
+| 龙噬印记 | `mk_dragon_eat` | 正面 | 龙 | 释放 5 能耗技能时 +40% 攻击 |
+| 迟缓印记 | `mk_sluggish` | 负面 | 地 | 后手攻击时本次威力+30% |
+| 降灵印记 | `mk_spirit_down` | 负面 | 幽 | 换上场的精灵失去 1 点能量 |
+| 风起印记 | `mk_wind_rise` | 正面 | 翼 | 先手攻击时本次威力+20% |
+| 蓄电印记 | `mk_charge_electric` | 正面 | 电 | 入场首回合技能威力+10 |
+| 湿润印记 | `mk_wet` | 正面 | 水 | 技能能耗-1 |
+| 光合印记 | `mk_photosynthesis` | 正面 | 草 | 回合结束获得 1 能量 |
+| **星陨印记** | `mk_starfall` | 负面 | 幻 | 造成伤害后消除所有层数，每层造成 30 威力魔法伤害 |
+| 棘刺印记 | `mk_thorns` | 负面 | 普通 | 敌人入场时失去 6% 最大生命 |
+| 攻击印记 | `mk_attack` | 正面 | 普通 | 威力提升 10% |
+| 蓄势印记 | `mk_charging_posture` | 正面 | — | （别名/特殊）|
+
+**注意**：CSV 中 "X层星陨" 不带"印记"字眼，但 wiki 核实为印记机制，parser 已优先按 mark 处理。
 
 ### 字段说明
 

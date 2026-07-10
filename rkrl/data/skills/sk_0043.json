@@ -10,7 +10,36 @@
   "priority": 0,
   "can_counter": false,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_apply_buff",
+      "params": {
+        "buff_id": "buf_freeze",
+        "target": "foe",
+        "layers": 1,
+        "max_layers": 99,
+        "polarity": "debuff",
+        "persistent_on_switch": false,
+        "expires_in": null,
+        "hooks": []
+      }
+    },
+    {
+      "hook": "on_display_power",
+      "handler_ref": "ef_power_add",
+      "params": {
+        "add": 20.0
+      }
+    },
+    {
+      "hook": "on_display_power",
+      "handler_ref": "ef_power_add",
+      "params": {
+        "add": 20.0
+      }
+    }
+  ],
   "_description": "造成魔伤，敌方每有1层冻结，本次技能威力+20。",
   "_source_spirit": ""
 }

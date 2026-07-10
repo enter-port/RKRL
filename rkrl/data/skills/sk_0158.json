@@ -12,5 +12,9 @@
   "combo_tag": false,
   "effects": [],
   "_description": "敌方获得全攻击技能能耗+3，持续3回合。",
-  "_source_spirit": ""
+  "_source_spirit": "",
+  "_unparsed_clauses": [
+    "敌方获得全攻击技能能耗+3",
+    "持续3回合"
+  ]
 }

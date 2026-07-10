@@ -10,7 +10,16 @@
   "priority": 0,
   "can_counter": false,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_gain_energy",
+      "params": {
+        "gain": 3,
+        "target": "foe"
+      }
+    }
+  ],
   "_description": "为场下每个精灵回复3能量。",
   "_source_spirit": ""
 }

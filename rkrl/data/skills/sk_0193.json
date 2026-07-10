@@ -10,7 +10,22 @@
   "priority": 0,
   "can_counter": true,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_damage_calc",
+      "handler_ref": "ef_set_damage_reduction",
+      "params": {
+        "reduction": 0.5
+      }
+    },
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_noop",
+      "params": {
+        "_priority_bonus": 1
+      }
+    }
+  ],
   "_description": "减伤50%，应对攻击：下次行动获得先手+1。",
   "_source_spirit": ""
 }

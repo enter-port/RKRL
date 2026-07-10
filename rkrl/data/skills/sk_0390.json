@@ -10,7 +10,25 @@
   "priority": 0,
   "can_counter": false,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_gain_energy",
+      "params": {
+        "gain": 4,
+        "target": "self"
+      }
+    },
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_stat_pct",
+      "params": {
+        "stat": "matk",
+        "pct": 80,
+        "target": "foe"
+      }
+    }
+  ],
   "_description": "自己回复4能量，并获得魔攻+80%。",
   "_source_spirit": ""
 }

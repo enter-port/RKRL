@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "mcp__web-search-prime__web_search_prime",
+      "mcp__zai-mcp-server__extract_text_from_screenshot",
+      "Bash(mkdir:*)",
+      "Skill(superpowers:writing-plans)"
+    ]
+  }
+}

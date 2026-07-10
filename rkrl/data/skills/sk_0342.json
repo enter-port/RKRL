@@ -10,7 +10,17 @@
   "priority": 0,
   "can_counter": true,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_stat_pct",
+      "params": {
+        "stat": "atk",
+        "pct": -70,
+        "target": "foe"
+      }
+    }
+  ],
   "_description": "敌方先手-1，应对防御：额外使敌方获得攻击-70%。",
   "_source_spirit": ""
 }

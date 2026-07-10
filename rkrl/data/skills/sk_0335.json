@@ -12,5 +12,8 @@
   "combo_tag": false,
   "effects": [],
   "_description": "造成魔伤，驱散自己的增益。",
-  "_source_spirit": ""
+  "_source_spirit": "",
+  "_unparsed_clauses": [
+    "驱散自己的增益"
+  ]
 }

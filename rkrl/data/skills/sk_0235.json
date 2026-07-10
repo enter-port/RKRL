@@ -10,7 +10,35 @@
   "priority": 0,
   "can_counter": true,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_stat_pct",
+      "params": {
+        "stat": "df",
+        "pct": -50,
+        "target": "foe"
+      }
+    },
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_stat_pct",
+      "params": {
+        "stat": "mdf",
+        "pct": -50,
+        "target": "foe"
+      }
+    },
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_stat_pct",
+      "params": {
+        "stat": "atk",
+        "pct": 50,
+        "target": "self"
+      }
+    }
+  ],
   "_description": "敌方获得双防-50%，应对防御：自己额外获得物攻+50%。",
   "_source_spirit": ""
 }

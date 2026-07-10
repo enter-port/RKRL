@@ -10,7 +10,27 @@
   "priority": 0,
   "can_counter": true,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_damage_calc",
+      "handler_ref": "ef_set_damage_reduction",
+      "params": {
+        "reduction": 0.6
+      }
+    },
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_apply_mark",
+      "params": {
+        "mark_id": "mk_wet",
+        "polarity": "positive",
+        "target": "self_side",
+        "expires_in": null,
+        "hooks": [],
+        "_layers": 1
+      }
+    }
+  ],
   "_description": "减伤60%，应对攻击：自己获得1层湿润印记。",
   "_source_spirit": ""
 }

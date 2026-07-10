@@ -10,7 +10,16 @@
   "priority": 0,
   "can_counter": false,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_heal_pct_max_hp",
+      "params": {
+        "pct": 1.0,
+        "target": "self"
+      }
+    }
+  ],
   "_description": "造成魔伤，并吸血100%。",
   "_source_spirit": ""
 }

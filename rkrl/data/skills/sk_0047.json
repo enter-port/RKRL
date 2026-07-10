@@ -10,7 +10,26 @@
   "priority": 0,
   "can_counter": false,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_stat_pct",
+      "params": {
+        "stat": "df",
+        "pct": 160,
+        "target": "self"
+      }
+    },
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_stat_pct",
+      "params": {
+        "stat": "mdf",
+        "pct": -60,
+        "target": "self"
+      }
+    }
+  ],
   "_description": "自己获得物防+160%和魔防-60%。",
   "_source_spirit": ""
 }

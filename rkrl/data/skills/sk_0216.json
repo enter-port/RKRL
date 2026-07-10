@@ -12,5 +12,9 @@
   "combo_tag": false,
   "effects": [],
   "_description": "自己获得速度+100，本技能位于1号位时能耗-2，传动。",
-  "_source_spirit": ""
+  "_source_spirit": "",
+  "_unparsed_clauses": [
+    "自己获得速度+100",
+    "传动"
+  ]
 }

@@ -10,7 +10,22 @@
   "priority": 0,
   "can_counter": false,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_display_power",
+      "handler_ref": "ef_power_add",
+      "params": {
+        "add": 40.0
+      }
+    },
+    {
+      "hook": "on_display_power",
+      "handler_ref": "ef_power_add",
+      "params": {
+        "add": 40.0
+      }
+    }
+  ],
   "_description": "造成物伤，迸发：本次技能威力+40。",
   "_source_spirit": ""
 }

@@ -10,7 +10,15 @@
   "priority": 0,
   "can_counter": true,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_damage_calc",
+      "handler_ref": "ef_set_damage_reduction",
+      "params": {
+        "reduction": 0.5
+      }
+    }
+  ],
   "_description": "减伤50%并脱离，应对攻击。",
   "_source_spirit": ""
 }

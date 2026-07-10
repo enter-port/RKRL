@@ -10,7 +10,17 @@
   "priority": 0,
   "can_counter": false,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_stat_pct",
+      "params": {
+        "stat": "atk",
+        "pct": -130,
+        "target": "foe"
+      }
+    }
+  ],
   "_description": "敌方获得物攻-130%。",
   "_source_spirit": ""
 }

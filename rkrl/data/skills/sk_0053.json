@@ -12,5 +12,8 @@
   "combo_tag": false,
   "effects": [],
   "_description": "造成物伤，每被攻击1次。本技能能耗永久-1。",
-  "_source_spirit": ""
+  "_source_spirit": "",
+  "_unparsed_clauses": [
+    "每被攻击1次"
+  ]
 }

@@ -12,5 +12,9 @@
   "combo_tag": false,
   "effects": [],
   "_description": "光系技能威力永久+40%，应对防御：改为永久+80%。",
-  "_source_spirit": ""
+  "_source_spirit": "",
+  "_unparsed_clauses": [
+    "光系技能威力永久+40%",
+    "应对防御：改为永久+80%"
+  ]
 }

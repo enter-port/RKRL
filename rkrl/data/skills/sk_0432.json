@@ -10,7 +10,16 @@
   "priority": 0,
   "can_counter": false,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_gain_energy",
+      "params": {
+        "gain": 2,
+        "target": "self"
+      }
+    }
+  ],
   "_description": "自己回复2能量，获得1次奉献：能耗-2。",
   "_source_spirit": ""
 }

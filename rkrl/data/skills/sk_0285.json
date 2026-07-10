@@ -10,7 +10,24 @@
   "priority": 0,
   "can_counter": true,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_damage_calc",
+      "handler_ref": "ef_set_damage_reduction",
+      "params": {
+        "reduction": 0.7
+      }
+    },
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_stat_pct",
+      "params": {
+        "stat": "matk",
+        "pct": 40,
+        "target": "self"
+      }
+    }
+  ],
   "_description": "减伤70%，应对攻击：自己获得魔攻+40%。",
   "_source_spirit": ""
 }

@@ -10,7 +10,26 @@
   "priority": 0,
   "can_counter": true,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_stat_pct",
+      "params": {
+        "stat": "df",
+        "pct": -50,
+        "target": "foe"
+      }
+    },
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_stat_pct",
+      "params": {
+        "stat": "mdf",
+        "pct": -50,
+        "target": "foe"
+      }
+    }
+  ],
   "_description": "敌方2回合无法更换精灵，应对防御：敌方获得双防-50%。",
   "_source_spirit": ""
 }

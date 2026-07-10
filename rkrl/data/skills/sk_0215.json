@@ -12,5 +12,10 @@
   "combo_tag": false,
   "effects": [],
   "_description": "造成魔伤，使用时消耗所有能量，消耗越高，伤害越高。",
-  "_source_spirit": ""
+  "_source_spirit": "",
+  "_unparsed_clauses": [
+    "使用时消耗所有能量",
+    "消耗越高",
+    "伤害越高"
+  ]
 }

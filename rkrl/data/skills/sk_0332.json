@@ -10,7 +10,18 @@
   "priority": 0,
   "can_counter": false,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_display_power",
+      "handler_ref": "ef_power_add",
+      "params": {
+        "add": -5.0
+      }
+    }
+  ],
   "_description": "造成魔伤，敌方每失去5%生命，本次技能威力-5。",
-  "_source_spirit": ""
+  "_source_spirit": "",
+  "_unparsed_clauses": [
+    "敌方每失去5%生命"
+  ]
 }

@@ -12,5 +12,8 @@
   "combo_tag": false,
   "effects": [],
   "_description": "使敌方精灵返场。",
-  "_source_spirit": ""
+  "_source_spirit": "",
+  "_unparsed_clauses": [
+    "使敌方精灵返场"
+  ]
 }

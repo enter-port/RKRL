@@ -10,7 +10,21 @@
   "priority": 0,
   "can_counter": true,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_counter",
+      "handler_ref": "ef_counter_interrupt",
+      "params": {
+        "condition": {
+          "counter": "攻击"
+        },
+        "interrupt_target": true
+      }
+    }
+  ],
   "_description": "应对攻击：打断被应对技能，并造成75威力物伤。",
-  "_source_spirit": ""
+  "_source_spirit": "",
+  "_unparsed_clauses": [
+    "并造成75威力物伤"
+  ]
 }

@@ -12,5 +12,10 @@
   "combo_tag": false,
   "effects": [],
   "_description": "释放自己释放过的迅捷技能，其能耗之和的二分之一加至本技能能耗，每次使用后能耗+1",
-  "_source_spirit": ""
+  "_source_spirit": "",
+  "_unparsed_clauses": [
+    "释放自己释放过的迅捷技能",
+    "其能耗之和的二分之一加至本技能能耗",
+    "每次使用后能耗+1"
+  ]
 }

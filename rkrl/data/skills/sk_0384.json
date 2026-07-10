@@ -10,7 +10,17 @@
   "priority": 0,
   "can_counter": false,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_stat_pct",
+      "params": {
+        "stat": "matk",
+        "pct": 130,
+        "target": "self"
+      }
+    }
+  ],
   "_description": "自己获得物攻和魔攻+130%。",
   "_source_spirit": ""
 }

@@ -10,7 +10,19 @@
   "priority": 0,
   "can_counter": false,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_noop",
+      "params": {
+        "_priority_bonus": 1
+      }
+    }
+  ],
   "_description": "若敌方本回合回复生命，改为失去2倍。先手+1。",
-  "_source_spirit": ""
+  "_source_spirit": "",
+  "_unparsed_clauses": [
+    "若敌方本回合回复生命",
+    "改为失去2倍"
+  ]
 }

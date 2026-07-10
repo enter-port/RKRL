@@ -9,8 +9,16 @@
   "hp_cost": 0,
   "priority": 0,
   "can_counter": false,
-  "combo_tag": false,
-  "effects": [],
+  "combo_tag": true,
+  "effects": [
+    {
+      "hook": "on_damage_calc",
+      "handler_ref": "ef_combo_count_set",
+      "params": {
+        "count": 1
+      }
+    }
+  ],
   "_description": "造成魔伤，1连击。",
   "_source_spirit": ""
 }

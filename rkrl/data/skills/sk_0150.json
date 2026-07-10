@@ -10,7 +10,30 @@
   "priority": 0,
   "can_counter": true,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_global_energy_cost_up",
+      "params": {
+        "amount": 3,
+        "target": "foe",
+        "_original_sign": "up"
+      }
+    },
+    {
+      "hook": "on_counter",
+      "handler_ref": "ef_counter_interrupt",
+      "params": {
+        "condition": {
+          "counter": "防御"
+        },
+        "interrupt_target": true
+      }
+    }
+  ],
   "_description": "敌方获得全技能能耗+3，应对防御：额外造成打断，且敌方下回合获得眩晕。",
-  "_source_spirit": ""
+  "_source_spirit": "",
+  "_unparsed_clauses": [
+    "且敌方下回合获得眩晕"
+  ]
 }

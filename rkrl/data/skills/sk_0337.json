@@ -10,7 +10,19 @@
   "priority": 0,
   "can_counter": false,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_gain_energy",
+      "params": {
+        "gain": 8,
+        "target": "foe"
+      }
+    }
+  ],
   "_description": "自己脱离，被替换入场的精灵回复8能量。",
-  "_source_spirit": ""
+  "_source_spirit": "",
+  "_unparsed_clauses": [
+    "自己脱离"
+  ]
 }

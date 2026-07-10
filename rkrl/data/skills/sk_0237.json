@@ -10,7 +10,26 @@
   "priority": 0,
   "can_counter": true,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_stat_pct",
+      "params": {
+        "stat": "atk",
+        "pct": 80,
+        "target": "self"
+      }
+    },
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_stat_pct",
+      "params": {
+        "stat": "df",
+        "pct": -80,
+        "target": "foe"
+      }
+    }
+  ],
   "_description": "自己获得物攻+80%，应对防御：额外使敌方获得物防-80%。",
   "_source_spirit": ""
 }

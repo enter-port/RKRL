@@ -12,5 +12,9 @@
   "combo_tag": false,
   "effects": [],
   "_description": "迅捷，驱散敌方1种增益。",
-  "_source_spirit": ""
+  "_source_spirit": "",
+  "_unparsed_clauses": [
+    "迅捷",
+    "驱散敌方1种增益"
+  ]
 }

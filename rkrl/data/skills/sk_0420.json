@@ -10,7 +10,19 @@
   "priority": 0,
   "can_counter": false,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_heal_pct_max_hp",
+      "params": {
+        "pct": 0.4,
+        "target": "foe"
+      }
+    }
+  ],
   "_description": "场下每个精灵获得萌化，之后回复40%生命和4能量。",
-  "_source_spirit": ""
+  "_source_spirit": "",
+  "_unparsed_clauses": [
+    "场下每个精灵获得萌化"
+  ]
 }
