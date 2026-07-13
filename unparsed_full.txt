@@ -1,0 +1,519 @@
+含未解析 clause 的技能: 99 个
+未解析 clause 总数: 119
+
+================================================================================
+
+[sk_0001] 放晴 (light/status/state P0 E0)
+  desc: 光系技能威力永久+40%，应对防御：改为永久+80%。
+  unparsed:
+    - 光系技能威力永久+40%
+
+[sk_0002] 漫反射 (light/status/state P0 E1)
+  desc: 每种系别中的至多1个技能，威力+35。
+  unparsed:
+    - 每种系别中的至多1个技能
+
+[sk_0010] 天光 (light/magical/attack P95 E3)
+  desc: 造成魔伤，本技能系别和天气系别相同。
+  unparsed:
+    - 本技能系别和天气系别相同
+
+[sk_0011] 折射 (light/magical/attack P50 E4)
+  desc: 造成魔伤，携带其他系别技能会给本技能带来不同效果。
+  unparsed:
+    - 携带其他系别技能会给本技能带来不同效果
+
+[sk_0014] 过曝 (light/magical/attack P60 E3)
+  desc: 造成魔伤，每使用过1个其他系别技能，本技能威力永久+30。
+  unparsed:
+    - 每使用过1个其他系别技能
+
+[sk_0016] 冬至 (ice/status/state P0 E7)
+  desc: 将天气改为暴风雪。本技能能耗降低，降低值等于敌方技能总能耗。
+  unparsed:
+    - 本技能能耗降低
+
+[sk_0022] 雾气环绕 (ice/status/state P0 E1)
+  desc: 回复能量，回复值等于敌方技能总能耗的一半。
+  unparsed:
+    - 回复能量
+
+[sk_0036] 雪替身 (ice/status/defense P0 E2)
+  desc: 减伤70%，应对攻击：回复能量，回复值等于被应对技能能耗的2倍。
+  unparsed:
+    - 回复值等于被应对技能能耗的2倍
+
+[sk_0044] 沙涌 (ground/status/state P0 E7)
+  desc: 将天气改为沙暴，每过1回合，本技能能耗永久-1。
+  unparsed:
+    - 每过1回合
+
+[sk_0053] 岩土暴击 (ground/physical/attack P140 E8)
+  desc: 造成物伤，每被攻击1次。本技能能耗永久-1。
+  unparsed:
+    - 每被攻击1次
+
+[sk_0056] 抛石 (ground/physical/attack P140 E30)
+  desc: 造成物伤，回合结束时，本技能能耗永久-5。
+  unparsed:
+    - 回合结束时
+
+[sk_0062] 鸣沙陷阱 (ground/physical/attack P60 E4)
+  desc: 造成物伤，物防比敌方越高，本次技能威力越高。
+  unparsed:
+    - 物防比敌方越高
+    - 本次技能威力越高
+
+[sk_0077] 超新星馈赠 (illusion/status/state P0 E2)
+  desc: 敌方获得2层星陨，每使用1次，赋予的星陨层数+1。
+  unparsed:
+    - 每使用1次
+    - 赋予的星陨层数+1
+
+[sk_0086] 四维降解 (illusion/magical/attack P100 E7)
+  desc: 造成魔伤，敌方每有1层印记，本技能能耗-1。
+  unparsed:
+    - 敌方每有1层印记
+
+[sk_0096] 坟场搏击 (ghost/physical/attack P180 E4)
+  desc: 造成物伤，敌方每有1能量，本次技能威力-10%。
+  unparsed:
+    - 敌方每有1能量
+
+[sk_0109] 伪造账单 (dark/status/state P0 E1)
+  desc: 若敌方本回合回复生命，改为失去2倍。先手+1。
+  unparsed:
+    - 若敌方本回合回复生命
+    - 改为失去2倍
+
+[sk_0116] 隐藏条款 (dark/status/state P0 E8)
+  desc: 与敌方交换携带的技能。
+  unparsed:
+    - 与敌方交换携带的技能
+
+[sk_0118] 彼岸之手 (dark/physical/attack P150 E10)
+  desc: 造成物伤，自己每失去10%生命，本技能能耗-1。
+  unparsed:
+    - 自己每失去10%生命
+
+[sk_0128] 跌落 (dark/physical/attack P120 E3)
+  desc: 造成大量物伤，自己获得物攻-50%，应对状态：改为获得物攻+50%。
+  unparsed:
+    - 造成大量物伤
+
+[sk_0135] 牵连 (dark/magical/attack P85 E4)
+  desc: 造成魔伤，敌方每有1只力竭精灵，本次技能威力+30。
+  unparsed:
+    - 敌方每有1只力竭精灵
+
+[sk_0141] 伺机而动 (normal/status/state P0 E1)
+  desc: 下一次行动时，攻击技能威力+70。
+  unparsed:
+    - 下一次行动时
+
+[sk_0142] 借用 (normal/status/state P0 E0)
+  desc: 每回合随机变成己方队伍中其他精灵的技能。
+  unparsed:
+    - 每回合随机变成己方队伍中其他精灵的技能
+
+[sk_0145] 取念 (normal/status/state P0 E0)
+  desc: 每回合随机变成敌方任意精灵的技能，且该技能能耗-2。
+  unparsed:
+    - 每回合随机变成敌方任意精灵的技能
+
+[sk_0147] 复写 (normal/status/state P0 E0)
+  desc: 每回合随机变成自己未携带的技能，且该技能能耗-2。
+  unparsed:
+    - 每回合随机变成自己未携带的技能
+
+[sk_0150] 摇篮曲 (normal/status/state P0 E5)
+  desc: 敌方获得全技能能耗+3，应对防御：额外造成打断，且敌方下回合获得眩晕。
+  unparsed:
+    - 且敌方下回合获得眩晕
+
+[sk_0151] 操控 (normal/status/state P0 E1)
+  desc: 敌方本回合使用的技能能耗+7，持续3回合。
+  unparsed:
+    - 敌方本回合使用的技能能耗+7
+
+[sk_0152] 晒太阳 (normal/status/state P0 E1)
+  desc: 驱散敌方所有增益。
+  unparsed:
+    - 驱散敌方所有增益
+
+[sk_0154] 激怒 (normal/status/state P0 E3)
+  desc: 敌方除本回合使用的技能，其他技能能耗+3，持续3回合。
+  unparsed:
+    - 敌方除本回合使用的技能
+    - 其他技能能耗+3
+
+[sk_0155] 热身运动 (normal/status/state P0 E2)
+  desc: 自己获得连击数+3。
+  unparsed:
+    - 自己获得连击数+3
+
+[sk_0158] 聒噪 (normal/status/state P0 E3)
+  desc: 敌方获得全攻击技能能耗+3，持续3回合。
+  unparsed:
+    - 敌方获得全攻击技能能耗+3
+
+[sk_0163] 乘胜追击 (normal/physical/attack P40 E2)
+  desc: 造成物伤，1连击，每次使用后，本技能连击数永久+1。
+  unparsed:
+    - 每次使用后
+
+[sk_0164] 以重制重 (normal/physical/attack P0 E3)
+  desc: 造成物伤，敌方体重越高，本次技能威力越高。
+  unparsed:
+    - 敌方体重越高
+    - 本次技能威力越高
+
+[sk_0167] 冲撞 (normal/physical/attack P135 E7)
+  desc: 造成物伤，回合结束时，本技能能耗永久-1。
+  unparsed:
+    - 回合结束时
+
+[sk_0171] 吨位压制 (normal/physical/attack P0 E3)
+  desc: 造成物伤，敌方体重越低，威力越高。
+  unparsed:
+    - 敌方体重越低
+    - 威力越高
+
+[sk_0172] 垂死反击 (normal/physical/attack P80 E4)
+  desc: 造成物伤，自己每失去5%生命，本次技能威力+5。
+  unparsed:
+    - 自己每失去5%生命
+
+[sk_0181] 能量刃 (normal/physical/attack P70 E3)
+  desc: 造成物伤，每应对成功1次，本技能威力永久+90。
+  unparsed:
+    - 每应对成功1次
+
+[sk_0186] 迫近攻击 (normal/physical/attack P90 E3)
+  desc: 造成物伤。每次使用后，本技能威力永久+45。
+  unparsed:
+    - 每次使用后
+
+[sk_0187] 逆袭 (normal/physical/attack P100 E3)
+  desc: 造成物伤，本技能能耗每+1，威力+45。
+  unparsed:
+    - 本技能能耗每+1
+
+[sk_0188] 重击 (normal/physical/attack P110 E2)
+  desc: 造成物伤，每次使用后，本技能能耗永久+1。
+  unparsed:
+    - 每次使用后
+    - 本技能能耗永久+1
+
+[sk_0192] 无畏之心 (normal/status/defense P0 E5)
+  desc: 减伤100%，应对攻击：减免的伤害变为回复自己生命，且本技能能耗永久+2。
+  unparsed:
+    - 且本技能能耗永久+2
+
+[sk_0194] 血气 (normal/status/defense P0 E2)
+  desc: 减伤60%，应对攻击：本回合受到致命伤害时，保留1生命值。
+  unparsed:
+    - 保留1生命值
+
+[sk_0198] 倾泻 (normal/magical/attack P60 E3)
+  desc: 造成魔伤，若本次攻击未被防御或技能应对，则驱散双方所有印记。
+  unparsed:
+    - 则驱散双方所有印记
+
+[sk_0200] 彗星 (normal/magical/attack P240 E0)
+  desc: 造成魔伤，每失去5%生命，本次技能威力-10，使用后消耗全部生命。
+  unparsed:
+    - 每失去5%生命
+    - 使用后消耗全部生命
+
+[sk_0204] 消毒法 (normal/magical/attack P115 E4)
+  desc: 造成魔伤，驱散敌方5层增益。
+  unparsed:
+    - 驱散敌方5层增益
+
+[sk_0208] 蓄能轰击 (normal/magical/attack P130 E6)
+  desc: 造成魔伤，每使用1次普通系技能，本技能能耗永久-2。
+  unparsed:
+    - 每使用1次普通系技能
+
+[sk_0209] 触底强击 (normal/magical/attack P65 E3)
+  desc: 造成魔伤，使用后若能量耗尽，本次技能威力+110。
+  unparsed:
+    - 使用后若能量耗尽
+
+[sk_0215] 魔能爆 (normal/magical/attack P1 E0)
+  desc: 造成魔伤，使用时消耗所有能量，消耗越高，伤害越高。
+  unparsed:
+    - 使用时消耗所有能量
+    - 消耗越高
+    - 伤害越高
+
+[sk_0217] 杠杆置换 (machine/status/state P0 E0)
+  desc: 自己回复2能量，交换两侧技能位置。
+  unparsed:
+    - 交换两侧技能位置
+
+[sk_0220] 主轴 (machine/physical/attack P75 E2)
+  desc: 造成物伤，此技能位置不会改变。
+  unparsed:
+    - 此技能位置不会改变
+
+[sk_0224] 钢钻 (machine/physical/attack P0 E4)
+  desc: 造成物伤，技能威力为两侧技能威力和的三分之一，传动。
+  unparsed:
+    - 技能威力为两侧技能威力和的三分之一
+
+[sk_0227] 齿轮扭矩 (machine/physical/attack P60 E3)
+  desc: 造成物伤，每变化1次位置，本技能威力永久+20。
+  unparsed:
+    - 每变化1次位置
+
+[sk_0234] 气沉丹田 (martial/status/state P0 E10)
+  desc: 自己回复60%生命，获得物攻+130%，每次应对后本技能能耗-3，使用后能耗重置。
+  unparsed:
+    - 使用后能耗重置
+
+[sk_0243] 截拳 (martial/physical/attack P85 E3)
+  desc: 造成物伤，应对状态：额外造成打断，回复该技能能耗的能量。
+  unparsed:
+    - 回复该技能能耗的能量
+
+[sk_0250] 听桥 (martial/status/defense P0 E4)
+  desc: 减伤60%，应对攻击：对敌方造成伤害，威力与被应对技能相等。
+  unparsed:
+    - 威力与被应对技能相等
+
+[sk_0251] 硬门 (martial/status/defense P0 E2)
+  desc: 应对攻击：打断被应对技能，并造成75威力物伤。
+  unparsed:
+    - 并造成75威力物伤
+
+[sk_0253] 叠势 (martial/magical/attack P25 E3)
+  desc: 造成魔伤，2连击，每成功应对1次，本技能连击数永久+2。
+  unparsed:
+    - 每成功应对1次
+
+[sk_0259] 毒雾 (poison/status/state P0 E7)
+  desc: 将敌方所有增益，转化成中毒。
+  unparsed:
+    - 将敌方所有增益
+    - 转化成中毒
+
+[sk_0268] 不可接触 (poison/status/defense P0 E1)
+  desc: 减伤50%，敌方每有1层中毒效果，本技能减伤+10%，应对攻击。
+  unparsed:
+    - 本技能减伤+10%
+
+[sk_0276] 洗礼 (water/status/state P0 E1)
+  desc: 驱散自己的减益，并获得全技能能耗-1。
+  unparsed:
+    - 驱散自己的减益
+
+[sk_0279] 落雨 (water/status/state P0 E8)
+  desc: 将天气改为雨天。本技能受能耗降低效果的影响翻倍。
+  unparsed:
+    - 本技能受能耗降低效果的影响翻倍
+
+[sk_0295] 水波术 (water/magical/attack P90 E6)
+  desc: 造成魔伤，回合结束时，本技能威力永久+20。
+  unparsed:
+    - 回合结束时
+
+[sk_0296] 水炮 (water/magical/attack P110 E5)
+  desc: 造成魔伤，每次使用后，本技能能耗永久-1。
+  unparsed:
+    - 每次使用后
+
+[sk_0302] 充分燃烧 (fire/status/state P0 E3)
+  desc: 使敌方身上的灼烧翻倍，并触发1次灼烧伤害。
+  unparsed:
+    - 并触发1次灼烧伤害
+
+[sk_0306] 热身 (fire/status/state P0 E1)
+  desc: 下一次攻击技能威力翻倍，应对防御：改为威力变为3倍。
+  unparsed:
+    - 下一次攻击技能威力翻倍
+
+[sk_0307] 焚烧烙印 (fire/status/state P0 E3)
+  desc: 驱散双方所有印记，每驱散1层，敌方获得5层灼烧。
+  unparsed:
+    - 驱散双方所有印记
+    - 每驱散1层
+
+[sk_0309] 吹火 (fire/physical/attack P50 E1)
+  desc: 造成物伤，每次使用后，本技能威力永久+20。
+  unparsed:
+    - 每次使用后
+
+[sk_0310] 山火 (fire/physical/attack P15 E3)
+  desc: 造成物伤，每使用1次其他火系技能，本技能威力永久翻倍。
+  unparsed:
+    - 每使用1次其他火系技能
+
+[sk_0311] 流星火雨 (fire/physical/attack P75 E3)
+  desc: 造成物伤，每次击败敌方，本技能威力永久+75。
+  unparsed:
+    - 每次击败敌方
+
+[sk_0326] 炎打 (fire/magical/attack P100 E2)
+  desc: 造成高额魔法伤害，自己获得物防-40%。
+  unparsed:
+    - 造成高额魔法伤害
+
+[sk_0332] 燃尽 (fire/magical/attack P155 E4)
+  desc: 造成魔伤，敌方每失去5%生命，本次技能威力-5。
+  unparsed:
+    - 敌方每失去5%生命
+
+[sk_0334] 阳火增辉 (fire/magical/attack P75 E3)
+  desc: 造成魔伤，每次击败敌方，本技能威力永久翻倍。
+  unparsed:
+    - 每次击败敌方
+
+[sk_0335] 除厄 (fire/magical/attack P60 E2)
+  desc: 造成魔伤，驱散自己的增益。
+  unparsed:
+    - 驱散自己的增益
+
+[sk_0340] 过载回路 (electric/status/state P0 E1)
+  desc: 自己返场，下回合所选技能使用次数+1。
+  unparsed:
+    - 自己返场
+    - 下回合所选技能使用次数+1
+
+[sk_0341] 远程访问 (electric/status/state P0 E2)
+  desc: 使敌方精灵返场。
+  unparsed:
+    - 使敌方精灵返场
+
+[sk_0351] 双联脉冲 (electric/magical/attack P50 E4)
+  desc: 造成魔伤，迸发：本技能使用次数+1。
+  unparsed:
+    - 迸发：本技能使用次数+1
+
+[sk_0354] 感电 (electric/magical/attack P60 E2)
+  desc: 造成魔伤，每离场1次，本技能使用次数永久+1。
+  unparsed:
+    - 每离场1次
+    - 本技能使用次数永久+1
+
+[sk_0357] 落雷 (electric/magical/attack P100 E4)
+  desc: 造成魔伤，每次入场，本技能威力永久+20。
+  unparsed:
+    - 每次入场
+
+[sk_0361] 雷暴 (electric/magical/attack P80 E5)
+  desc: 造成魔伤，迸发：本技能获得所有生效过的迸发效果。
+  unparsed:
+    - 迸发：本技能获得所有生效过的迸发效果
+
+[sk_0363] 暴风眼 (wing/status/state P0 E2)
+  desc: 行动时连击数+100%。
+  unparsed:
+    - 行动时连击数+100%
+
+[sk_0364] 疾风连袭 (wing/status/state P0 E0)
+  desc: 释放自己释放过的迅捷技能，其能耗之和的二分之一加至本技能能耗，每次使用后能耗+1
+  unparsed:
+    - 其能耗之和的二分之一加至本技能能耗
+    - 每次使用后能耗+1
+
+[sk_0368] 飞羽 (wing/status/state P0 E0)
+  desc: 迅捷，驱散敌方1种增益。
+  unparsed:
+    - 驱散敌方1种增益
+
+[sk_0375] 闪击 (wing/physical/attack P60 E4)
+  desc: 造成物伤，速度比敌方越高，本次技能威力越高。
+  unparsed:
+    - 速度比敌方越高
+    - 本次技能威力越高
+
+[sk_0386] 孢子 (grass/status/state P0 E3)
+  desc: 敌方获得1层寄生。
+  unparsed:
+    - 敌方获得1层寄生
+
+[sk_0395] 芳香诱引 (grass/status/state P0 E1)
+  desc: 自己获得连击数+2，应对防御：额外造成打断，并眩晕敌方1回合。
+  unparsed:
+    - 自己获得连击数+2
+    - 并眩晕敌方1回合
+
+[sk_0398] 孢子爆散 (grass/physical/attack P30 E3)
+  desc: 造成物伤，1连击，每次使用后，本技能连击数永久+2。
+  unparsed:
+    - 每次使用后
+
+[sk_0402] 筛管奔流 (grass/physical/attack P80 E3)
+  desc: 造成物伤，自己生命大于80%时，本次技能威力+75。
+  unparsed:
+    - 自己生命大于80%时
+
+[sk_0410] 光能聚集 (grass/magical/attack P100 E7)
+  desc: 造成魔伤，每次使用其他草系技能后，本技能威力永久+60。
+  unparsed:
+    - 每次使用其他草系技能后
+
+[sk_0415] 击鼓传花 (cute/status/state P0 E3)
+  desc: 自己脱离，下个入场精灵继承自己增益。
+  unparsed:
+    - 下个入场精灵继承自己增益
+
+[sk_0416] 反弹 (cute/status/state P0 E5)
+  desc: 将自己的萌化转移给敌方。
+  unparsed:
+    - 将自己的萌化转移给敌方
+
+[sk_0419] 示弱 (cute/status/state P0 E1)
+  desc: 自己获得萌化：速度永久+150。
+  unparsed:
+    - 自己获得萌化：速度永久+150
+
+[sk_0420] 赤子之心 (cute/status/state P0 E6)
+  desc: 场下每个精灵获得萌化，之后回复40%生命和4能量。
+  unparsed:
+    - 场下每个精灵获得萌化
+
+[sk_0423] 砂糖弹球 (cute/physical/attack P0 E2)
+  desc: 造成物伤，双方体重差越大，本次技能威力越高。
+  unparsed:
+    - 双方体重差越大
+    - 本次技能威力越高
+
+[sk_0428] 撒娇 (cute/magical/attack P30 E3)
+  desc: 造成魔伤，3连击，获得萌化：威力永久+20。
+  unparsed:
+    - 获得萌化：威力永久+20
+
+[sk_0429] 破罐破摔 (cute/magical/attack P80 E3)
+  desc: 造成魔伤，自己有增益时，本次技能威力+60。
+  unparsed:
+    - 自己有增益时
+
+[sk_0436] 贮藏 (bug/status/state P0 E2)
+  desc: 自己获得双攻+50%，每携带1个0能耗技能，额外+50%。
+  unparsed:
+    - 每携带1个0能耗技能
+    - 额外+50%
+
+[sk_0437] 食腐 (bug/status/state P0 E2)
+  desc: 驱散敌方印记，每层印记回复自己10%生命。
+  unparsed:
+    - 每层印记回复自己10%生命
+
+[sk_0438] 啃咬 (bug/physical/attack P40 E0)
+  desc: 造成物伤，1连击，本技能会受奉献影响，每被影响1次，能耗永久+1。
+  unparsed:
+    - 每被影响1次
+    - 能耗永久+1
+
+[sk_0453] 虫鸣 (bug/magical/attack P15 E2)
+  desc: 造成魔伤，队伍中每有1只带有本技能的精灵，本次技能连击数+1。
+  unparsed:
+    - 队伍中每有1只带有本技能的精灵
+
+[sk_0466] 绵里藏针 (dragon/magical/attack P50 E2)
+  desc: 造成魔伤，若敌方上回合没受到技能伤害，本技能威力永久+30。
+  unparsed:
+    - 若敌方上回合没受到技能伤害

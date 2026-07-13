@@ -27,6 +27,29 @@ class SpriteRuntime:
     skills_used_count: int = 0  # 本场上场后使用技能次数
     times_attacked: int = 0  # 被攻击次数
     times_defeated_foe: int = 0  # 这只精灵累计击败对手次数
+    # per-skill 永久累积状态（key = skill_id）：
+    # {
+    #   "sk_xxx": {
+    #     "power_bonus": 30,        # 永久威力加成（+/-）
+    #     "energy_cost_bonus": -1,  # 永久能耗加成（+/-）
+    #     "combo_bonus": 1,         # 永久连击数加成
+    #     "use_count": 2,           # 本技能使用次数
+    #     "_custom": {...},         # 任意自定义状态
+    #   }
+    # }
+    skill_state: dict[str, dict] = field(default_factory=dict)
+
+    def get_skill_state(self, skill_id: str) -> dict:
+        """获取（或初始化）该技能的永久状态。"""
+        if skill_id not in self.skill_state:
+            self.skill_state[skill_id] = {
+                "power_bonus": 0,
+                "energy_cost_bonus": 0,
+                "combo_bonus": 0,
+                "use_count": 0,
+                "_custom": {},
+            }
+        return self.skill_state[skill_id]
 
     def __post_init__(self):
         # 推导 IV：iv_focus 维 = 10，其余 = 0

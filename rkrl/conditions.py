@@ -137,5 +137,53 @@ def _evaluate_single(cond_type: str, cond: dict, ctx: EventContext) -> bool:
     if cond_type == "always":
         return True
 
+    # === Phase 2 扩展条件 ===
+    if cond_type == "self_hp_above_pct":
+        pct = cond.get("pct", 0.0)
+        if subject is None or subject.stats is None or subject.stats.hp == 0:
+            return False
+        return subject.hp / subject.stats.hp > pct
+
+    if cond_type == "self_has_buff":
+        if subject is None:
+            return False
+        return any(getattr(b, "polarity", "") == "buff"
+                   for b in subject.active_buffs.values())
+
+    if cond_type == "self_has_debuff":
+        if subject is None:
+            return False
+        return any(getattr(b, "polarity", "") == "debuff"
+                   for b in subject.active_buffs.values())
+
+    if cond_type == "foe_has_debuff":
+        if foe is None:
+            return False
+        return any(getattr(b, "polarity", "") == "debuff"
+                   for b in foe.active_buffs.values())
+
+    if cond_type == "foe_fainted_count_gte":
+        n = cond.get("n", 1)
+        if foe_idx not in (0, 1):
+            return False
+        return sum(1 for s in state.sides[foe_idx].bag if s.fainted) >= n
+
+    if cond_type == "foe_no_skill_damage_last_turn":
+        return not state.flags.get(f"side_{foe_idx}_dealt_skill_damage_last_turn", False)
+
+    if cond_type == "has_keyword_tag":
+        if subject is None:
+            return False
+        tag = cond.get("tag", "")
+        if not tag:
+            return False
+        for sid in subject.sprite.learnable_skills:
+            sk = engine.skills.get(sid)
+            if sk:
+                for eff in sk.effects:
+                    if eff.params and eff.params.get("_keyword_tag") == tag:
+                        return True
+        return False
+
     # 未识别条件：保守返回 False（不执行）
     return False

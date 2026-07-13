@@ -339,8 +339,10 @@ def ef_dynamic_layers_from_foe_marks(ctx: EventContext) -> None:
             total += int(mk.params.get("_layers", 1))
     multiplier = float(p.get("multiplier", 1.0))
     layers = max(1, int(total * multiplier))
-    # 施加 buff
-    buff_id = p.get("buff_id", "buf_starfall")
+    # 施加 buff（必须显式提供 buff_id）
+    buff_id = p.get("buff_id", "")
+    if not buff_id:
+        return
     target_kind = p.get("target", "foe")
     from rkrl.core.effects.buffs import apply_buff
     kind, sprite, _ = _resolve_target(ctx)
@@ -428,3 +430,450 @@ def _foe_side_index(ctx: EventContext) -> int:
     if ctx.side_index in (0, 1):
         return 1 - ctx.side_index
     return 1
+
+
+# ====== Phase 2: 永久累积 / 驱散 / 转化 / 交换 ======
+
+@register("ef_permanent_skill_modifier")
+def ef_permanent_skill_modifier(ctx: EventContext) -> None:
+    """本技能永久修改某个属性（每次使用累加）。
+
+    params:
+      target_attr: 'power' / 'energy_cost' / 'combo'
+      delta: int (可正可负)
+      trigger: 'per_use' (默认) - 每次使用累加
+    """
+    p = ctx.handler_params
+    if ctx.skill is None or ctx.subject is None:
+        return
+    target_attr = p.get("target_attr", "power")
+    delta = int(p.get("delta", 0))
+    state_key = {"power": "power_bonus", "energy_cost": "energy_cost_bonus",
+                 "combo": "combo_bonus"}.get(target_attr, "_custom." + target_attr)
+    state = ctx.subject.get_skill_state(ctx.skill.id)
+    if state_key.startswith("_custom."):
+        custom_key = state_key.replace("_custom.", "")
+        state["_custom"][custom_key] = state["_custom"].get(custom_key, 0) + delta
+    else:
+        state[state_key] = state.get(state_key, 0) + delta
+
+
+@register("ef_apply_permanent_bonuses")
+def ef_apply_permanent_bonuses(ctx: EventContext) -> None:
+    """在 on_display_power / on_damage_calc / on_before_action 时把永久累积应用上。
+
+    params: target_attr ('power' / 'combo' / 'energy_cost')
+    """
+    p = ctx.handler_params
+    if ctx.skill is None or ctx.subject is None:
+        return
+    target_attr = p.get("target_attr", "power")
+    state = ctx.subject.get_skill_state(ctx.skill.id)
+    if target_attr == "power":
+        ctx.displayed_power += state.get("power_bonus", 0)
+        ctx.mark_modified()
+    elif target_attr == "combo":
+        ctx.combo_count = max(1, ctx.combo_count + state.get("combo_bonus", 0))
+        ctx.mark_modified()
+
+
+@register("ef_dispel_buffs_by_polarity")
+def ef_dispel_buffs_by_polarity(ctx: EventContext) -> None:
+    """驱散指定 polarity 的 buff。
+
+    params: target ('self'/'foe'), polarity ('buff'/'debuff'/'all'),
+            layers (int|None, 默认 None=全部)
+    """
+    p = ctx.handler_params
+    kind, sprite, _ = _resolve_target(ctx)
+    if kind != "sprite" or sprite is None:
+        return
+    polarity = p.get("polarity", "all")
+    layers_to_remove = p.get("layers")
+    to_remove = []
+    for bid, buf in sprite.active_buffs.items():
+        buf_pol = getattr(buf, "polarity", "")
+        if polarity == "all" or buf_pol == polarity:
+            if layers_to_remove is not None:
+                # 只驱散指定层数
+                buf.layers -= layers_to_remove
+                if buf.layers <= 0:
+                    to_remove.append(bid)
+            else:
+                to_remove.append(bid)
+    for bid in to_remove:
+        sprite.active_buffs.pop(bid, None)
+
+
+@register("ef_convert_buffs")
+def ef_convert_buffs(ctx: EventContext) -> None:
+    """把目标身上指定 polarity 的 buff 全部转化为指定 buff。
+
+    params: target, source_polarity, dest_buff_id, dest_layers_per_source (int, 默认 1)
+    """
+    p = ctx.handler_params
+    kind, sprite, _ = _resolve_target(ctx)
+    if kind != "sprite" or sprite is None:
+        return
+    src_pol = p.get("source_polarity", "buff")
+    dest_buff = p.get("dest_buff_id", "")
+    if not dest_buff:
+        return  # 必须显式提供 dest_buff_id
+    ratio = int(p.get("dest_layers_per_source", 1))
+    # 计数 source buff 总层数
+    total_src = 0
+    to_remove = []
+    for bid, buf in sprite.active_buffs.items():
+        if getattr(buf, "polarity", "") == src_pol:
+            total_src += getattr(buf, "layers", 1)
+            to_remove.append(bid)
+    for bid in to_remove:
+        sprite.active_buffs.pop(bid, None)
+    # 施加 dest buff
+    if total_src > 0:
+        from rkrl.core.effects.buffs import apply_buff
+        apply_buff(battle=ctx.engine, sprite=sprite,
+                   buff_id=dest_buff, layers=total_src * ratio,
+                   max_layers=config.CONFIG_MAX_BUFF_LAYERS,
+                   polarity="debuff", persistent_on_switch=False,
+                   expires_in=None, hooks=())
+
+
+@register("ef_swap_skill_slots")
+def ef_swap_skill_slots(ctx: EventContext) -> None:
+    """交换两侧技能位置（v1 stub：记为 metadata，不实际生效）。"""
+    ctx.payload["_swap_skill_slots"] = True
+
+
+@register("ef_swap_skills")
+def ef_swap_skills(ctx: EventContext) -> None:
+    """与敌方交换携带的技能（v1 stub：记为 metadata）。"""
+    ctx.payload["_swap_skills"] = True
+
+
+@register("ef_set_skill_type_to_weather")
+def ef_set_skill_type_to_weather(ctx: EventContext) -> None:
+    """把本技能属性改为当前天气对应属性（v1 stub：仅记录）。"""
+    if ctx.engine is None:
+        return
+    ctx.payload["_skill_type_follows_weather"] = ctx.engine.state.weather
+
+
+@register("ef_power_bonus_on_self_hp_threshold")
+def ef_power_bonus_on_self_hp_threshold(ctx: EventContext) -> None:
+    """自己 HP 满足阈值条件时威力+N。
+
+    params: pct (float), direction ('above'/'below'), bonus (float)
+    """
+    p = ctx.handler_params
+    if ctx.subject is None or ctx.subject.stats is None:
+        return
+    pct = float(p.get("pct", 0.0))
+    direction = p.get("direction", "above")
+    bonus = float(p.get("bonus", 0))
+    hp_ratio = ctx.subject.hp / ctx.subject.stats.hp if ctx.subject.stats.hp else 0
+    if (direction == "above" and hp_ratio > pct) or \
+       (direction == "below" and hp_ratio < pct):
+        ctx.displayed_power += bonus
+        ctx.mark_modified()
+
+
+@register("ef_power_bonus_per_missing_hp")
+def ef_power_bonus_per_missing_hp(ctx: EventContext) -> None:
+    """每失去 step_pct% HP，威力±bonus。
+
+    params: target ('self'/'foe'), step_pct (float, 默认 0.05),
+            bonus (int, 可正可负)
+    """
+    p = ctx.handler_params
+    kind, sprite, _ = _resolve_target(ctx)
+    if kind != "sprite" or sprite is None or sprite.stats is None:
+        return
+    step = float(p.get("step_pct", 0.05))
+    bonus = int(p.get("bonus", 0))
+    missing_pct = 1.0 - (sprite.hp / sprite.stats.hp) if sprite.stats.hp else 0
+    steps = int(missing_pct / step)
+    ctx.displayed_power += bonus * steps
+    ctx.mark_modified()
+
+
+@register("ef_power_bonus_per_foe_fainted")
+def ef_power_bonus_per_foe_fainted(ctx: EventContext) -> None:
+    """敌方每有 1 只力竭精灵，威力+N。
+
+    params: bonus (int)
+    """
+    p = ctx.handler_params
+    if ctx.engine is None:
+        return
+    foe_idx = _foe_side_index(ctx)
+    fainted_count = sum(1 for s in ctx.engine.state.sides[foe_idx].bag if s.fainted)
+    bonus = int(p.get("bonus", 0))
+    ctx.displayed_power += bonus * fainted_count
+    ctx.mark_modified()
+
+
+@register("ef_power_bonus_per_foe_buff_layer")
+def ef_power_bonus_per_foe_buff_layer(ctx: EventContext) -> None:
+    """敌方每有 1 层指定 buff，威力+N（或能耗-X）。
+
+    params: buff_id (str|None, None=所有 debuff), bonus (int),
+            target_attr ('power'/'energy_cost')
+    """
+    p = ctx.handler_params
+    if ctx.target is None:
+        return
+    buff_id = p.get("buff_id")
+    bonus = int(p.get("bonus", 0))
+    target_attr = p.get("target_attr", "power")
+    if buff_id:
+        layers = ctx.target.active_buffs.get(buff_id).layers if buff_id in ctx.target.active_buffs else 0
+    else:
+        layers = sum(getattr(b, "layers", 1) for b in ctx.target.active_buffs.values()
+                     if getattr(b, "polarity", "") == "debuff")
+    if target_attr == "power":
+        ctx.displayed_power += bonus * layers
+        ctx.mark_modified()
+
+
+@register("ef_power_bonus_per_foe_energy")
+def ef_power_bonus_per_foe_energy(ctx: EventContext) -> None:
+    """敌方每有 1 能量，威力+N（可正可负）。
+
+    params: bonus (int)
+    """
+    p = ctx.handler_params
+    if ctx.target is None:
+        return
+    bonus = int(p.get("bonus", 0))
+    ctx.displayed_power += bonus * ctx.target.energy
+    ctx.mark_modified()
+
+
+@register("ef_set_hp_to_one_if_lethal")
+def ef_set_hp_to_one_if_lethal(ctx: EventContext) -> None:
+    """本回合受到致命伤害时保留 1 HP（v1 stub：在 ctx 标记）。"""
+    ctx.payload["_retain_1_hp_on_lethal"] = True
+
+
+@register("ef_consume_all_hp")
+def ef_consume_all_hp(ctx: EventContext) -> None:
+    """使用后消耗全部生命（HP 归 1，保留 1 HP 防力竭判定）。"""
+    if ctx.subject is not None:
+        ctx.subject.hp = 1
+
+
+@register("ef_transfer_buff_to_foe")
+def ef_transfer_buff_to_foe(ctx: EventContext) -> None:
+    """把自己的指定 buff 转移给对手。
+
+    params: buff_id (str|None, None=所有 buff/debuff)
+    """
+    p = ctx.handler_params
+    if ctx.subject is None or ctx.target is None:
+        return
+    buff_id = p.get("buff_id")
+    if buff_id:
+        if buff_id in ctx.subject.active_buffs:
+            buf = ctx.subject.active_buffs.pop(buff_id)
+            ctx.target.active_buffs[buff_id] = buf
+    else:
+        # 转移所有 buff
+        ctx.target.active_buffs.update(ctx.subject.active_buffs)
+        ctx.subject.active_buffs.clear()
+
+
+@register("ef_rally")
+def ef_rally(ctx: EventContext) -> None:
+    """返场（v1 stub：记为 metadata）。"""
+    target_side = ctx.handler_params.get("target", "self")
+    ctx.payload[f"_rally_{target_side}"] = True
+
+
+@register("ef_next_attack_bonus")
+def ef_next_attack_bonus(ctx: EventContext) -> None:
+    """下次攻击技能威力+N（v1 stub：在 state flags 标记）。"""
+    if ctx.engine is None or ctx.side_index not in (0, 1):
+        return
+    bonus = ctx.handler_params.get("bonus", 0)
+    mul = ctx.handler_params.get("mul", 1.0)
+    state_key = f"side_{ctx.side_index}_next_attack_bonus"
+    ctx.engine.state.flags[state_key] = {"bonus": bonus, "mul": mul}
+
+
+@register("ef_inflict_buff_self_cute")
+def ef_inflict_buff_self_cute(ctx: EventContext) -> None:
+    """自己获得萌化状态（特殊：附加属性加成）。
+
+    params: buff_id (str, 必填), stat ('spd'/'atk'/...), pct (int)
+    """
+    p = ctx.handler_params
+    if ctx.subject is None:
+        return
+    buff_id = p.get("buff_id", "")
+    if not buff_id:
+        return
+    from rkrl.core.effects.buffs import apply_buff
+    apply_buff(battle=ctx.engine, sprite=ctx.subject,
+               buff_id=buff_id, layers=1, max_layers=99,
+               polarity="buff", persistent_on_switch=False,
+               expires_in=None, hooks=())
+    stat = p.get("stat", "spd")
+    pct = int(p.get("pct", 0))
+    if pct:
+        # 通过 stat_stages 模拟（每层 10%）
+        stages_delta = pct // 10
+        cap = config.STAT_STAGE_MAX
+        current = ctx.subject.stat_stages.get(stat, 0)
+        ctx.subject.stat_stages[stat] = max(-cap, min(cap, current + stages_delta))
+
+
+@register("ef_dispel_self_buffs")
+def ef_dispel_self_buffs(ctx: EventContext) -> None:
+    """驱散自己的增益。"""
+    if ctx.subject is None:
+        return
+    to_remove = [bid for bid, buf in ctx.subject.active_buffs.items()
+                 if getattr(buf, "polarity", "") == "buff"]
+    for bid in to_remove:
+        ctx.subject.active_buffs.pop(bid, None)
+
+
+@register("ef_dispel_self_debuffs")
+def ef_dispel_self_debuffs(ctx: EventContext) -> None:
+    """驱散自己的减益。"""
+    if ctx.subject is None:
+        return
+    to_remove = [bid for bid, buf in ctx.subject.active_buffs.items()
+                 if getattr(buf, "polarity", "") == "debuff"]
+    for bid in to_remove:
+        ctx.subject.active_buffs.pop(bid, None)
+
+
+@register("ef_dispel_both_marks")
+def ef_dispel_both_marks(ctx: EventContext) -> None:
+    """驱散双方所有印记（包含正面和负面）。"""
+    if ctx.engine is None:
+        return
+    for side_idx in (0, 1):
+        side = ctx.engine.state.sides[side_idx]
+        side.positive_mark = None
+        side.negative_mark = None
+
+
+@register("ef_inflict_buff_per_dispeled_mark")
+def ef_inflict_buff_per_dispeled_mark(ctx: EventContext) -> None:
+    """驱散敌方印记，每驱散 1 层敌方获得 N 层指定 buff。
+
+    params: buff_id, layers_per_mark_layer (int)
+    """
+    p = ctx.handler_params
+    if ctx.engine is None:
+        return
+    foe_idx = _foe_side_index(ctx)
+    side = ctx.engine.state.sides[foe_idx]
+    total_layers = 0
+    for mk in (side.positive_mark, side.negative_mark):
+        if mk and mk.params:
+            total_layers += int(mk.params.get("_layers", 1))
+    side.positive_mark = None
+    side.negative_mark = None
+    if total_layers > 0 and ctx.target is not None:
+        from rkrl.core.effects.buffs import apply_buff
+        buff_id = p.get("buff_id", "")
+        if not buff_id:
+            return
+        ratio = int(p.get("layers_per_mark_layer", 1))
+        apply_buff(battle=ctx.engine, sprite=ctx.target,
+                   buff_id=buff_id, layers=total_layers * ratio,
+                   max_layers=config.CONFIG_MAX_BUFF_LAYERS,
+                   polarity="debuff", persistent_on_switch=False,
+                   expires_in=None, hooks=())
+
+
+@register("ef_team_buff_inflict")
+def ef_team_buff_inflict(ctx: EventContext) -> None:
+    """给场下每个精灵施加 buff。
+
+    params: buff_id (str, 必填), layers
+    """
+    p = ctx.handler_params
+    if ctx.engine is None or ctx.subject is None:
+        return
+    buff_id = p.get("buff_id", "")
+    if not buff_id:
+        return
+    layers = int(p.get("layers", 1))
+    side_idx = ctx.side_index if ctx.side_index in (0, 1) else 0
+    side = ctx.engine.state.sides[side_idx]
+    from rkrl.core.effects.buffs import apply_buff
+    for sprite in side.bag:
+        if not sprite.fainted:
+            apply_buff(battle=ctx.engine, sprite=sprite,
+                       buff_id=buff_id, layers=layers,
+                       max_layers=config.CONFIG_MAX_BUFF_LAYERS,
+                       polarity="buff", persistent_on_switch=False,
+                       expires_in=None, hooks=())
+
+
+@register("ef_combo_count_add")
+def ef_combo_count_add(ctx: EventContext) -> None:
+    """连击数 +N（直接加，非永久）。"""
+    add = int(ctx.handler_params.get("add", 0))
+    ctx.combo_count = max(1, ctx.combo_count + add)
+    ctx.mark_modified()
+
+
+@register("ef_weight_based_power")
+def ef_weight_based_power(ctx: EventContext) -> None:
+    """根据双方体重差给威力加成（v1 stub：精灵无体重字段，记 metadata）。"""
+    p = ctx.handler_params
+    direction = p.get("direction", "foe_higher")  # foe_higher / foe_lower / diff
+    bonus_per_unit = float(p.get("bonus_per_unit", 0))
+    # v1 无体重数据，记 metadata
+    ctx.payload["_weight_based_power"] = {
+        "direction": direction, "bonus_per_unit": bonus_per_unit,
+    }
+
+
+@register("ef_mark_skill_used")
+def ef_mark_skill_used(ctx: EventContext) -> None:
+    """标记使用了本技能（用于"每次使用后" trigger）。
+
+    v1: 自动在 execute_skill 末尾调用 use_count += 1。
+    """
+    if ctx.subject is None or ctx.skill is None:
+        return
+    state = ctx.subject.get_skill_state(ctx.skill.id)
+    state["use_count"] = state.get("use_count", 0) + 1
+
+
+@register("ef_foe_regen_reversal")
+def ef_foe_regen_reversal(ctx: EventContext) -> None:
+    """若敌方本回合回复生命，改为失去 2 倍（v1 stub：仅记 metadata）。"""
+    ctx.payload["_foe_regen_reversal"] = True
+
+
+@register("ef_use_count_state")
+def ef_use_count_state(ctx: EventContext) -> None:
+    """v1 通用 use_count 标记（不实际改变数值）。"""
+    p = ctx.handler_params
+    if ctx.subject is None or ctx.skill is None:
+        return
+    state = ctx.subject.get_skill_state(ctx.skill.id)
+    key = p.get("key", "_custom_counter")
+    delta = int(p.get("delta", 1))
+    state["_custom"][key] = state["_custom"].get(key, 0) + delta
+
+
+@register("ef_inflict_dizzy")
+def ef_inflict_dizzy(ctx: EventContext) -> None:
+    """眩晕敌方 N 回合（v1 stub：用 stat_stages 模拟速度大降）。"""
+    p = ctx.handler_params
+    turns = int(p.get("turns", 1))
+    kind, sprite, _ = _resolve_target(ctx)
+    if sprite is None:
+        return
+    # v1: 速度 -10 层（满降）
+    current = sprite.stat_stages.get("spd", 0)
+    sprite.stat_stages["spd"] = max(-99, current - 10)
