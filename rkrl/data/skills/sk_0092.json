@@ -10,10 +10,16 @@
   "priority": 0,
   "can_counter": false,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_steal_energy",
+      "params": {
+        "amount": 3,
+        "target": "foe"
+      }
+    }
+  ],
   "_description": "偷取敌方3能量。",
-  "_source_spirit": "",
-  "_unparsed_clauses": [
-    "偷取敌方3能量"
-  ]
+  "_source_spirit": ""
 }

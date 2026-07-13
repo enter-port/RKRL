@@ -17,11 +17,16 @@
       "params": {
         "count": 2
       }
+    },
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_noop",
+      "params": {
+        "_keyword_tag": "switch_out",
+        "_keyword_cn": "脱离"
+      }
     }
   ],
   "_description": "造成物伤，2连击，自己脱离。",
-  "_source_spirit": "",
-  "_unparsed_clauses": [
-    "自己脱离"
-  ]
+  "_source_spirit": ""
 }

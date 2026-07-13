@@ -12,11 +12,13 @@
   "combo_tag": false,
   "effects": [
     {
-      "hook": "on_after_damage",
-      "handler_ref": "ef_heal_pct_max_hp",
+      "hook": "on_counter",
+      "handler_ref": "ef_noop",
       "params": {
-        "pct": 1.0,
-        "target": "self"
+        "condition": {
+          "counter": "状态"
+        },
+        "_raw": "本次攻击吸血100%"
       }
     }
   ],

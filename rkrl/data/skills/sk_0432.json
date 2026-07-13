@@ -18,6 +18,14 @@
         "gain": 2,
         "target": "self"
       }
+    },
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_noop",
+      "params": {
+        "_keyword_tag": "sacrifice",
+        "_keyword_cn": "奉献"
+      }
     }
   ],
   "_description": "自己回复2能量，获得1次奉献：能耗-2。",

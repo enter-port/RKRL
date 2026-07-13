@@ -281,3 +281,15 @@ def ef_dispel_marks(ctx: EventContext) -> None:
             payload={"side": side_idx, "mark": side.negative_mark},
         ))
         side.negative_mark = None
+
+
+@register("ef_steal_energy")
+def ef_steal_energy(ctx: EventContext) -> None:
+    """偷取目标能量：自己+N，对手-N。params: amount, target ('foe')。"""
+    amount = int(ctx.handler_params.get("amount", 0))
+    kind, sprite, _ = _resolve_target(ctx)
+    if kind != "sprite" or sprite is None:
+        return
+    sprite.energy = max(0, sprite.energy - amount)
+    if ctx.subject is not None:
+        ctx.subject.gain_energy(amount, config.DEFAULT_ENERGY_MAX)

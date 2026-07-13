@@ -19,6 +19,16 @@
       }
     },
     {
+      "hook": "on_counter",
+      "handler_ref": "ef_noop",
+      "params": {
+        "condition": {
+          "counter": "攻击"
+        },
+        "_raw": "期间自己每次受到伤害"
+      }
+    },
+    {
       "hook": "on_after_damage",
       "handler_ref": "ef_stat_pct",
       "params": {
@@ -38,8 +48,5 @@
     }
   ],
   "_description": "减伤80%，应对攻击：期间自己每次受到伤害，获得双攻+40%。",
-  "_source_spirit": "",
-  "_unparsed_clauses": [
-    "应对攻击：期间自己每次受到伤害"
-  ]
+  "_source_spirit": ""
 }

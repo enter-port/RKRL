@@ -17,11 +17,18 @@
       "params": {
         "reduction": 0.7
       }
+    },
+    {
+      "hook": "on_counter",
+      "handler_ref": "ef_noop",
+      "params": {
+        "condition": {
+          "counter": "攻击"
+        },
+        "_raw": "自己回合结束返场"
+      }
     }
   ],
   "_description": "减伤70%，应对攻击：自己回合结束返场。",
-  "_source_spirit": "",
-  "_unparsed_clauses": [
-    "应对攻击：自己回合结束返场"
-  ]
+  "_source_spirit": ""
 }

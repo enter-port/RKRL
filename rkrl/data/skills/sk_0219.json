@@ -10,10 +10,16 @@
   "priority": 0,
   "can_counter": false,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_noop",
+      "params": {
+        "_keyword_tag": "transmission",
+        "_keyword_cn": "传动"
+      }
+    }
+  ],
   "_description": "主动：本技能被动额外-1能耗，被动：两侧技能能耗-1，传动。",
-  "_source_spirit": "",
-  "_unparsed_clauses": [
-    "传动"
-  ]
+  "_source_spirit": ""
 }

@@ -40,9 +40,12 @@
       }
     },
     {
-      "hook": "on_display_power",
-      "handler_ref": "ef_power_add",
+      "hook": "on_counter",
+      "handler_ref": "ef_counter_power_add",
       "params": {
+        "condition": {
+          "counter": "状态"
+        },
         "add": 20.0
       }
     }

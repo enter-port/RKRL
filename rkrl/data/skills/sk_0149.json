@@ -10,11 +10,28 @@
   "priority": 0,
   "can_counter": true,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_stat_pct",
+      "params": {
+        "stat": "spd",
+        "pct": 80,
+        "target": "self",
+        "_original_flat": 80
+      }
+    },
+    {
+      "hook": "on_counter",
+      "handler_ref": "ef_noop",
+      "params": {
+        "condition": {
+          "counter": "防御"
+        },
+        "_raw": "改为速度+160"
+      }
+    }
+  ],
   "_description": "自己获得速度+80，应对防御：改为速度+160。",
-  "_source_spirit": "",
-  "_unparsed_clauses": [
-    "自己获得速度+80",
-    "应对防御：改为速度+160"
-  ]
+  "_source_spirit": ""
 }

@@ -12,11 +12,13 @@
   "combo_tag": false,
   "effects": [
     {
-      "hook": "on_after_damage",
-      "handler_ref": "ef_lose_energy",
+      "hook": "on_counter",
+      "handler_ref": "ef_noop",
       "params": {
-        "lose": 6,
-        "target": "foe"
+        "condition": {
+          "counter": "状态"
+        },
+        "_raw": "使敌方失去6能量"
       }
     }
   ],

@@ -41,9 +41,11 @@
 
 | 类别 | 数量 | 处理方式 |
 |---|---:|---|
-| 纯伤害（无 effects） | 204 | effects=[] |
-| 已解析 effects | 264 (56%) | 详见下表 |
-| 含未解析复杂 clause | 192 (41%) | `_unparsed_clauses` 字段保留原文 |
+| 纯伤害（无 effects） | 163 | effects=[] |
+| 已解析 effects | 305 (65%) | 详见下表 |
+| 含未解析复杂 clause | 129 (28%) | `_unparsed_clauses` 字段保留原文 |
+
+剩余未解析的多为复杂条件效果（"若X则Y"、"每X"、"X越高则Y"），需要后续专门的状态追踪/条件评估机制。
 
 ### 已实现的 effect handler（rkrl/core/builtin_handlers.py）
 

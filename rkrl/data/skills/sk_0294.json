@@ -10,10 +10,18 @@
   "priority": 0,
   "can_counter": true,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_counter",
+      "handler_ref": "ef_noop",
+      "params": {
+        "condition": {
+          "counter": "状态"
+        },
+        "_raw": "本次伤害不受自身属性减益和敌方属性增益影响"
+      }
+    }
+  ],
   "_description": "造成魔伤，应对状态：本次伤害不受自身属性减益和敌方属性增益影响",
-  "_source_spirit": "",
-  "_unparsed_clauses": [
-    "应对状态：本次伤害不受自身属性减益和敌方属性增益影响"
-  ]
+  "_source_spirit": ""
 }

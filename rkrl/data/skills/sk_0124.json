@@ -10,7 +10,18 @@
   "priority": 0,
   "can_counter": true,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_counter",
+      "handler_ref": "ef_noop",
+      "params": {
+        "condition": {
+          "counter": "状态"
+        },
+        "_raw": "改为对敌方造成物伤"
+      }
+    }
+  ],
   "_description": "对自己造成物伤，应对状态：改为对敌方造成物伤。",
   "_source_spirit": ""
 }

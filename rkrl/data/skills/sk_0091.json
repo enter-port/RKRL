@@ -12,15 +12,13 @@
   "combo_tag": false,
   "effects": [
     {
-      "hook": "on_after_damage",
-      "handler_ref": "ef_apply_mark",
+      "hook": "on_counter",
+      "handler_ref": "ef_noop",
       "params": {
-        "mark_id": "mk_starfall",
-        "polarity": "negative",
-        "target": "foe_side",
-        "expires_in": null,
-        "hooks": [],
-        "_layers": 3
+        "condition": {
+          "counter": "状态"
+        },
+        "_raw": "敌方获得3层星陨"
       }
     }
   ],

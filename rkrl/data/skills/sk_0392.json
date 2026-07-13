@@ -18,11 +18,16 @@
         "pct": 0.15,
         "target": "self"
       }
+    },
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_noop",
+      "params": {
+        "_keyword_tag": "switch_out",
+        "_keyword_cn": "脱离"
+      }
     }
   ],
   "_description": "自己回复15%生命，随后脱离。",
-  "_source_spirit": "",
-  "_unparsed_clauses": [
-    "随后脱离"
-  ]
+  "_source_spirit": ""
 }

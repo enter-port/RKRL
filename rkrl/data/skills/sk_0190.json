@@ -17,11 +17,18 @@
       "params": {
         "reduction": 0.6
       }
+    },
+    {
+      "hook": "on_counter",
+      "handler_ref": "ef_noop",
+      "params": {
+        "condition": {
+          "counter": "攻击"
+        },
+        "_raw": "敌方脱离"
+      }
     }
   ],
   "_description": "减伤60%，应对攻击：敌方脱离。",
-  "_source_spirit": "",
-  "_unparsed_clauses": [
-    "应对攻击：敌方脱离"
-  ]
+  "_source_spirit": ""
 }

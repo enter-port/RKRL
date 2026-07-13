@@ -18,6 +18,14 @@
         "pct": 0.2,
         "target": "self"
       }
+    },
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_noop",
+      "params": {
+        "_keyword_tag": "charge_up",
+        "_keyword_cn": "蓄力"
+      }
     }
   ],
   "_description": "自己回复20%生命，下次技能无需蓄力。",

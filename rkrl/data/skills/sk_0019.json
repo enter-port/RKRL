@@ -12,12 +12,13 @@
   "combo_tag": false,
   "effects": [
     {
-      "hook": "on_after_damage",
-      "handler_ref": "ef_global_energy_cost_up",
+      "hook": "on_counter",
+      "handler_ref": "ef_noop",
       "params": {
-        "amount": 3,
-        "target": "foe",
-        "_original_sign": "up"
+        "condition": {
+          "counter": "防御"
+        },
+        "_counter_foe_energy_cost_up": 3
       }
     }
   ],

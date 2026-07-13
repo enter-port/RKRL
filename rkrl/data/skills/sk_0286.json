@@ -19,12 +19,13 @@
       }
     },
     {
-      "hook": "on_after_damage",
-      "handler_ref": "ef_global_energy_cost_up",
+      "hook": "on_counter",
+      "handler_ref": "ef_noop",
       "params": {
-        "amount": 2,
-        "target": "self",
-        "_original_sign": "down"
+        "condition": {
+          "counter": "攻击"
+        },
+        "_raw": "自己获得全技能能耗-2"
       }
     }
   ],

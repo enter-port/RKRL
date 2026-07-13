@@ -17,11 +17,26 @@
       "params": {
         "reduction": 0.7
       }
+    },
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_noop",
+      "params": {
+        "_keyword_tag": "charge_up",
+        "_keyword_cn": "蓄力"
+      }
+    },
+    {
+      "hook": "on_counter",
+      "handler_ref": "ef_noop",
+      "params": {
+        "condition": {
+          "counter": "攻击"
+        },
+        "_raw": "下次技能无需蓄力"
+      }
     }
   ],
   "_description": "减伤70%，本技能可以在蓄力状态下使用，应对攻击：下次技能无需蓄力。",
-  "_source_spirit": "",
-  "_unparsed_clauses": [
-    "本技能可以在蓄力状态下使用"
-  ]
+  "_source_spirit": ""
 }

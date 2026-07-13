@@ -10,11 +10,21 @@
   "priority": 0,
   "can_counter": true,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_counter",
+      "handler_ref": "ef_noop",
+      "params": {
+        "condition": {
+          "counter": "防御"
+        },
+        "_raw": "改为永久+80%"
+      }
+    }
+  ],
   "_description": "光系技能威力永久+40%，应对防御：改为永久+80%。",
   "_source_spirit": "",
   "_unparsed_clauses": [
-    "光系技能威力永久+40%",
-    "应对防御：改为永久+80%"
+    "光系技能威力永久+40%"
   ]
 }

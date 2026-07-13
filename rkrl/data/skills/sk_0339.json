@@ -12,6 +12,16 @@
   "combo_tag": true,
   "effects": [
     {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_stat_pct",
+      "params": {
+        "stat": "spd",
+        "pct": -40,
+        "target": "foe",
+        "_original_flat": -40
+      }
+    },
+    {
       "hook": "on_damage_calc",
       "handler_ref": "ef_combo_count_set",
       "params": {

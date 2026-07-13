@@ -10,7 +10,18 @@
   "priority": 0,
   "can_counter": false,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_stat_pct",
+      "params": {
+        "stat": "spd",
+        "pct": -90,
+        "target": "foe",
+        "_original_flat": -90
+      }
+    }
+  ],
   "_description": "敌方获得速度-90。",
   "_source_spirit": ""
 }

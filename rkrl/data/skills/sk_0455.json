@@ -13,6 +13,14 @@
   "effects": [
     {
       "hook": "on_after_damage",
+      "handler_ref": "ef_noop",
+      "params": {
+        "_keyword_tag": "charge_up",
+        "_keyword_cn": "蓄力"
+      }
+    },
+    {
+      "hook": "on_after_damage",
       "handler_ref": "ef_stat_pct",
       "params": {
         "stat": "atk",
@@ -31,8 +39,5 @@
     }
   ],
   "_description": "蓄力，自己获得双攻+100%和速度+60。",
-  "_source_spirit": "",
-  "_unparsed_clauses": [
-    "蓄力"
-  ]
+  "_source_spirit": ""
 }

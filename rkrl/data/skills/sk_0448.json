@@ -17,12 +17,26 @@
       "params": {
         "reduction": 0.7
       }
+    },
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_noop",
+      "params": {
+        "_keyword_tag": "switch_out",
+        "_keyword_cn": "脱离"
+      }
+    },
+    {
+      "hook": "on_counter",
+      "handler_ref": "ef_noop",
+      "params": {
+        "condition": {
+          "counter": "攻击"
+        },
+        "_raw": "下个入场精灵获得减伤"
+      }
     }
   ],
   "_description": "减伤70%，紧急脱离，应对攻击：下个入场精灵获得减伤。",
-  "_source_spirit": "",
-  "_unparsed_clauses": [
-    "紧急脱离",
-    "应对攻击：下个入场精灵获得减伤"
-  ]
+  "_source_spirit": ""
 }

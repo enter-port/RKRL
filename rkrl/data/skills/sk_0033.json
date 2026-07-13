@@ -19,17 +19,13 @@
       }
     },
     {
-      "hook": "on_after_damage",
-      "handler_ref": "ef_apply_buff",
+      "hook": "on_counter",
+      "handler_ref": "ef_noop",
       "params": {
-        "buff_id": "buf_freeze",
-        "target": "foe",
-        "layers": 2,
-        "max_layers": 99,
-        "polarity": "debuff",
-        "persistent_on_switch": false,
-        "expires_in": null,
-        "hooks": []
+        "condition": {
+          "counter": "攻击"
+        },
+        "_raw": "敌方获得2层冻结"
       }
     }
   ],

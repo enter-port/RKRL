@@ -17,6 +17,16 @@
       "params": {
         "reduction": 0.6
       }
+    },
+    {
+      "hook": "on_counter",
+      "handler_ref": "ef_noop",
+      "params": {
+        "condition": {
+          "counter": "攻击"
+        },
+        "_raw": "对敌方造成伤害"
+      }
     }
   ],
   "_description": "减伤60%，应对攻击：对敌方造成伤害，威力与被应对技能相等。",

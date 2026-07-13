@@ -12,12 +12,13 @@
   "combo_tag": false,
   "effects": [
     {
-      "hook": "on_after_damage",
-      "handler_ref": "ef_stat_pct",
+      "hook": "on_counter",
+      "handler_ref": "ef_noop",
       "params": {
-        "stat": "atk",
-        "pct": 100,
-        "target": "self"
+        "condition": {
+          "counter": "状态"
+        },
+        "_raw": "自己获得物攻+100%"
       }
     }
   ],

@@ -17,11 +17,18 @@
       "params": {
         "reduction": 0.7
       }
+    },
+    {
+      "hook": "on_counter",
+      "handler_ref": "ef_noop",
+      "params": {
+        "condition": {
+          "counter": "攻击"
+        },
+        "_counter_foe_energy_cost_up": 3
+      }
     }
   ],
   "_description": "减伤70%，应对攻击：被应对技能能耗+3。",
-  "_source_spirit": "",
-  "_unparsed_clauses": [
-    "应对攻击：被应对技能能耗+3"
-  ]
+  "_source_spirit": ""
 }

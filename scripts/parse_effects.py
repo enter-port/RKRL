@@ -460,6 +460,107 @@ def parse_power_double(clause: str) -> dict | None:
     return None
 
 
+# ====== 特殊机制关键词（v1 标记为 metadata，不实际执行）======
+SKILL_KEYWORD_TAGS = {
+    "传动": "transmission",
+    "迅捷": "swift",
+    "蓄力": "charge_up",
+    "脱离": "switch_out",
+    "奉献": "sacrifice",
+}
+
+
+def parse_keyword_tag(clause: str) -> dict | None:
+    """识别特殊机制关键词（传动/迅捷/蓄力/脱离/奉献），记为 metadata effect。"""
+    for cn, tag in SKILL_KEYWORD_TAGS.items():
+        if cn in clause:
+            return {
+                "hook": "on_after_damage",
+                "handler_ref": "ef_noop",
+                "params": {"_keyword_tag": tag, "_keyword_cn": cn},
+            }
+    return None
+
+
+def parse_steal_energy(clause: str) -> dict | None:
+    """匹配 '偷取敌方N能量' / '夺取N能量'。"""
+    m = re.search(r"(?:偷取|夺取)(?:敌方)?(\d+)能量", clause)
+    if m:
+        amount = int(m.group(1))
+        return {
+            "hook": "on_after_damage",
+            "handler_ref": "ef_steal_energy",
+            "params": {"amount": amount, "target": "foe"},
+        }
+    return None
+
+
+def parse_unlayered_mark(clause: str) -> dict | None:
+    """匹配不带层数的印记施加，如 '敌方获得星陨' / '施加星陨'。"""
+    for name in IMPLICIT_MARK_NAMES:
+        if re.search(rf"(?:获得|施加|添加){name}", clause):
+            mk_id, polarity = MARK_DICT[name]
+            target_side = _resolve_target_from_phrase(clause)
+            return {
+                "hook": "on_after_damage",
+                "handler_ref": "ef_apply_mark",
+                "params": {
+                    "mark_id": mk_id, "polarity": polarity,
+                    "target": "foe_side" if target_side == "foe" else "self_side",
+                    "expires_in": None, "hooks": [],
+                    "_layers": 1,
+                },
+            }
+    return None
+
+
+def parse_duration_modifier(clause: str) -> dict | None:
+    """匹配 '持续N回合' - 记为 metadata。"""
+    m = re.search(r"持续(\d+)回合", clause)
+    if m:
+        return {
+            "hook": "on_after_damage",
+            "handler_ref": "ef_noop",
+            "params": {"_duration_turns": int(m.group(1))},
+        }
+    return None
+
+
+def parse_combo_permanent(clause: str) -> dict | None:
+    """匹配 '本技能连击数永久+N' - v1 简化为本次+N。"""
+    m = re.search(r"本技能连击数永久\+(\d+)", clause)
+    if m:
+        return {
+            "hook": "on_damage_calc",
+            "handler_ref": "ef_combo_count_set",
+            "params": {"count": int(m.group(1)) + 1, "_permanent_bonus": int(m.group(1))},
+        }
+    return None
+
+
+def parse_stat_flat(clause: str) -> list[dict]:
+    """匹配 '速度+N' / '物攻-N' 等不带 % 的纯数值属性修改。
+
+    v1 简化：N/10 当作 stat_stages（与 stat_pct 同处理）。
+    """
+    effects = []
+    target = _resolve_target_from_phrase(clause)
+    for cn, stat in STAT_DICT.items():
+        if stat is None:
+            continue
+        m = re.search(rf"{cn}([+-]\d+)(?!%)", clause)
+        if m:
+            val = int(m.group(1))
+            stages_delta = val // 10
+            effects.append({
+                "hook": "on_after_damage",
+                "handler_ref": "ef_stat_pct",
+                "params": {"stat": stat, "pct": stages_delta * 10, "target": target,
+                           "_original_flat": val},
+            })
+    return effects
+
+
 def parse_counter_clause(clause: str) -> dict | None:
     """解析 '应对X：Y' 子句，返回 hook=on_counter 的 effect。"""
     m = re.search(r"应对(攻击|防御|状态)[:：](.+)", clause)
@@ -475,19 +576,57 @@ def parse_counter_clause(clause: str) -> dict | None:
             "handler_ref": "ef_counter_interrupt",
             "params": {"condition": {"counter": cond_kind}, "interrupt_target": True},
         }
-    if "威力翻倍" in content or "威力变为2倍" in content:
+    # "本次威力变为 N 倍"
+    m2 = re.search(r"威力变为(\d+)倍", content)
+    if m2:
+        return {
+            "hook": "on_counter",
+            "handler_ref": "ef_counter_power_mul",
+            "params": {"condition": {"counter": cond_kind}, "mul": float(m2.group(1))},
+        }
+    if "威力翻倍" in content:
         return {
             "hook": "on_counter",
             "handler_ref": "ef_counter_power_mul",
             "params": {"condition": {"counter": cond_kind}, "mul": 2.0},
         }
-    if "威力变为3倍" in content:
+    # "本次技能连击数翻倍"
+    if "连击数翻倍" in content:
         return {
             "hook": "on_counter",
-            "handler_ref": "ef_counter_power_mul",
-            "params": {"condition": {"counter": cond_kind}, "mul": 3.0},
+            "handler_ref": "ef_noop",
+            "params": {"condition": {"counter": cond_kind}, "_counter_combo_double": True},
         }
-    return None  # 其他复杂应对奖励暂不解析
+    # "本次技能威力+N"
+    m3 = re.search(r"威力\+(\d+)", content)
+    if m3:
+        return {
+            "hook": "on_counter",
+            "handler_ref": "ef_counter_power_add",
+            "params": {"condition": {"counter": cond_kind}, "add": float(m3.group(1))},
+        }
+    # 应对：吸血 (自己获得50%吸血 → on_counter heal)
+    m4 = re.search(r"(\d+)%吸血", content)
+    if m4:
+        return {
+            "hook": "on_counter",
+            "handler_ref": "ef_noop",
+            "params": {"condition": {"counter": cond_kind}, "_counter_lifesteal_pct": int(m4.group(1)) / 100.0},
+        }
+    # 应对：能耗+N（被应对方）
+    m5 = re.search(r"能耗\+(\d+)", content)
+    if m5:
+        return {
+            "hook": "on_counter",
+            "handler_ref": "ef_noop",
+            "params": {"condition": {"counter": cond_kind}, "_counter_foe_energy_cost_up": int(m5.group(1))},
+        }
+    # 应对：复杂条件，记为 metadata 不实际执行
+    return {
+        "hook": "on_counter",
+        "handler_ref": "ef_noop",
+        "params": {"condition": {"counter": cond_kind}, "_raw": content},
+    }
 
 
 # ============ 主解析流程 ============
@@ -598,6 +737,36 @@ def parse_description(description: str) -> tuple[list[dict], list[str], bool]:
             effects.append(pdb)
             clause_matched = True
 
+        # 处理偷取能量
+        steal = parse_steal_energy(clause)
+        if steal:
+            effects.append(steal)
+            clause_matched = True
+
+        # 处理无层数印记（如 "敌方获得星陨"）
+        umark = parse_unlayered_mark(clause)
+        if umark:
+            effects.append(umark)
+            clause_matched = True
+
+        # 处理持续 N 回合（metadata）
+        dur = parse_duration_modifier(clause)
+        if dur:
+            effects.append(dur)
+            clause_matched = True
+
+        # 处理连击永久加成
+        cperm = parse_combo_permanent(clause)
+        if cperm:
+            effects.append(cperm)
+            clause_matched = True
+
+        # 处理特殊关键词（传动/迅捷/蓄力/脱离/奉献）
+        kwtag = parse_keyword_tag(clause)
+        if kwtag:
+            effects.append(kwtag)
+            clause_matched = True
+
         # 通用 parsers
         for parser in SIMPLE_PARSERS:
             if parser in (parse_damage_reduction, parse_combo):
@@ -613,6 +782,13 @@ def parse_description(description: str) -> tuple[list[dict], list[str], bool]:
         if stat_effects:
             effects.extend(stat_effects)
             clause_matched = True
+
+        # 属性数值（"速度+70"，不带 %）—— 放最后防止误匹配
+        if not clause_matched:
+            stat_flat = parse_stat_flat(clause)
+            if stat_flat:
+                effects.extend(stat_flat)
+                clause_matched = True
 
         if not clause_matched and not _is_skip_clause(clause):
             unparsed.append(clause)

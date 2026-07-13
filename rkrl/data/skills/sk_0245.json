@@ -19,10 +19,13 @@
       }
     },
     {
-      "hook": "on_damage_calc",
-      "handler_ref": "ef_combo_count_set",
+      "hook": "on_counter",
+      "handler_ref": "ef_noop",
       "params": {
-        "count": 6
+        "condition": {
+          "counter": "状态"
+        },
+        "_raw": "本技能改为6连击"
       }
     }
   ],

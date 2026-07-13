@@ -25,11 +25,16 @@
         "pct": 0.05,
         "target": "self"
       }
+    },
+    {
+      "hook": "on_damage_calc",
+      "handler_ref": "ef_combo_count_set",
+      "params": {
+        "count": 2,
+        "_permanent_bonus": 1
+      }
     }
   ],
   "_description": "2连击，每次连击自己回复5%生命和1能量，使用后本技能连击数永久+1。",
-  "_source_spirit": "",
-  "_unparsed_clauses": [
-    "使用后本技能连击数永久+1"
-  ]
+  "_source_spirit": ""
 }

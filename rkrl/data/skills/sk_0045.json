@@ -19,11 +19,18 @@
         "pct": 40,
         "target": "self"
       }
+    },
+    {
+      "hook": "on_counter",
+      "handler_ref": "ef_noop",
+      "params": {
+        "condition": {
+          "counter": "防御"
+        },
+        "_raw": "额外使自己的增益翻倍"
+      }
     }
   ],
   "_description": "自己获得物攻和物防+40%，应对防御：额外使自己的增益翻倍。",
-  "_source_spirit": "",
-  "_unparsed_clauses": [
-    "应对防御：额外使自己的增益翻倍"
-  ]
+  "_source_spirit": ""
 }

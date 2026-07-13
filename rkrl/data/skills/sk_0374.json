@@ -10,10 +10,18 @@
   "priority": 0,
   "can_counter": true,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_counter",
+      "handler_ref": "ef_noop",
+      "params": {
+        "condition": {
+          "counter": "状态"
+        },
+        "_raw": "回合结束使敌方紧急脱离"
+      }
+    }
+  ],
   "_description": "造成物伤，应对状态：回合结束使敌方紧急脱离。",
-  "_source_spirit": "",
-  "_unparsed_clauses": [
-    "应对状态：回合结束使敌方紧急脱离"
-  ]
+  "_source_spirit": ""
 }

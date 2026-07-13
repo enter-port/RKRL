@@ -19,11 +19,13 @@
       }
     },
     {
-      "hook": "on_after_damage",
-      "handler_ref": "ef_lose_energy",
+      "hook": "on_counter",
+      "handler_ref": "ef_noop",
       "params": {
-        "lose": 3,
-        "target": "foe"
+        "condition": {
+          "counter": "攻击"
+        },
+        "_raw": "敌方失去3能量"
       }
     }
   ],

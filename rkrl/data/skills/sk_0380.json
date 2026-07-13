@@ -17,11 +17,16 @@
       "params": {
         "reduction": 0.5
       }
+    },
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_noop",
+      "params": {
+        "_keyword_tag": "swift",
+        "_keyword_cn": "迅捷"
+      }
     }
   ],
   "_description": "减伤50%，迅捷，应对攻击。",
-  "_source_spirit": "",
-  "_unparsed_clauses": [
-    "迅捷"
-  ]
+  "_source_spirit": ""
 }

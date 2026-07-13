@@ -10,11 +10,19 @@
   "priority": 0,
   "can_counter": false,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_noop",
+      "params": {
+        "_keyword_tag": "switch_out",
+        "_keyword_cn": "脱离"
+      }
+    }
+  ],
   "_description": "自己脱离，下个入场精灵继承自己增益。",
   "_source_spirit": "",
   "_unparsed_clauses": [
-    "自己脱离",
     "下个入场精灵继承自己增益"
   ]
 }

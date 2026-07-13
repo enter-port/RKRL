@@ -12,6 +12,14 @@
   "combo_tag": false,
   "effects": [
     {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_noop",
+      "params": {
+        "_keyword_tag": "sacrifice",
+        "_keyword_cn": "奉献"
+      }
+    },
+    {
       "hook": "on_display_power",
       "handler_ref": "ef_power_add",
       "params": {

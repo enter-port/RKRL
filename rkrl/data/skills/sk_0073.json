@@ -22,11 +22,18 @@
         "hooks": [],
         "_layers": 3
       }
+    },
+    {
+      "hook": "on_counter",
+      "handler_ref": "ef_noop",
+      "params": {
+        "condition": {
+          "counter": "防御"
+        },
+        "_raw": "额外使敌方星陨层数翻倍"
+      }
     }
   ],
   "_description": "敌方获得3层星陨，应对防御：额外使敌方星陨层数翻倍。",
-  "_source_spirit": "",
-  "_unparsed_clauses": [
-    "应对防御：额外使敌方星陨层数翻倍"
-  ]
+  "_source_spirit": ""
 }

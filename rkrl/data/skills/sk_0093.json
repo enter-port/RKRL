@@ -19,12 +19,21 @@
         "pct": 70,
         "target": "self"
       }
+    },
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_stat_pct",
+      "params": {
+        "stat": "spd",
+        "pct": 70,
+        "target": "self",
+        "_original_flat": 70
+      }
     }
   ],
   "_description": "自己获得魔攻+70%，若敌方本回合替换精灵，自己获得速度+70。",
   "_source_spirit": "",
   "_unparsed_clauses": [
-    "若敌方本回合替换精灵",
-    "自己获得速度+70"
+    "若敌方本回合替换精灵"
   ]
 }

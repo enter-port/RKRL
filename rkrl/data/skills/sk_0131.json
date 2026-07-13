@@ -17,11 +17,18 @@
       "params": {
         "reduction": 0.7
       }
+    },
+    {
+      "hook": "on_counter",
+      "handler_ref": "ef_noop",
+      "params": {
+        "condition": {
+          "counter": "攻击"
+        },
+        "_counter_lifesteal_pct": 0.5
+      }
     }
   ],
   "_description": "减伤70%，应对攻击：自己获得50%吸血。",
-  "_source_spirit": "",
-  "_unparsed_clauses": [
-    "应对攻击：自己获得50%吸血"
-  ]
+  "_source_spirit": ""
 }

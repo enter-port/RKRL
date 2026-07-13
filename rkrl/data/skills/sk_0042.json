@@ -24,12 +24,21 @@
       "params": {
         "add": 60.0
       }
+    },
+    {
+      "hook": "on_counter",
+      "handler_ref": "ef_noop",
+      "params": {
+        "condition": {
+          "counter": "状态"
+        },
+        "_raw": "使冻结翻倍"
+      }
     }
   ],
   "_description": "造成魔伤，若敌方有冻结，本次技能威力+60，应对状态：使冻结翻倍。",
   "_source_spirit": "",
   "_unparsed_clauses": [
-    "若敌方有冻结",
-    "应对状态：使冻结翻倍"
+    "若敌方有冻结"
   ]
 }

@@ -17,12 +17,19 @@
       "params": {
         "count": 2
       }
+    },
+    {
+      "hook": "on_damage_calc",
+      "handler_ref": "ef_combo_count_set",
+      "params": {
+        "count": 3,
+        "_permanent_bonus": 2
+      }
     }
   ],
   "_description": "造成魔伤，2连击，每成功应对1次，本技能连击数永久+2。",
   "_source_spirit": "",
   "_unparsed_clauses": [
-    "每成功应对1次",
-    "本技能连击数永久+2"
+    "每成功应对1次"
   ]
 }

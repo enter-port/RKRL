@@ -10,11 +10,26 @@
   "priority": 0,
   "can_counter": true,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_noop",
+      "params": {
+        "_keyword_tag": "switch_out",
+        "_keyword_cn": "脱离"
+      }
+    },
+    {
+      "hook": "on_counter",
+      "handler_ref": "ef_noop",
+      "params": {
+        "condition": {
+          "counter": "防御"
+        },
+        "_counter_foe_energy_cost_up": 6
+      }
+    }
+  ],
   "_description": "脱离，应对防御：额外使敌方攻击技能能耗+6。",
-  "_source_spirit": "",
-  "_unparsed_clauses": [
-    "脱离",
-    "应对防御：额外使敌方攻击技能能耗+6"
-  ]
+  "_source_spirit": ""
 }

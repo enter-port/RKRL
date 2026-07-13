@@ -12,12 +12,13 @@
   "combo_tag": false,
   "effects": [
     {
-      "hook": "on_after_damage",
-      "handler_ref": "ef_stat_pct",
+      "hook": "on_counter",
+      "handler_ref": "ef_noop",
       "params": {
-        "stat": "df",
-        "pct": -80,
-        "target": "foe"
+        "condition": {
+          "counter": "状态"
+        },
+        "_raw": "敌方获得物防-80%"
       }
     }
   ],

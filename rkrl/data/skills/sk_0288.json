@@ -19,15 +19,13 @@
       }
     },
     {
-      "hook": "on_after_damage",
-      "handler_ref": "ef_apply_mark",
+      "hook": "on_counter",
+      "handler_ref": "ef_noop",
       "params": {
-        "mark_id": "mk_wet",
-        "polarity": "positive",
-        "target": "self_side",
-        "expires_in": null,
-        "hooks": [],
-        "_layers": 1
+        "condition": {
+          "counter": "攻击"
+        },
+        "_raw": "自己获得1层湿润印记"
       }
     }
   ],

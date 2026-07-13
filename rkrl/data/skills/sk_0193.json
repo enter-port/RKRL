@@ -19,10 +19,13 @@
       }
     },
     {
-      "hook": "on_after_damage",
+      "hook": "on_counter",
       "handler_ref": "ef_noop",
       "params": {
-        "_priority_bonus": 1
+        "condition": {
+          "counter": "攻击"
+        },
+        "_raw": "下次行动获得先手+1"
       }
     }
   ],

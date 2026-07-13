@@ -17,6 +17,16 @@
       "params": {
         "reduction": 0.8
       }
+    },
+    {
+      "hook": "on_counter",
+      "handler_ref": "ef_noop",
+      "params": {
+        "condition": {
+          "counter": "攻击"
+        },
+        "_raw": "防御技能冷却-1"
+      }
     }
   ],
   "_description": "减伤80%，应对攻击：防御技能冷却-1。",

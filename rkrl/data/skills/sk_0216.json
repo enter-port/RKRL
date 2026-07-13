@@ -10,11 +10,26 @@
   "priority": 0,
   "can_counter": false,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_stat_pct",
+      "params": {
+        "stat": "spd",
+        "pct": 100,
+        "target": "self",
+        "_original_flat": 100
+      }
+    },
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_noop",
+      "params": {
+        "_keyword_tag": "transmission",
+        "_keyword_cn": "传动"
+      }
+    }
+  ],
   "_description": "自己获得速度+100，本技能位于1号位时能耗-2，传动。",
-  "_source_spirit": "",
-  "_unparsed_clauses": [
-    "自己获得速度+100",
-    "传动"
-  ]
+  "_source_spirit": ""
 }

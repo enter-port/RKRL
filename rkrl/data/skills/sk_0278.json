@@ -19,6 +19,16 @@
         "target": "self",
         "_original_sign": "down"
       }
+    },
+    {
+      "hook": "on_counter",
+      "handler_ref": "ef_noop",
+      "params": {
+        "condition": {
+          "counter": "防御"
+        },
+        "_raw": "改为技能能耗-3"
+      }
     }
   ],
   "_description": "自己获得全技能能耗-2，应对防御：改为技能能耗-3。",

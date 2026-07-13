@@ -10,11 +10,26 @@
   "priority": 0,
   "can_counter": true,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_noop",
+      "params": {
+        "_keyword_tag": "swift",
+        "_keyword_cn": "迅捷"
+      }
+    },
+    {
+      "hook": "on_counter",
+      "handler_ref": "ef_noop",
+      "params": {
+        "condition": {
+          "counter": "状态"
+        },
+        "_raw": "本次技能威力变为1.5倍"
+      }
+    }
+  ],
   "_description": "造成物伤，迅捷，应对状态：本次技能威力变为1.5倍。",
-  "_source_spirit": "",
-  "_unparsed_clauses": [
-    "迅捷",
-    "应对状态：本次技能威力变为1.5倍"
-  ]
+  "_source_spirit": ""
 }

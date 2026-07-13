@@ -19,11 +19,13 @@
       }
     },
     {
-      "hook": "on_after_damage",
-      "handler_ref": "ef_gain_energy",
+      "hook": "on_counter",
+      "handler_ref": "ef_noop",
       "params": {
-        "gain": 3,
-        "target": "foe"
+        "condition": {
+          "counter": "攻击"
+        },
+        "_raw": "回复3能量"
       }
     }
   ],
