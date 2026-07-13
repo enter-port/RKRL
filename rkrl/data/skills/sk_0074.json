@@ -22,11 +22,16 @@
         "hooks": [],
         "_layers": 1
       }
+    },
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_dynamic_layers_from_foe_marks",
+      "params": {
+        "target": "foe",
+        "buff_id": "buf_starfall"
+      }
     }
   ],
   "_description": "敌方获得星陨，获得层数等于敌方印记层数。",
-  "_source_spirit": "",
-  "_unparsed_clauses": [
-    "获得层数等于敌方印记层数"
-  ]
+  "_source_spirit": ""
 }

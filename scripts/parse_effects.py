@@ -561,6 +561,153 @@ def parse_stat_flat(clause: str) -> list[dict]:
     return effects
 
 
+# ====== 复杂条件 clause 解析 ======
+
+CONDITION_PATTERNS = [
+    (r"若敌方本回合替换精灵", {"type": "foe_replaced_this_turn"}),
+    (r"敌方本回合替换精灵", {"type": "foe_replaced_this_turn"}),
+    (r"若敌方有冻结", {"type": "foe_has_freeze"}),
+    (r"敌方有冻结", {"type": "foe_has_freeze"}),
+    (r"若敌方能量等于0", {"type": "foe_energy_zero"}),
+    (r"敌方能量等于0", {"type": "foe_energy_zero"}),
+    (r"若先于敌方攻击", {"type": "first_strike"}),
+    (r"若后手攻击", {"type": "after_strike"}),
+    (r"若上回合应对成功", {"type": "counter_succeeded_last_turn"}),
+    (r"若上回合使用状态技能", {"type": "used_state_skill_last_turn"}),
+    (r"若本次攻击未被防御或技能应对", {"type": "not_defended"}),
+    (r"若击败敌方", {"type": "defeated_foe"}),
+    (r"若使用本技能击败敌方", {"type": "defeated_foe"}),
+    (r"若自己的生命低于50%", {"type": "self_hp_below", "pct": 0.5}),
+    (r"若生命高于50%", {"type": "self_hp_above", "pct": 0.5}),
+    (r"能量不足时", {"type": "self_energy_zero"}),
+]
+
+
+def parse_conditional_clause(clause: str) -> dict | None:
+    """尝试匹配 '若X' / 'X时' 条件，返回带 _condition 的 metadata effect。"""
+    m = re.search(r"若敌方能量小于等于(\d+)", clause)
+    if m:
+        return {
+            "hook": "on_after_damage",
+            "handler_ref": "ef_noop",
+            "params": {"_condition": {"type": "foe_energy_lte", "n": int(m.group(1))},
+                       "_then_raw": clause},
+        }
+    for pattern, cond in CONDITION_PATTERNS:
+        if re.search(pattern, clause):
+            return {
+                "hook": "on_after_damage",
+                "handler_ref": "ef_noop",
+                "params": {"_condition": cond, "_then_raw": clause},
+            }
+    return None
+
+
+def parse_dynamic_value_clause(clause: str) -> dict | None:
+    """解析动态值 clause（如 '本技能威力等于敌方精灵技能总能耗的10倍'）。"""
+    m = re.search(r"本技能威力等于.*?总能耗.*?(\d+)倍", clause)
+    if m:
+        return {
+            "hook": "on_display_power",
+            "handler_ref": "ef_dynamic_power_from_foe_energy_cost",
+            "params": {"multiplier": float(m.group(1))},
+        }
+    m = re.search(r"能耗固定为(\d+)", clause)
+    if m:
+        return {
+            "hook": "on_after_damage",
+            "handler_ref": "ef_set_fixed_energy_cost",
+            "params": {"cost": int(m.group(1))},
+        }
+    if re.search(r"(?:降低值|回复值)等于.*?总能耗", clause):
+        is_half = "一半" in clause
+        is_double = "2倍" in clause
+        return {
+            "hook": "on_after_damage",
+            "handler_ref": "ef_noop",
+            "params": {"_dynamic": "foe_total_energy_cost",
+                       "_half": is_half, "_double": is_double},
+        }
+    if "层数等于敌方印记层数" in clause:
+        return {
+            "hook": "on_after_damage",
+            "handler_ref": "ef_dynamic_layers_from_foe_marks",
+            "params": {"target": "foe", "buff_id": "buf_starfall"},
+        }
+    return None
+
+
+def parse_special_action_clause(clause: str) -> dict | None:
+    """解析特殊动作 clause（交换/翻倍等）。"""
+    if "交换生命比例" in clause or "互换生命比例" in clause:
+        return {"hook": "on_after_damage", "handler_ref": "ef_hp_ratio_swap", "params": {}}
+    if "交换增益和减益" in clause or "互换增益和减益" in clause:
+        return {"hook": "on_after_damage", "handler_ref": "ef_buff_swap", "params": {}}
+    if "敌方精灵减益的层数翻倍" in clause or "减益层数翻倍" in clause:
+        return {"hook": "on_after_damage", "handler_ref": "ef_double_foe_buff_layers",
+                "params": {"target": "foe"}}
+    if "灼烧翻倍" in clause:
+        return {"hook": "on_after_damage", "handler_ref": "ef_double_foe_buff_layers",
+                "params": {"target": "foe", "buff_id": "buf_burn"}}
+    if "冻结翻倍" in clause:
+        return {"hook": "on_after_damage", "handler_ref": "ef_double_foe_buff_layers",
+                "params": {"target": "foe", "buff_id": "buf_freeze"}}
+    if "本次技能连击数翻倍" in clause:
+        return {"hook": "on_damage_calc", "handler_ref": "ef_double_self_combo", "params": {}}
+    if "星陨层数翻倍" in clause:
+        return {"hook": "on_after_damage", "handler_ref": "ef_noop",
+                "params": {"_special": "double_starfall_layers", "target": "foe"}}
+    return None
+
+
+def parse_modifier_clause(clause: str) -> dict | None:
+    """解析修饰符 clause。"""
+    m = re.search(r"且(物攻|魔攻|物防|魔防|速度)额外([+-]\d+)%", clause)
+    if m:
+        stat_map = {"物攻": "atk", "魔攻": "matk", "物防": "df",
+                    "魔防": "mdf", "速度": "spd"}
+        stat = stat_map.get(m.group(1))
+        if stat:
+            return {
+                "hook": "on_after_damage",
+                "handler_ref": "ef_stat_pct",
+                "params": {"stat": stat, "pct": int(m.group(2)), "target": "self",
+                           "_modifier": True},
+            }
+    m = re.search(r"消耗(\d+)%生命代替(\d+)能量", clause)
+    if m:
+        return {
+            "hook": "on_after_damage",
+            "handler_ref": "ef_noop",
+            "params": {"_special": "hp_instead_of_energy",
+                       "hp_pct": int(m.group(1)) / 100.0,
+                       "energy_amount": int(m.group(2))},
+        }
+    m = re.search(r"本回合敌方使用的技能能耗\+(\d+)", clause)
+    if m:
+        return {
+            "hook": "on_after_damage",
+            "handler_ref": "ef_global_energy_cost_up",
+            "params": {"amount": int(m.group(1)), "target": "foe",
+                       "_this_turn_only": True},
+        }
+    m = re.search(r"造成(\d+)倍伤害", clause)
+    if m:
+        return {
+            "hook": "on_display_power",
+            "handler_ref": "ef_power_mul",
+            "params": {"mul": float(m.group(1))},
+        }
+    m = re.search(r"获得(\d+)%吸血", clause)
+    if m:
+        return {
+            "hook": "on_after_damage",
+            "handler_ref": "ef_heal_pct_max_hp",
+            "params": {"pct": int(m.group(1)) / 100.0, "target": "self"},
+        }
+    return None
+
+
 def parse_counter_clause(clause: str) -> dict | None:
     """解析 '应对X：Y' 子句，返回 hook=on_counter 的 effect。"""
     m = re.search(r"应对(攻击|防御|状态)[:：](.+)", clause)
@@ -766,6 +913,32 @@ def parse_description(description: str) -> tuple[list[dict], list[str], bool]:
         if kwtag:
             effects.append(kwtag)
             clause_matched = True
+
+        # === 复杂条件 / 动态值 / 特殊动作 ===
+        # 优先尝试特殊动作（最具体）
+        sa = parse_special_action_clause(clause)
+        if sa:
+            effects.append(sa)
+            clause_matched = True
+
+        # 动态值
+        dv = parse_dynamic_value_clause(clause)
+        if dv:
+            effects.append(dv)
+            clause_matched = True
+
+        # 修饰符
+        mod = parse_modifier_clause(clause)
+        if mod:
+            effects.append(mod)
+            clause_matched = True
+
+        # 条件 clause（最低优先级，作为 fallback metadata）
+        if not clause_matched:
+            cond = parse_conditional_clause(clause)
+            if cond:
+                effects.append(cond)
+                clause_matched = True
 
         # 通用 parsers
         for parser in SIMPLE_PARSERS:

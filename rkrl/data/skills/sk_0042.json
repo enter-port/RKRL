@@ -12,6 +12,16 @@
   "combo_tag": false,
   "effects": [
     {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_noop",
+      "params": {
+        "_condition": {
+          "type": "foe_has_freeze"
+        },
+        "_then_raw": "若敌方有冻结"
+      }
+    },
+    {
       "hook": "on_display_power",
       "handler_ref": "ef_power_add",
       "params": {
@@ -37,8 +47,5 @@
     }
   ],
   "_description": "造成魔伤，若敌方有冻结，本次技能威力+60，应对状态：使冻结翻倍。",
-  "_source_spirit": "",
-  "_unparsed_clauses": [
-    "若敌方有冻结"
-  ]
+  "_source_spirit": ""
 }

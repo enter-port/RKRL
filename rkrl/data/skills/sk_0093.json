@@ -22,6 +22,16 @@
     },
     {
       "hook": "on_after_damage",
+      "handler_ref": "ef_noop",
+      "params": {
+        "_condition": {
+          "type": "foe_replaced_this_turn"
+        },
+        "_then_raw": "若敌方本回合替换精灵"
+      }
+    },
+    {
+      "hook": "on_after_damage",
       "handler_ref": "ef_stat_pct",
       "params": {
         "stat": "spd",
@@ -32,8 +42,5 @@
     }
   ],
   "_description": "自己获得魔攻+70%，若敌方本回合替换精灵，自己获得速度+70。",
-  "_source_spirit": "",
-  "_unparsed_clauses": [
-    "若敌方本回合替换精灵"
-  ]
+  "_source_spirit": ""
 }

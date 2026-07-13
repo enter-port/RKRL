@@ -19,6 +19,16 @@
       }
     },
     {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_noop",
+      "params": {
+        "_condition": {
+          "type": "foe_replaced_this_turn"
+        },
+        "_then_raw": "若敌方本回合替换精灵"
+      }
+    },
+    {
       "hook": "on_display_power",
       "handler_ref": "ef_power_add",
       "params": {
@@ -27,8 +37,5 @@
     }
   ],
   "_description": "获得全技能威力+40，若敌方本回合替换精灵，额外获得威力+50。",
-  "_source_spirit": "",
-  "_unparsed_clauses": [
-    "若敌方本回合替换精灵"
-  ]
+  "_source_spirit": ""
 }

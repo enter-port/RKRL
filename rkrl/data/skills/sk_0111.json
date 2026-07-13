@@ -10,10 +10,13 @@
   "priority": 0,
   "can_counter": false,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_hp_ratio_swap",
+      "params": {}
+    }
+  ],
   "_description": "与敌方交换生命比例。",
-  "_source_spirit": "",
-  "_unparsed_clauses": [
-    "与敌方交换生命比例"
-  ]
+  "_source_spirit": ""
 }

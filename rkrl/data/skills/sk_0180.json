@@ -10,11 +10,26 @@
   "priority": 0,
   "can_counter": false,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_noop",
+      "params": {
+        "_condition": {
+          "type": "foe_energy_lte",
+          "n": 2
+        },
+        "_then_raw": "若敌方能量小于等于2"
+      }
+    },
+    {
+      "hook": "on_display_power",
+      "handler_ref": "ef_power_mul",
+      "params": {
+        "mul": 5.0
+      }
+    }
+  ],
   "_description": "造成物伤，若敌方能量小于等于2，造成5倍伤害。",
-  "_source_spirit": "",
-  "_unparsed_clauses": [
-    "若敌方能量小于等于2",
-    "造成5倍伤害"
-  ]
+  "_source_spirit": ""
 }

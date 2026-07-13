@@ -23,6 +23,10 @@ class SpriteRuntime:
     seen_skills: set[str] = field(default_factory=set)
     fainted: bool = False
     ability_id: str = ""  # 当前选择的特性
+    # === 复杂条件效果追踪字段 ===
+    skills_used_count: int = 0  # 本场上场后使用技能次数
+    times_attacked: int = 0  # 被攻击次数
+    times_defeated_foe: int = 0  # 这只精灵累计击败对手次数
 
     def __post_init__(self):
         # 推导 IV：iv_focus 维 = 10，其余 = 0
@@ -102,6 +106,12 @@ class BattleState:
     event_log: list[dict] = field(default_factory=list)
     ended: bool = False
     winner: int | None = None  # 0/1/None（None=平局或未结束）
+    # === 复杂条件效果追踪字段 ===
+    # 通用 flags：记录各种事件状态（per-turn / per-battle）
+    # 命名约定：side_{idx}_<event>_this_turn / _last_turn / _total
+    flags: dict[str, Any] = field(default_factory=dict)
+    # 全局计数器（per-battle）
+    counters: dict[str, int] = field(default_factory=dict)
 
     def __post_init__(self):
         if self.seed is not None:
@@ -109,3 +119,12 @@ class BattleState:
 
     def log(self, event: dict) -> None:
         self.event_log.append(event)
+
+    def reset_turn_flags(self) -> None:
+        """回合开始时清空 *_this_turn 标记。"""
+        keys_to_clear = [k for k in self.flags if k.endswith("_this_turn")]
+        for k in keys_to_clear:
+            # 把当前值挪到 _last_turn（用于"上回合"检查）
+            last_key = k.replace("_this_turn", "_last_turn")
+            self.flags[last_key] = self.flags[k]
+            self.flags[k] = False

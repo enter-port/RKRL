@@ -18,12 +18,20 @@
         "weather": "blizzard",
         "turns": 5
       }
+    },
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_noop",
+      "params": {
+        "_dynamic": "foe_total_energy_cost",
+        "_half": false,
+        "_double": false
+      }
     }
   ],
   "_description": "将天气改为暴风雪。本技能能耗降低，降低值等于敌方技能总能耗。",
   "_source_spirit": "",
   "_unparsed_clauses": [
-    "本技能能耗降低",
-    "降低值等于敌方技能总能耗"
+    "本技能能耗降低"
   ]
 }

@@ -19,6 +19,16 @@
       }
     },
     {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_noop",
+      "params": {
+        "_condition": {
+          "type": "foe_replaced_this_turn"
+        },
+        "_then_raw": "若敌方本回合替换精灵"
+      }
+    },
+    {
       "hook": "on_damage_calc",
       "handler_ref": "ef_combo_count_set",
       "params": {
@@ -27,8 +37,5 @@
     }
   ],
   "_description": "造成魔伤，3连击，若敌方本回合替换精灵，本次技能连击数+3。",
-  "_source_spirit": "",
-  "_unparsed_clauses": [
-    "若敌方本回合替换精灵"
-  ]
+  "_source_spirit": ""
 }

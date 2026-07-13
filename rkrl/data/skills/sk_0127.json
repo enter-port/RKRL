@@ -19,6 +19,16 @@
       }
     },
     {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_noop",
+      "params": {
+        "_condition": {
+          "type": "defeated_foe"
+        },
+        "_then_raw": "若击败敌方"
+      }
+    },
+    {
       "hook": "on_damage_calc",
       "handler_ref": "ef_combo_count_set",
       "params": {
@@ -28,8 +38,5 @@
     }
   ],
   "_description": "造成物伤，2连击，若击败敌方，本技能连击数永久+2。",
-  "_source_spirit": "",
-  "_unparsed_clauses": [
-    "若击败敌方"
-  ]
+  "_source_spirit": ""
 }

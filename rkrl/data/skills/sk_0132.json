@@ -17,12 +17,27 @@
       "params": {
         "reduction": 0.8
       }
+    },
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_noop",
+      "params": {
+        "_condition": {
+          "type": "self_energy_zero"
+        },
+        "_then_raw": "能量不足时"
+      }
+    },
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_noop",
+      "params": {
+        "_special": "hp_instead_of_energy",
+        "hp_pct": 0.05,
+        "energy_amount": 1
+      }
     }
   ],
   "_description": "减伤80%，能量不足时，消耗5%生命代替1能量，应对攻击。",
-  "_source_spirit": "",
-  "_unparsed_clauses": [
-    "能量不足时",
-    "消耗5%生命代替1能量"
-  ]
+  "_source_spirit": ""
 }

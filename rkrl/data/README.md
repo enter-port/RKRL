@@ -41,11 +41,11 @@
 
 | 类别 | 数量 | 处理方式 |
 |---|---:|---|
-| 纯伤害（无 effects） | 163 | effects=[] |
-| 已解析 effects | 305 (65%) | 详见下表 |
-| 含未解析复杂 clause | 129 (28%) | `_unparsed_clauses` 字段保留原文 |
+| 纯伤害（无 effects） | 150 | effects=[] |
+| 已解析 effects | 318 (68%) | 详见下表 |
+| 含未解析复杂 clause | 99 (21%) | `_unparsed_clauses` 字段保留原文 |
 
-剩余未解析的多为复杂条件效果（"若X则Y"、"每X"、"X越高则Y"），需要后续专门的状态追踪/条件评估机制。
+剩余未解析的是高度个性化的条件（"X越高则Y"系列、"每X随机变成Y"系列），需要按技能单独实现。
 
 ### 已实现的 effect handler（rkrl/core/builtin_handlers.py）
 
@@ -64,7 +64,59 @@
 | `ef_set_weather` | 设置天气 | on_after_damage | "天气改为暴风雪" |
 | `ef_dispel_marks` | 驱散所有印记 | on_after_damage | "驱散敌方所有印记" |
 | `ef_counter_interrupt` | 应对时打断 | on_counter | "应对状态：额外打断" |
-| `ef_counter_power_mul` | 应对时威力乘 | on_counter | "应对状态：威力翻倍" |
+| `ef_counter_power_mul` / `ef_counter_power_add` | 应对时威力乘/加 | on_counter | "应对状态：威力变为3倍" |
+| `ef_steal_energy` | 偷取能量 | on_after_damage | "偷取敌方3能量" |
+| `ef_dynamic_power_from_foe_energy_cost` | 威力=对手技能总能耗×N | on_display_power | "本技能威力等于...10倍" |
+| `ef_dynamic_layers_from_foe_marks` | 层数=对手印记层数 | on_after_damage | "获得层数等于敌方印记层数" |
+| `ef_double_foe_buff_layers` | 对手 buff 层数翻倍 | on_after_damage | "灼烧翻倍" / "减益层数翻倍" |
+| `ef_hp_ratio_swap` | 与对手交换 HP 比例 | on_after_damage | "与敌方交换生命比例" |
+| `ef_buff_swap` | 交换双方 buff/debuff | on_after_damage | "与敌方交换增益和减益" |
+| `ef_double_self_combo` | 本次连击数翻倍 | on_damage_calc | "本次技能连击数翻倍" |
+| `ef_set_fixed_energy_cost` | 设置固定能耗 | on_after_damage | "本技能能耗固定为4" |
+| `ef_noop` | 元数据/占位 | 任意 | 关键词标记、复杂条件 fallback |
+
+### 条件系统（rkrl/conditions.py）
+
+effect 的 `params._condition` 字段用于运行时条件评估，由 `battle._fire_skill_effects` 在执行 handler 前检查。支持的条件类型：
+
+| 条件 type | 含义 | 参数 |
+|---|---|---|
+| `foe_replaced_this_turn` | 敌方本回合替换过精灵 | — |
+| `foe_has_freeze` | 敌方有冻结 debuff | — |
+| `foe_has_buff` | 敌方有指定 buff | `buff_id` |
+| `foe_has_mark` | 敌方有指定印记 | `mark_id` |
+| `foe_energy_zero` | 敌方能量=0 | — |
+| `foe_energy_lte` / `foe_energy_gte` | 敌方能量 ≤/≥ N | `n` |
+| `self_hp_below` / `self_hp_above` | 自己 HP </> N% | `pct` |
+| `foe_hp_below` | 敌方 HP < N% | `pct` |
+| `foe_hp_full` | 敌方 HP 满 | — |
+| `self_energy_zero` / `self_energy_lte` | 自己能量=0 / ≤N | `n` |
+| `first_strike` / `after_strike` | 上回合先手/后手 | — |
+| `counter_succeeded_last_turn` | 上回合应对成功 | — |
+| `used_state_skill_last_turn` | 上回合用过状态技能 | — |
+| `not_defended` | 本次攻击未被防御/应对 | — |
+| `defeated_foe` | 本回合击败过对手精灵 | — |
+| `weather_is` | 当前天气为 X | `weather` |
+| `always` | 总是 | — |
+
+组合条件：`{"and": [...]}` / `{"or": [...]}` / `{"not": {...}}`
+
+### 状态追踪（BattleState.flags / .counters / SpriteRuntime 计数）
+
+`resolve_turn` / `execute_switch` / `execute_skill` / `take_damage` / `forced_replace` 等关键事件点自动更新状态：
+
+- **flags（per-turn，回合开始时自动 reset，旧值挪到 _last_turn）**：
+  - `side_{0|1}_replaced_this_turn`
+  - `side_{0|1}_first_strike_this_turn`
+  - `side_{0|1}_counter_succeeded_this_turn`
+  - `side_{0|1}_defeated_foe_this_turn`
+- **counters（per-battle 累积）**：
+  - `side_{0|1}_total_skills_used`
+  - `side_{0|1}_total_kills`
+- **SpriteRuntime 字段**：
+  - `skills_used_count`（上场后使用技能次数）
+  - `times_attacked`（被攻击次数）
+  - `times_defeated_foe`（这只精灵累计击败次数）
 
 ### Buff/Debuff 字典（精灵级，切换消失）
 

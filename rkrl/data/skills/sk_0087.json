@@ -13,6 +13,16 @@
   "effects": [
     {
       "hook": "on_after_damage",
+      "handler_ref": "ef_noop",
+      "params": {
+        "_condition": {
+          "type": "defeated_foe"
+        },
+        "_then_raw": "若击败敌方"
+      }
+    },
+    {
+      "hook": "on_after_damage",
       "handler_ref": "ef_stat_pct",
       "params": {
         "stat": "matk",
@@ -22,8 +32,5 @@
     }
   ],
   "_description": "造成魔伤，若击败敌方，自己获得魔攻+50%。",
-  "_source_spirit": "",
-  "_unparsed_clauses": [
-    "若击败敌方"
-  ]
+  "_source_spirit": ""
 }

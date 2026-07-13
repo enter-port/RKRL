@@ -288,6 +288,9 @@ class Battle:
         if target_sprite.fainted:
             raise ValueError(f"切换目标 {target_index} 已力竭")
 
+        # 标记本回合替换
+        self.state.flags[f"side_{side_idx}_replaced_this_turn"] = True
+
         # switch_out
         ctx = EventContext(event=Event.ON_SWITCH_OUT, engine=self,
                           subject=side.active, side_index=side_idx)
@@ -316,6 +319,16 @@ class Battle:
         target_sprite = side.bag[target_index]
         if target_sprite.fainted:
             raise ValueError(f"补位目标 {target_index} 已力竭")
+
+        # 标记对方本回合击败了我方
+        foe_idx = 1 - side_idx
+        self.state.flags[f"side_{foe_idx}_defeated_foe_this_turn"] = True
+        self.state.counters[f"side_{foe_idx}_total_kills"] = \
+            self.state.counters.get(f"side_{foe_idx}_total_kills", 0) + 1
+        # 对方 active 的 times_defeated_foe 计数
+        foe_active = self.state.sides[foe_idx].active
+        if foe_active:
+            foe_active.times_defeated_foe += 1
 
         # 触发 on_faint（特性可改魔力值扣除量）
         ctx_faint = EventContext(
@@ -379,6 +392,11 @@ class Battle:
 
         # 3. seen_skills
         user.seen_skills.add(skill.id)
+        # 计数器：本精灵使用技能次数
+        user.skills_used_count += 1
+        # 全局计数器
+        self.state.counters[f"side_{user_side}_total_skills_used"] = \
+            self.state.counters.get(f"side_{user_side}_total_skills_used", 0) + 1
 
         # 4. on_before_action
         ctx = EventContext(
@@ -418,6 +436,7 @@ class Battle:
             ctx.damage = damage
             # 9. 造成伤害
             foe.take_damage(damage)
+            foe.times_attacked += 1  # 计数器
             self.state.log({"type": "damage", "from": user_side, "to": foe_side,
                            "amount": damage, "skill": skill.id})
 
@@ -458,18 +477,26 @@ class Battle:
         return 1.0
 
     def _fire_skill_effects(self, skill, ctx, only_hook: str) -> None:
-        """触发技能的 EffectSpec 里 hook == only_hook 的效果。"""
+        """触发技能的 EffectSpec 里 hook == only_hook 的效果。
+
+        支持 _condition：effect.params._condition 不为空时，先评估再决定是否执行。
+        """
         from rkrl.core.handlers import get_handler
+        from rkrl.conditions import check_condition
         for eff in skill.effects:
             if eff.hook != only_hook:
                 continue
+            params = eff.params or {}
+            # 条件检查
+            cond = params.get("_condition") if isinstance(params, dict) else None
+            if cond and not check_condition(cond, ctx):
+                continue
             actual = get_handler(eff.handler_ref)
-            # 注入参数
             inner = EventContext(
                 event=ctx.event, engine=self,
                 subject=ctx.subject, target=ctx.target, skill=ctx.skill,
                 side_index=ctx.side_index,
-                handler_params=eff.params or {},
+                handler_params=params,
                 handler_condition=eff.condition,
                 displayed_power=ctx.displayed_power,
                 damage=ctx.damage,
@@ -484,12 +511,20 @@ class Battle:
             raise RuntimeError("battle already ended")
 
         # === TURN_START ===
+        # 把 _this_turn flags 挪到 _last_turn，清空 _this_turn
+        self.state.reset_turn_flags()
         ctx_ts = EventContext(event=Event.ON_TURN_START, engine=self,
                              payload={"turn": self.state.turn})
         self.bus.fire(Event.ON_TURN_START, ctx_ts)
         # buff/mark tick
         self._tick_all_buffs()
         self._tick_all_marks()
+
+        # 记录出手顺序（用于 first_strike 条件）
+        order = self.compute_action_order(actions)
+        if len(order) >= 2:
+            first_side = order[0].side
+            self.state.flags[f"side_{first_side}_first_strike_this_turn"] = True
 
         # === ACTION_RESOLVE ===
         # 应对检测（仅当双方都技能时）
@@ -502,6 +537,8 @@ class Battle:
                 counter_side = detect_counter(sk0, sk1)
 
         if counter_side is not None:
+            # 应对成功：记录 flag
+            self.state.flags[f"side_{counter_side}_counter_succeeded_this_turn"] = True
             # 应对方先手 + 触发 on_counter
             counter_action = skill_actions[counter_side]
             counter_skill = self._get_active_skill(counter_side, counter_action.skill_index)
@@ -514,11 +551,12 @@ class Battle:
             if not self._was_interrupted(counter_skill):
                 self._execute_action(other_action)
         else:
-            order = self.compute_action_order(actions)
             for action in order:
                 self._execute_action(action)
 
         # === 力竭检查 + 终止判定 ===
+        # 记录本回合是否有力竭（用于 defeated_foe 条件）
+        # 在 _check_termination 之前看 P0/P1 active 是否变化
         self._check_termination()
 
         # === TURN_END ===

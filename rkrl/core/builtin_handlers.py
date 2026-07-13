@@ -293,3 +293,138 @@ def ef_steal_energy(ctx: EventContext) -> None:
     sprite.energy = max(0, sprite.energy - amount)
     if ctx.subject is not None:
         ctx.subject.gain_energy(amount, config.DEFAULT_ENERGY_MAX)
+
+
+# ====== 动态值 handlers ======
+
+@register("ef_dynamic_power_from_foe_energy_cost")
+def ef_dynamic_power_from_foe_energy_cost(ctx: EventContext) -> None:
+    """本技能威力 = 对手技能总能耗 × multiplier。
+
+    params: multiplier (float, 默认 1.0)。
+    """
+    multiplier = float(ctx.handler_params.get("multiplier", 1.0))
+    if ctx.engine is None or ctx.target is None:
+        return
+    foe = ctx.target
+    # 计算对手 active 精灵所有技能能耗之和
+    total_cost = 0
+    for sid in foe.sprite.learnable_skills:
+        skill = ctx.engine.skills.get(sid)
+        if skill:
+            total_cost += skill.energy_cost
+    # 加上聚能
+    gather = ctx.engine.skills.get(ctx.engine.gather_skill_id)
+    if gather:
+        total_cost += gather.energy_cost
+    ctx.displayed_power = total_cost * multiplier
+    ctx.mark_modified()
+
+
+@register("ef_dynamic_layers_from_foe_marks")
+def ef_dynamic_layers_from_foe_marks(ctx: EventContext) -> None:
+    """获得层数 = 对手印记层数（v1 简化：用对手印记的 _layers 元数据）。
+
+    params: buff_id, target, multiplier (float, 默认 1)。
+    """
+    p = ctx.handler_params
+    if ctx.engine is None or ctx.target is None:
+        return
+    foe_side_idx = _foe_side_index(ctx)
+    foe_side = ctx.engine.state.sides[foe_side_idx]
+    # 取对手所有印记的层数之和
+    total = 0
+    for mk in (foe_side.positive_mark, foe_side.negative_mark):
+        if mk and mk.params:
+            total += int(mk.params.get("_layers", 1))
+    multiplier = float(p.get("multiplier", 1.0))
+    layers = max(1, int(total * multiplier))
+    # 施加 buff
+    buff_id = p.get("buff_id", "buf_starfall")
+    target_kind = p.get("target", "foe")
+    from rkrl.core.effects.buffs import apply_buff
+    kind, sprite, _ = _resolve_target(ctx)
+    if sprite is None:
+        return
+    apply_buff(
+        battle=ctx.engine, sprite=sprite,
+        buff_id=buff_id, layers=layers,
+        max_layers=config.CONFIG_MAX_BUFF_LAYERS,
+        polarity="debuff", persistent_on_switch=False,
+        expires_in=None, hooks=(),
+    )
+
+
+@register("ef_double_foe_buff_layers")
+def ef_double_foe_buff_layers(ctx: EventContext) -> None:
+    """使目标身上指定 buff 的层数翻倍。
+
+    params: buff_id (str, 默认所有), target ('foe')。
+    """
+    p = ctx.handler_params
+    kind, sprite, _ = _resolve_target(ctx)
+    if kind != "sprite" or sprite is None:
+        return
+    buff_id = p.get("buff_id")
+    if buff_id:
+        if buff_id in sprite.active_buffs:
+            buf = sprite.active_buffs[buff_id]
+            buf.layers = min(buf.layers * 2, buf.max_layers)
+    else:
+        # 翻倍所有 debuff
+        for buf in sprite.active_buffs.values():
+            if getattr(buf, "polarity", "") == "debuff":
+                buf.layers = min(buf.layers * 2, getattr(buf, "max_layers", 99))
+
+
+@register("ef_hp_ratio_swap")
+def ef_hp_ratio_swap(ctx: EventContext) -> None:
+    """与对手交换 HP 比例（按 hp/max_hp）。
+
+    params: 无（target 固定为 foe）。
+    """
+    if ctx.engine is None or ctx.subject is None or ctx.target is None:
+        return
+    self_sp = ctx.subject
+    foe_sp = ctx.target
+    if self_sp.stats is None or foe_sp.stats is None:
+        return
+    self_ratio = self_sp.hp / self_sp.stats.hp if self_sp.stats.hp else 0
+    foe_ratio = foe_sp.hp / foe_sp.stats.hp if foe_sp.stats.hp else 0
+    self_sp.hp = max(0, min(int(foe_ratio * self_sp.stats.hp), self_sp.stats.hp))
+    foe_sp.hp = max(0, min(int(self_ratio * foe_sp.stats.hp), foe_sp.stats.hp))
+
+
+@register("ef_buff_swap")
+def ef_buff_swap(ctx: EventContext) -> None:
+    """与对手交换所有 buff/debuff（active_buffs 整体互换）。"""
+    if ctx.subject is None or ctx.target is None:
+        return
+    ctx.subject.active_buffs, ctx.target.active_buffs = \
+        ctx.target.active_buffs, ctx.subject.active_buffs
+
+
+@register("ef_double_self_combo")
+def ef_double_self_combo(ctx: EventContext) -> None:
+    """本次技能连击数翻倍（用于"应对时连击翻倍"）。"""
+    ctx.combo_count = max(1, ctx.combo_count * 2)
+    ctx.mark_modified()
+
+
+@register("ef_set_fixed_energy_cost")
+def ef_set_fixed_energy_cost(ctx: EventContext) -> None:
+    """设置本技能能耗为固定值（v1：仅在 ctx 标记，不实际生效）。
+
+    params: cost (int)。
+    """
+    # v1 简化：作为 metadata 记录
+    ctx.payload["_fixed_energy_cost"] = ctx.handler_params.get("cost", 0)
+
+
+# ====== 复杂条件的辅助函数 ======
+
+def _foe_side_index(ctx: EventContext) -> int:
+    """根据 ctx.side_index 返回对手的 side_index。"""
+    if ctx.side_index in (0, 1):
+        return 1 - ctx.side_index
+    return 1
