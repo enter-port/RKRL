@@ -10,10 +10,16 @@
   "priority": 0,
   "can_counter": false,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_display_power",
+      "handler_ref": "ef_double_self_combo",
+      "params": {
+        "target": "self"
+      }
+    }
+  ],
   "_description": "行动时连击数+100%。",
   "_source_spirit": "",
-  "_unparsed_clauses": [
-    "行动时连击数+100%"
-  ]
+  "_unparsed_clauses": []
 }

@@ -17,11 +17,18 @@
       "params": {
         "add": 20.0
       }
+    },
+    {
+      "hook": "on_turn_end",
+      "handler_ref": "ef_permanent_skill_modifier",
+      "params": {
+        "trigger": "turn_end",
+        "power_bonus": 20,
+        "target": "self"
+      }
     }
   ],
   "_description": "造成魔伤，回合结束时，本技能威力永久+20。",
   "_source_spirit": "",
-  "_unparsed_clauses": [
-    "回合结束时"
-  ]
+  "_unparsed_clauses": []
 }

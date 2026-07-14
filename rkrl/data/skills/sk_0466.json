@@ -17,11 +17,21 @@
       "params": {
         "add": 30.0
       }
+    },
+    {
+      "hook": "on_display_power",
+      "handler_ref": "ef_permanent_skill_modifier",
+      "params": {
+        "trigger": "foe_no_skill_damage_last_turn",
+        "power_bonus": 30,
+        "_condition": {
+          "type": "foe_no_skill_damage_last_turn"
+        },
+        "target": "self"
+      }
     }
   ],
   "_description": "造成魔伤，若敌方上回合没受到技能伤害，本技能威力永久+30。",
   "_source_spirit": "",
-  "_unparsed_clauses": [
-    "若敌方上回合没受到技能伤害"
-  ]
+  "_unparsed_clauses": []
 }

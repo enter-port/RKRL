@@ -18,11 +18,16 @@
         "gain": 2,
         "target": "self"
       }
+    },
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_swap_skill_slots",
+      "params": {
+        "target": "self"
+      }
     }
   ],
   "_description": "自己回复2能量，交换两侧技能位置。",
   "_source_spirit": "",
-  "_unparsed_clauses": [
-    "交换两侧技能位置"
-  ]
+  "_unparsed_clauses": []
 }

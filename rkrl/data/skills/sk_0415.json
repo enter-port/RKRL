@@ -18,11 +18,17 @@
         "_keyword_tag": "switch_out",
         "_keyword_cn": "脱离"
       }
+    },
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_transfer_buff_to_foe",
+      "params": {
+        "mode": "next_switch_in_inherit",
+        "target": "self"
+      }
     }
   ],
   "_description": "自己脱离，下个入场精灵继承自己增益。",
   "_source_spirit": "",
-  "_unparsed_clauses": [
-    "下个入场精灵继承自己增益"
-  ]
+  "_unparsed_clauses": []
 }

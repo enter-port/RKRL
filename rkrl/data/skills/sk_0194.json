@@ -27,11 +27,19 @@
         },
         "_raw": "本回合受到致命伤害时"
       }
+    },
+    {
+      "hook": "on_counter",
+      "handler_ref": "ef_set_hp_to_one_if_lethal",
+      "params": {
+        "condition": {
+          "counter": "攻击"
+        },
+        "target": "self"
+      }
     }
   ],
   "_description": "减伤60%，应对攻击：本回合受到致命伤害时，保留1生命值。",
   "_source_spirit": "",
-  "_unparsed_clauses": [
-    "保留1生命值"
-  ]
+  "_unparsed_clauses": []
 }

@@ -10,10 +10,17 @@
   "priority": 0,
   "can_counter": false,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_turn_start",
+      "handler_ref": "ef_noop",
+      "params": {
+        "_raw": "每回合随机变成自己未携带的技能，且该技能能耗-2",
+        "target": "self"
+      }
+    }
+  ],
   "_description": "每回合随机变成自己未携带的技能，且该技能能耗-2。",
   "_source_spirit": "",
-  "_unparsed_clauses": [
-    "每回合随机变成自己未携带的技能"
-  ]
+  "_unparsed_clauses": []
 }

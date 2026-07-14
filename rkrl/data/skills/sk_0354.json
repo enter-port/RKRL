@@ -10,11 +10,17 @@
   "priority": 0,
   "can_counter": false,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_switch_out",
+      "handler_ref": "ef_use_count_state",
+      "params": {
+        "permanent_bonus_per_switch": 1,
+        "target": "self"
+      }
+    }
+  ],
   "_description": "造成魔伤，每离场1次，本技能使用次数永久+1。",
   "_source_spirit": "",
-  "_unparsed_clauses": [
-    "每离场1次",
-    "本技能使用次数永久+1"
-  ]
+  "_unparsed_clauses": []
 }

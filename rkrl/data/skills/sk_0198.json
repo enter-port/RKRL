@@ -20,11 +20,19 @@
         },
         "_then_raw": "若本次攻击未被防御或技能应对"
       }
+    },
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_dispel_both_marks",
+      "params": {
+        "_condition": {
+          "type": "not_defended"
+        },
+        "target": "self"
+      }
     }
   ],
   "_description": "造成魔伤，若本次攻击未被防御或技能应对，则驱散双方所有印记。",
   "_source_spirit": "",
-  "_unparsed_clauses": [
-    "则驱散双方所有印记"
-  ]
+  "_unparsed_clauses": []
 }

@@ -10,11 +10,24 @@
   "priority": 0,
   "can_counter": false,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_rally",
+      "params": {
+        "target": "self"
+      }
+    },
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_use_count_state",
+      "params": {
+        "next_turn_bonus": 1,
+        "target": "self"
+      }
+    }
+  ],
   "_description": "自己返场，下回合所选技能使用次数+1。",
   "_source_spirit": "",
-  "_unparsed_clauses": [
-    "自己返场",
-    "下回合所选技能使用次数+1"
-  ]
+  "_unparsed_clauses": []
 }

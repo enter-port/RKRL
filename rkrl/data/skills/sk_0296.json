@@ -10,10 +10,18 @@
   "priority": 0,
   "can_counter": false,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_permanent_skill_modifier",
+      "params": {
+        "trigger": "use_count",
+        "energy_cost_bonus": -1,
+        "target": "self"
+      }
+    }
+  ],
   "_description": "造成魔伤，每次使用后，本技能能耗永久-1。",
   "_source_spirit": "",
-  "_unparsed_clauses": [
-    "每次使用后"
-  ]
+  "_unparsed_clauses": []
 }

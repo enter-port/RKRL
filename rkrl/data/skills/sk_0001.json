@@ -20,11 +20,18 @@
         },
         "_raw": "改为永久+80%"
       }
+    },
+    {
+      "hook": "on_turn_start",
+      "handler_ref": "ef_apply_permanent_bonuses",
+      "params": {
+        "skill_type_filter": "light",
+        "power_mul": 1.4,
+        "target": "self"
+      }
     }
   ],
   "_description": "光系技能威力永久+40%，应对防御：改为永久+80%。",
   "_source_spirit": "",
-  "_unparsed_clauses": [
-    "光系技能威力永久+40%"
-  ]
+  "_unparsed_clauses": []
 }

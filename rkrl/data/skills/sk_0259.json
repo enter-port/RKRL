@@ -10,11 +10,19 @@
   "priority": 0,
   "can_counter": false,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_convert_buffs",
+      "params": {
+        "from_polarity": "buff",
+        "to_buff_id": "buf_poison",
+        "layers_per_source": 1,
+        "target": "foe"
+      }
+    }
+  ],
   "_description": "将敌方所有增益，转化成中毒。",
   "_source_spirit": "",
-  "_unparsed_clauses": [
-    "将敌方所有增益",
-    "转化成中毒"
-  ]
+  "_unparsed_clauses": []
 }

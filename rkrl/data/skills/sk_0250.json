@@ -27,11 +27,20 @@
         },
         "_raw": "对敌方造成伤害"
       }
+    },
+    {
+      "hook": "on_counter",
+      "handler_ref": "ef_power_add",
+      "params": {
+        "condition": {
+          "counter": "攻击"
+        },
+        "add_from_countered_power": 1.0,
+        "target": "foe"
+      }
     }
   ],
   "_description": "减伤60%，应对攻击：对敌方造成伤害，威力与被应对技能相等。",
   "_source_spirit": "",
-  "_unparsed_clauses": [
-    "威力与被应对技能相等"
-  ]
+  "_unparsed_clauses": []
 }

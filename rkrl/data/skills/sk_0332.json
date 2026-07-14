@@ -17,11 +17,19 @@
       "params": {
         "add": -5.0
       }
+    },
+    {
+      "hook": "on_display_power",
+      "handler_ref": "ef_power_bonus_per_foe_buff_layer",
+      "params": {
+        "mode": "foe_missing_hp",
+        "per_pct": 5,
+        "power_delta": -5,
+        "target": "self"
+      }
     }
   ],
   "_description": "造成魔伤，敌方每失去5%生命，本次技能威力-5。",
   "_source_spirit": "",
-  "_unparsed_clauses": [
-    "敌方每失去5%生命"
-  ]
+  "_unparsed_clauses": []
 }

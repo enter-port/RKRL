@@ -17,11 +17,17 @@
       "params": {
         "add": 70.0
       }
+    },
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_next_attack_bonus",
+      "params": {
+        "power_bonus": 70,
+        "target": "self"
+      }
     }
   ],
   "_description": "下一次行动时，攻击技能威力+70。",
   "_source_spirit": "",
-  "_unparsed_clauses": [
-    "下一次行动时"
-  ]
+  "_unparsed_clauses": []
 }

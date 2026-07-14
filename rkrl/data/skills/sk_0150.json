@@ -29,11 +29,18 @@
         },
         "interrupt_target": true
       }
+    },
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_inflict_dizzy",
+      "params": {
+        "turns": 1,
+        "delay": 1,
+        "target": "foe"
+      }
     }
   ],
   "_description": "敌方获得全技能能耗+3，应对防御：额外造成打断，且敌方下回合获得眩晕。",
   "_source_spirit": "",
-  "_unparsed_clauses": [
-    "且敌方下回合获得眩晕"
-  ]
+  "_unparsed_clauses": []
 }

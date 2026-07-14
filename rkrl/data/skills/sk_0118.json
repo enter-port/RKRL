@@ -10,10 +10,19 @@
   "priority": 0,
   "can_counter": false,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_display_power",
+      "handler_ref": "ef_power_bonus_per_missing_hp",
+      "params": {
+        "per_pct": 10,
+        "energy_cost_delta": -1,
+        "mode": "energy_cost",
+        "target": "self"
+      }
+    }
+  ],
   "_description": "造成物伤，自己每失去10%生命，本技能能耗-1。",
   "_source_spirit": "",
-  "_unparsed_clauses": [
-    "自己每失去10%生命"
-  ]
+  "_unparsed_clauses": []
 }

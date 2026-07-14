@@ -28,12 +28,19 @@
         "pct": 50,
         "target": "self"
       }
+    },
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_stat_pct",
+      "params": {
+        "stat": "atk_matk",
+        "pct": 0.5,
+        "per_zero_cost_skill": 1,
+        "target": "self"
+      }
     }
   ],
   "_description": "自己获得双攻+50%，每携带1个0能耗技能，额外+50%。",
   "_source_spirit": "",
-  "_unparsed_clauses": [
-    "每携带1个0能耗技能",
-    "额外+50%"
-  ]
+  "_unparsed_clauses": []
 }

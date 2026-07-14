@@ -17,11 +17,17 @@
       "params": {
         "add": 35.0
       }
+    },
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_power_add",
+      "params": {
+        "add": 35.0,
+        "target": "self"
+      }
     }
   ],
   "_description": "每种系别中的至多1个技能，威力+35。",
   "_source_spirit": "",
-  "_unparsed_clauses": [
-    "每种系别中的至多1个技能"
-  ]
+  "_unparsed_clauses": []
 }

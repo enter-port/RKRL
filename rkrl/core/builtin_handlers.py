@@ -877,3 +877,34 @@ def ef_inflict_dizzy(ctx: EventContext) -> None:
     # v1: 速度 -10 层（满降）
     current = sprite.stat_stages.get("spd", 0)
     sprite.stat_stages["spd"] = max(-99, current - 10)
+
+
+@register("ef_consume_all_energy")
+def ef_consume_all_energy(ctx: EventContext) -> None:
+    """使用时消耗所有能量。配合 ef_power_bonus_per_foe_energy 的 mode=consume_self_energy 使用。"""
+    if ctx.subject is None:
+        return
+    # 将消耗的能量数存到 payload，供 ON_DISPLAY_POWER 阶段的 power_bonus handler 读取
+    consumed = ctx.subject.energy
+    ctx.subject.energy = 0
+    if ctx.payload is not None:
+        ctx.payload["_consumed_energy"] = consumed
+
+
+@register("ef_trigger_buff_tick")
+def ef_trigger_buff_tick(ctx: EventContext) -> None:
+    """触发 1 次指定 buff 的 ticks（如 DoT 类 debuff 伤害）。
+    params: buff_id, target。
+    v1: 直接按通用 DoT 公式（每层 1/8 max_hp）触发一次。
+    """
+    p = ctx.handler_params
+    kind, sprite, _ = _resolve_target(ctx)
+    if kind != "sprite" or sprite is None or sprite.stats is None:
+        return
+    buff_id = p.get("buff_id", "")
+    if not buff_id or buff_id not in sprite.active_buffs:
+        return
+    layers = sprite.active_buffs[buff_id].layers
+    # 标准 DoT 公式：每层 1/8 max_hp
+    damage = int(sprite.stats.hp / 8 * layers)
+    sprite.take_damage(damage)

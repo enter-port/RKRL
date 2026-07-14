@@ -22,12 +22,19 @@
         "hooks": [],
         "_layers": 2
       }
+    },
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_permanent_skill_modifier",
+      "params": {
+        "trigger": "use_count",
+        "buff_layers_bonus_per_use": 1,
+        "buff_id": "mk_starfall",
+        "target": "self"
+      }
     }
   ],
   "_description": "敌方获得2层星陨，每使用1次，赋予的星陨层数+1。",
   "_source_spirit": "",
-  "_unparsed_clauses": [
-    "每使用1次",
-    "赋予的星陨层数+1"
-  ]
+  "_unparsed_clauses": []
 }

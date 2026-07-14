@@ -17,12 +17,17 @@
       "params": {
         "_priority_bonus": 1
       }
+    },
+    {
+      "hook": "on_turn_end",
+      "handler_ref": "ef_foe_regen_reversal",
+      "params": {
+        "multiplier": 2,
+        "target": "foe"
+      }
     }
   ],
   "_description": "若敌方本回合回复生命，改为失去2倍。先手+1。",
   "_source_spirit": "",
-  "_unparsed_clauses": [
-    "若敌方本回合回复生命",
-    "改为失去2倍"
-  ]
+  "_unparsed_clauses": []
 }

@@ -17,11 +17,18 @@
       "params": {
         "mul": 2.0
       }
+    },
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_permanent_skill_modifier",
+      "params": {
+        "trigger": "other_fire_skill_used",
+        "power_mul_per_trigger": 2.0,
+        "target": "self"
+      }
     }
   ],
   "_description": "造成物伤，每使用1次其他火系技能，本技能威力永久翻倍。",
   "_source_spirit": "",
-  "_unparsed_clauses": [
-    "每使用1次其他火系技能"
-  ]
+  "_unparsed_clauses": []
 }

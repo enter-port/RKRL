@@ -10,10 +10,17 @@
   "priority": 0,
   "can_counter": false,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_display_power",
+      "handler_ref": "ef_noop",
+      "params": {
+        "_raw": "携带其他系别技能会给本技能带来不同效果",
+        "target": "self"
+      }
+    }
+  ],
   "_description": "造成魔伤，携带其他系别技能会给本技能带来不同效果。",
   "_source_spirit": "",
-  "_unparsed_clauses": [
-    "携带其他系别技能会给本技能带来不同效果"
-  ]
+  "_unparsed_clauses": []
 }

@@ -18,11 +18,18 @@
         "_keyword_tag": "swift",
         "_keyword_cn": "迅捷"
       }
+    },
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_dispel_buffs_by_polarity",
+      "params": {
+        "polarity": "buff",
+        "layers": 1,
+        "target": "foe"
+      }
     }
   ],
   "_description": "迅捷，驱散敌方1种增益。",
   "_source_spirit": "",
-  "_unparsed_clauses": [
-    "驱散敌方1种增益"
-  ]
+  "_unparsed_clauses": []
 }

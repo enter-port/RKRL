@@ -17,11 +17,18 @@
       "params": {
         "add": 20.0
       }
+    },
+    {
+      "hook": "on_switch_in",
+      "handler_ref": "ef_permanent_skill_modifier",
+      "params": {
+        "trigger": "switch_in",
+        "power_bonus": 20,
+        "target": "self"
+      }
     }
   ],
   "_description": "造成魔伤，每次入场，本技能威力永久+20。",
   "_source_spirit": "",
-  "_unparsed_clauses": [
-    "每次入场"
-  ]
+  "_unparsed_clauses": []
 }

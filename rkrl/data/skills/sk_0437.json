@@ -18,11 +18,20 @@
         "which": "all",
         "target": "foe_side"
       }
+    },
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_inflict_buff_per_dispeled_mark",
+      "params": {
+        "dispel_target": "foe",
+        "buff_id": "buf_heal",
+        "layers_per_dispel": 0,
+        "heal_pct_per_dispel": 0.1,
+        "target": "self"
+      }
     }
   ],
   "_description": "驱散敌方印记，每层印记回复自己10%生命。",
   "_source_spirit": "",
-  "_unparsed_clauses": [
-    "每层印记回复自己10%生命"
-  ]
+  "_unparsed_clauses": []
 }

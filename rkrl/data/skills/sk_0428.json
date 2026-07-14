@@ -17,11 +17,18 @@
       "params": {
         "count": 3
       }
+    },
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_inflict_buff_self_cute",
+      "params": {
+        "stat": "power",
+        "bonus": 20,
+        "target": "self"
+      }
     }
   ],
   "_description": "造成魔伤，3连击，获得萌化：威力永久+20。",
   "_source_spirit": "",
-  "_unparsed_clauses": [
-    "获得萌化：威力永久+20"
-  ]
+  "_unparsed_clauses": []
 }

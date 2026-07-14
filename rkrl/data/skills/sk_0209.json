@@ -24,11 +24,18 @@
       "params": {
         "add": 110.0
       }
+    },
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_power_bonus_on_self_hp_threshold",
+      "params": {
+        "mode": "if_energy_zero_after",
+        "power_bonus": 110,
+        "target": "self"
+      }
     }
   ],
   "_description": "造成魔伤，使用后若能量耗尽，本次技能威力+110。",
   "_source_spirit": "",
-  "_unparsed_clauses": [
-    "使用后若能量耗尽"
-  ]
+  "_unparsed_clauses": []
 }

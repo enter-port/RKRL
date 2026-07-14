@@ -31,11 +31,19 @@
         "expires_in": null,
         "hooks": []
       }
+    },
+    {
+      "hook": "on_display_power",
+      "handler_ref": "ef_power_bonus_per_foe_buff_layer",
+      "params": {
+        "buff_id": "buf_poison",
+        "per_unit": 0.1,
+        "mode": "damage_reduction",
+        "target": "self"
+      }
     }
   ],
   "_description": "减伤50%，敌方每有1层中毒效果，本技能减伤+10%，应对攻击。",
   "_source_spirit": "",
-  "_unparsed_clauses": [
-    "本技能减伤+10%"
-  ]
+  "_unparsed_clauses": []
 }

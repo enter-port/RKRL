@@ -24,12 +24,19 @@
         "expires_in": null,
         "hooks": []
       }
+    },
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_inflict_buff_per_dispeled_mark",
+      "params": {
+        "dispel_target": "both",
+        "buff_id": "buf_burn",
+        "layers_per_dispel": 5,
+        "target": "foe"
+      }
     }
   ],
   "_description": "驱散双方所有印记，每驱散1层，敌方获得5层灼烧。",
   "_source_spirit": "",
-  "_unparsed_clauses": [
-    "驱散双方所有印记",
-    "每驱散1层"
-  ]
+  "_unparsed_clauses": []
 }

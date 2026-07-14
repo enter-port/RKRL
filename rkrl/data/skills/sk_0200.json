@@ -17,12 +17,26 @@
       "params": {
         "add": -10.0
       }
+    },
+    {
+      "hook": "on_display_power",
+      "handler_ref": "ef_power_bonus_per_missing_hp",
+      "params": {
+        "per_pct": 5,
+        "power_delta": -10,
+        "mode": "power",
+        "target": "self"
+      }
+    },
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_consume_all_hp",
+      "params": {
+        "target": "self"
+      }
     }
   ],
   "_description": "造成魔伤，每失去5%生命，本次技能威力-10，使用后消耗全部生命。",
   "_source_spirit": "",
-  "_unparsed_clauses": [
-    "每失去5%生命",
-    "使用后消耗全部生命"
-  ]
+  "_unparsed_clauses": []
 }

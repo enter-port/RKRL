@@ -27,11 +27,17 @@
         "_half": false,
         "_double": false
       }
+    },
+    {
+      "hook": "on_display_power",
+      "handler_ref": "ef_dynamic_power_from_foe_energy_cost",
+      "params": {
+        "mode": "energy_cost_reduce_equal",
+        "target": "self"
+      }
     }
   ],
   "_description": "将天气改为暴风雪。本技能能耗降低，降低值等于敌方技能总能耗。",
   "_source_spirit": "",
-  "_unparsed_clauses": [
-    "本技能能耗降低"
-  ]
+  "_unparsed_clauses": []
 }

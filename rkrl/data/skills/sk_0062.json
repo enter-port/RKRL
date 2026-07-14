@@ -10,11 +10,19 @@
   "priority": 0,
   "can_counter": false,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_display_power",
+      "handler_ref": "ef_weight_based_power",
+      "params": {
+        "mode": "stat_diff",
+        "stat": "df",
+        "per_unit": 0.5,
+        "target": "self"
+      }
+    }
+  ],
   "_description": "造成物伤，物防比敌方越高，本次技能威力越高。",
   "_source_spirit": "",
-  "_unparsed_clauses": [
-    "物防比敌方越高",
-    "本次技能威力越高"
-  ]
+  "_unparsed_clauses": []
 }

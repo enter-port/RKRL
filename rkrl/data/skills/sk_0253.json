@@ -25,11 +25,18 @@
         "count": 3,
         "_permanent_bonus": 2
       }
+    },
+    {
+      "hook": "on_counter",
+      "handler_ref": "ef_permanent_skill_modifier",
+      "params": {
+        "trigger": "counter_succeeded",
+        "combo_bonus": 2,
+        "target": "self"
+      }
     }
   ],
   "_description": "造成魔伤，2连击，每成功应对1次，本技能连击数永久+2。",
   "_source_spirit": "",
-  "_unparsed_clauses": [
-    "每成功应对1次"
-  ]
+  "_unparsed_clauses": []
 }

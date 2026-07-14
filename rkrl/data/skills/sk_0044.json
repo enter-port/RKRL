@@ -18,11 +18,18 @@
         "weather": "sandstorm",
         "turns": 5
       }
+    },
+    {
+      "hook": "on_turn_start",
+      "handler_ref": "ef_permanent_skill_modifier",
+      "params": {
+        "trigger": "turn_passed",
+        "energy_cost_bonus": -1,
+        "target": "self"
+      }
     }
   ],
   "_description": "将天气改为沙暴，每过1回合，本技能能耗永久-1。",
   "_source_spirit": "",
-  "_unparsed_clauses": [
-    "每过1回合"
-  ]
+  "_unparsed_clauses": []
 }

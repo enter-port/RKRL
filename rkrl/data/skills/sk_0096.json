@@ -17,11 +17,18 @@
       "params": {
         "add": -1.0
       }
+    },
+    {
+      "hook": "on_display_power",
+      "handler_ref": "ef_power_bonus_per_foe_energy",
+      "params": {
+        "per_unit": -0.1,
+        "mode": "mul",
+        "target": "self"
+      }
     }
   ],
   "_description": "造成物伤，敌方每有1能量，本次技能威力-10%。",
   "_source_spirit": "",
-  "_unparsed_clauses": [
-    "敌方每有1能量"
-  ]
+  "_unparsed_clauses": []
 }

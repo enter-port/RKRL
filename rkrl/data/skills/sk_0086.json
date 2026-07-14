@@ -10,10 +10,18 @@
   "priority": 0,
   "can_counter": false,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_display_power",
+      "handler_ref": "ef_dynamic_power_from_foe_energy_cost",
+      "params": {
+        "mode": "energy_cost_reduce_per_foe_mark",
+        "per_mark": 1,
+        "target": "self"
+      }
+    }
+  ],
   "_description": "造成魔伤，敌方每有1层印记，本技能能耗-1。",
   "_source_spirit": "",
-  "_unparsed_clauses": [
-    "敌方每有1层印记"
-  ]
+  "_unparsed_clauses": []
 }

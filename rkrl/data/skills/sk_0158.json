@@ -17,11 +17,19 @@
       "params": {
         "_duration_turns": 3
       }
+    },
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_global_energy_cost_up",
+      "params": {
+        "target_type": "foe_attack_skills",
+        "amount": 3,
+        "turns": 3,
+        "target": "foe"
+      }
     }
   ],
   "_description": "敌方获得全攻击技能能耗+3，持续3回合。",
   "_source_spirit": "",
-  "_unparsed_clauses": [
-    "敌方获得全攻击技能能耗+3"
-  ]
+  "_unparsed_clauses": []
 }

@@ -10,10 +10,17 @@
   "priority": 0,
   "can_counter": false,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_combo_count_add",
+      "params": {
+        "add": 3,
+        "target": "self"
+      }
+    }
+  ],
   "_description": "自己获得连击数+3。",
   "_source_spirit": "",
-  "_unparsed_clauses": [
-    "自己获得连击数+3"
-  ]
+  "_unparsed_clauses": []
 }

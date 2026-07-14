@@ -29,11 +29,29 @@
         },
         "_raw": "改为获得物攻+50%"
       }
+    },
+    {
+      "hook": "on_display_power",
+      "handler_ref": "ef_noop",
+      "params": {
+        "_raw": "造成大量物伤",
+        "target": "foe"
+      }
+    },
+    {
+      "hook": "on_counter",
+      "handler_ref": "ef_stat_pct",
+      "params": {
+        "condition": {
+          "counter": "状态"
+        },
+        "stat": "atk",
+        "pct": 0.5,
+        "target": "self"
+      }
     }
   ],
   "_description": "造成大量物伤，自己获得物攻-50%，应对状态：改为获得物攻+50%。",
   "_source_spirit": "",
-  "_unparsed_clauses": [
-    "造成大量物伤"
-  ]
+  "_unparsed_clauses": []
 }

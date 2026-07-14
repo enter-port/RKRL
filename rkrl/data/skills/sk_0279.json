@@ -18,11 +18,17 @@
         "weather": "雨天",
         "turns": 5
       }
+    },
+    {
+      "hook": "on_display_power",
+      "handler_ref": "ef_noop",
+      "params": {
+        "_raw": "本技能受能耗降低效果的影响翻倍",
+        "target": "self"
+      }
     }
   ],
   "_description": "将天气改为雨天。本技能受能耗降低效果的影响翻倍。",
   "_source_spirit": "",
-  "_unparsed_clauses": [
-    "本技能受能耗降低效果的影响翻倍"
-  ]
+  "_unparsed_clauses": []
 }

@@ -10,10 +10,16 @@
   "priority": 0,
   "can_counter": false,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_swap_skills",
+      "params": {
+        "target": "self"
+      }
+    }
+  ],
   "_description": "与敌方交换携带的技能。",
   "_source_spirit": "",
-  "_unparsed_clauses": [
-    "与敌方交换携带的技能"
-  ]
+  "_unparsed_clauses": []
 }

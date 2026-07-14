@@ -19,11 +19,26 @@
         "target": "foe",
         "_original_sign": "down"
       }
+    },
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_dispel_self_debuffs",
+      "params": {
+        "target": "self"
+      }
+    },
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_global_energy_cost_up",
+      "params": {
+        "target_type": "self_all_skills",
+        "amount": -1,
+        "turns": -1,
+        "target": "self"
+      }
     }
   ],
   "_description": "驱散自己的减益，并获得全技能能耗-1。",
   "_source_spirit": "",
-  "_unparsed_clauses": [
-    "驱散自己的减益"
-  ]
+  "_unparsed_clauses": []
 }

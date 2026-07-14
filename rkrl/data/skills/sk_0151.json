@@ -17,11 +17,19 @@
       "params": {
         "_duration_turns": 3
       }
+    },
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_global_energy_cost_up",
+      "params": {
+        "target_type": "foe_last_used_skill",
+        "amount": 7,
+        "turns": 3,
+        "target": "foe"
+      }
     }
   ],
   "_description": "敌方本回合使用的技能能耗+7，持续3回合。",
   "_source_spirit": "",
-  "_unparsed_clauses": [
-    "敌方本回合使用的技能能耗+7"
-  ]
+  "_unparsed_clauses": []
 }

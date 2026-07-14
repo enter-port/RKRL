@@ -19,11 +19,17 @@
         "_half": true,
         "_double": false
       }
+    },
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_dynamic_power_from_foe_energy_cost",
+      "params": {
+        "mode": "gain_energy_half_foe_cost",
+        "target": "self"
+      }
     }
   ],
   "_description": "回复能量，回复值等于敌方技能总能耗的一半。",
   "_source_spirit": "",
-  "_unparsed_clauses": [
-    "回复能量"
-  ]
+  "_unparsed_clauses": []
 }

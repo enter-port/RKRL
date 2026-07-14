@@ -10,10 +10,16 @@
   "priority": 0,
   "can_counter": false,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_display_power",
+      "handler_ref": "ef_set_skill_type_to_weather",
+      "params": {
+        "target": "self"
+      }
+    }
+  ],
   "_description": "造成魔伤，本技能系别和天气系别相同。",
   "_source_spirit": "",
-  "_unparsed_clauses": [
-    "本技能系别和天气系别相同"
-  ]
+  "_unparsed_clauses": []
 }

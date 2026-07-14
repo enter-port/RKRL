@@ -27,11 +27,17 @@
         "pct": 130,
         "target": "foe"
       }
+    },
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_set_fixed_energy_cost",
+      "params": {
+        "reset_to_base": true,
+        "target": "self"
+      }
     }
   ],
   "_description": "自己回复60%生命，获得物攻+130%，每次应对后本技能能耗-3，使用后能耗重置。",
   "_source_spirit": "",
-  "_unparsed_clauses": [
-    "使用后能耗重置"
-  ]
+  "_unparsed_clauses": []
 }

@@ -10,10 +10,18 @@
   "priority": 0,
   "can_counter": false,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_permanent_skill_modifier",
+      "params": {
+        "trigger": "other_normal_skill_used",
+        "energy_cost_bonus": -2,
+        "target": "self"
+      }
+    }
+  ],
   "_description": "造成魔伤，每使用1次普通系技能，本技能能耗永久-2。",
   "_source_spirit": "",
-  "_unparsed_clauses": [
-    "每使用1次普通系技能"
-  ]
+  "_unparsed_clauses": []
 }

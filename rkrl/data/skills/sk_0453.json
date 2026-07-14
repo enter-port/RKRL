@@ -17,11 +17,17 @@
       "params": {
         "count_add": 1
       }
+    },
+    {
+      "hook": "on_display_power",
+      "handler_ref": "ef_combo_count_add",
+      "params": {
+        "add_per_team_member_with_skill": 1,
+        "target": "self"
+      }
     }
   ],
   "_description": "造成魔伤，队伍中每有1只带有本技能的精灵，本次技能连击数+1。",
   "_source_spirit": "",
-  "_unparsed_clauses": [
-    "队伍中每有1只带有本技能的精灵"
-  ]
+  "_unparsed_clauses": []
 }

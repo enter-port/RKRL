@@ -25,12 +25,18 @@
         "_keyword_tag": "sacrifice",
         "_keyword_cn": "奉献"
       }
+    },
+    {
+      "hook": "on_turn_start",
+      "handler_ref": "ef_permanent_skill_modifier",
+      "params": {
+        "trigger": "affected_by_dedication",
+        "energy_cost_bonus": 1,
+        "target": "self"
+      }
     }
   ],
   "_description": "造成物伤，1连击，本技能会受奉献影响，每被影响1次，能耗永久+1。",
   "_source_spirit": "",
-  "_unparsed_clauses": [
-    "每被影响1次",
-    "能耗永久+1"
-  ]
+  "_unparsed_clauses": []
 }

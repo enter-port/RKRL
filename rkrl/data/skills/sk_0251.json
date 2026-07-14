@@ -20,11 +20,20 @@
         },
         "interrupt_target": true
       }
+    },
+    {
+      "hook": "on_counter",
+      "handler_ref": "ef_power_add",
+      "params": {
+        "condition": {
+          "counter": "攻击"
+        },
+        "add": 75.0,
+        "target": "foe"
+      }
     }
   ],
   "_description": "应对攻击：打断被应对技能，并造成75威力物伤。",
   "_source_spirit": "",
-  "_unparsed_clauses": [
-    "并造成75威力物伤"
-  ]
+  "_unparsed_clauses": []
 }

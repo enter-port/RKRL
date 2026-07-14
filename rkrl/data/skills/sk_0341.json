@@ -10,10 +10,16 @@
   "priority": 0,
   "can_counter": false,
   "combo_tag": false,
-  "effects": [],
+  "effects": [
+    {
+      "hook": "on_after_damage",
+      "handler_ref": "ef_rally",
+      "params": {
+        "target": "foe"
+      }
+    }
+  ],
   "_description": "使敌方精灵返场。",
   "_source_spirit": "",
-  "_unparsed_clauses": [
-    "使敌方精灵返场"
-  ]
+  "_unparsed_clauses": []
 }
